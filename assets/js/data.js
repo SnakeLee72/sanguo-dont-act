@@ -30,13 +30,23 @@ const EPISODES = [
     related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: [], stories: [] }
   },
   {
-    code: "EP11", type: "ep", status: "upcoming", person: "",
-    title: "黃月英來作客",
-    question: "別人用外表或刻板印象貼你標籤時，怎麼用實力說話？",
+    code: "EP12", type: "ep", status: "upcoming", person: "",
+    title: "魯肅來作客",
+    question: "當別人把你的善良與退讓當成好欺負時，怎麼展現真正的格局？",
     lesson: "",
-    desc: "第 11 集預告！傳說中才華出眾、卻常被外表標籤評價的黃月英要來作客了！你想問她什麼？快到點播台投稿！",
+    desc: "第 12 集預告！在《三國演義》裡老是被演成「憨厚老實人」的東吳大將魯肅，在正史《三國志》裡其實是提出「聯劉抗曹」大戰略、眼光比誰都遠的頂級戰略家！你有什麼問題想問他？",
     date: "", length: "", youtube: "", spotify: "",
-    related: { people: ["zhugeliang"], idioms: [], stories: [] }
+    related: { people: ["sunquan", "zhouyu", "zhugeliang"], idioms: [], stories: [] }
+  },
+  {
+    code: "EP11", type: "ep", status: "published", person: "huangyueying",
+    title: "黃月英來作客",
+    question: "被貼標籤時，怎麼用實力說話？",
+    lesson: "外表只是別人第一眼看到的封面，真正決定你價值的，是你親手寫出來的精彩內容；別被標籤定義，用你的實力與智慧發光。",
+    desc: "三國時代最神秘的超級機械發明家黃月英來作客！從求親故事、新婚夜的魯班鎖機關考題，聊到木牛流馬與諸葛連弩；當別人用外表或刻板印象貼你標籤時，怎麼用實力漂亮反擊？",
+    date: "2026-11-27", length: "17:56",
+    youtube: "HGAvyqrppIk", spotify: "0c9M3PiGWIt23OOERPTeCK",
+    related: { people: ["huangyueying", "zhugeliang", "caocao", "xiaoqiao"], idioms: [], stories: ["huang-caikanpei", "huangyueying-name", "muniu-liuma"] }
   },
   {
     code: "MV03", type: "mv", label: "諸葛亮主題曲", status: "published", person: "zhugeliang",
@@ -381,6 +391,21 @@ const PEOPLE = [
     quizBlurb: "就算被看輕，你也不急著辯解，而是冷靜把事情做好，讓結果替你說話。"
   },
   {
+    id: "huangyueying", name: "黃月英", zi: "", faction: "shu", life: "生卒不詳", role: "guest", episode: "EP11",
+    tags: ["黃夫人", "才堪配", "傳說巧匠"],
+    oneLine: "諸葛亮之妻，正史僅稱「黃夫人」，留下一段不看外貌、只重才華的佳話。",
+    history: [
+      "正史《三國志》未記載她的本名，只稱「黃夫人」或「黃氏」；「黃月英」是後世民間傳說與戲曲賦予她的名字。",
+      "《三國志・諸葛亮傳》裴松之注引東晉《襄陽記》記載：名士黃承彥主動對諸葛亮說女兒「黃頭黑色，而才堪配」，諸葛亮欣然迎娶。",
+      "當時鄉里編了一首順口溜笑稱「莫作孔明擇婦，正得阿承醜女」，兩人依然成為三國知名的賢伉儷。"
+    ],
+    myths: [
+      { novel: "木牛流馬與連弩的靈感來自她發明的木人推磨、木狗木虎、木牛舌頭防盜鎖。", truth: "正史《三國志》記載木牛流馬與改良「損益連弩」是諸葛亮北伐時主持製造；木人推磨、防盜舌鎖等細節屬於民間傳說與《三國演義》情節。" },
+      { novel: "《三國演義》寫她「上通天文，下察地理，凡韜略遁甲諸書，無所不曉」。", truth: "正史對她的才學只用「才堪配」概括，天文地理與兵法細節都是後世小說與民間傳說的延伸。" }
+    ],
+    quizBlurb: "你不在意別人怎麼貼標籤，習慣用真正的實力與好奇心把難題一一拆解！"
+  },
+  {
     id: "caocao", name: "曹操", zi: "孟德", faction: "wei", life: "155－220", role: "host", episode: "EP10",
     tags: ["主持人", "唯才是舉", "詩人"],
     oneLine: "節目主持人之一。統一北方的政治家、軍事家，也是傑出的詩人。",
@@ -654,7 +679,13 @@ const STORIES = [
   { id: "chencang-haozhao", title: "諸葛亮圍攻陳倉城，曹魏守將郝昭只帶一千多人就守住二十多天", verdict: "true", people: ["zhugeliang", "caocao"], episode: "SB02", claimLabel: "正史記載",
     novel: "第二次北伐時諸葛亮帶數萬大軍圍攻陳倉，曹魏守將郝昭兵力很少，卻硬是撐過二十多天直到糧盡撤軍。", history: "是真的！《三國志・明帝紀》裴松之注引《魏略》記載，郝昭僅率千餘人固守陳倉，面對雲梯、衝車、地道與連續進攻仍見招拆招，相持二十餘日迫使蜀軍糧盡退兵，正是《孫子兵法》「其下攻城」的經典印證。" },
   { id: "qiqin-qizong", title: "諸葛亮在南中『七擒七縱』孟獲，還碰上藤甲兵與驅使野獸的木鹿大王", verdict: "adapted", verdictText: "七擒見於裴注，奇幻兵種為演義創作", people: ["zhugeliang"], episode: "SB02", claimLabel: "常見說法",
-    novel: "諸葛亮南征時把孟獲抓了又放、放了又抓整整七次，還打敗身穿刀槍不入藤甲的部隊和能召來野獸的木鹿大王。", history: "《三國志・諸葛亮傳》裴松之注引《漢晉春秋》確實記載「七縱七擒」以攻心服人（陳壽正文僅簡記平定南中四郡）；但《三國演義》裡噴火燒毀的藤甲兵與木鹿大王驅獸等場面，則屬於小說家增添的奇幻情節。" }
+    novel: "諸葛亮南征時把孟獲抓了又放、放了又抓整整七次，還打敗身穿刀槍不入藤甲的部隊和能召來野獸的木鹿大王。", history: "《三國志・諸葛亮傳》裴松之注引《漢晉春秋》確實記載「七縱七擒」以攻心服人（陳壽正文僅簡記平定南中四郡）；但《三國演義》裡噴火燒毀的藤甲兵與木鹿大王驅獸等場面，則屬於小說家增添的奇幻情節。" },
+  { id: "huang-caikanpei", title: "黃承彥主動把『黃頭黑色，而才堪配』的女兒嫁給諸葛亮", verdict: "true", people: ["huangyueying", "zhugeliang"], episode: "EP11", claimLabel: "史實佳話",
+    novel: "名士黃承彥主動向諸葛亮提親，還老實說自己的女兒皮膚偏黑、頭髮偏黃，但才華足以相配。", history: "是真的！南朝宋裴松之注《三國志》引東晉《襄陽記》，明確記載黃承彥主動將「黃頭黑色，而才堪配」的女兒嫁給諸葛亮；鄉里雖然編順口溜「莫作孔明擇婦，正得阿承醜女」當笑談，諸葛亮仍不看外貌、只重才華。" },
+  { id: "huangyueying-name", title: "諸葛亮的妻子在正史裡就叫『黃月英』", verdict: "adapted", verdictText: "確有其人，但正史未記本名", people: ["huangyueying", "zhugeliang"], episode: "EP11", claimLabel: "常見說法",
+    novel: "大家都知道諸葛亮的妻子名叫「黃月英」，在歷史書上也是這樣寫的。", history: "歷史上確有其人，但正史《三國志》並未記載黃夫人的本名，「黃月英」是後世民間傳說與戲曲賦予她的名字。" },
+  { id: "muniu-liuma", title: "木牛流馬、木人推磨與連弩都是黃月英發明的", verdict: "adapted", verdictText: "正史歸功諸葛亮，機關細節為傳說", people: ["huangyueying", "zhugeliang"], episode: "EP11", claimLabel: "民間傳說",
+    novel: "黃月英做出自動磨麵粉的木人、守護庭院的木狗木虎，還把木牛舌頭設計成防盜鎖，木牛流馬和連弩都是她的發明。", history: "正史《三國志》記載「木牛流馬」與改良「損益連弩」是諸葛亮在北伐期間主持製造的軍工發明，只寫到木牛流馬的尺寸作法與連弩「一弩十矢」；木人推磨、木狗木虎與舌頭防盜鎖都是民間傳說與《三國演義》的情節。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -675,11 +706,13 @@ const CANDIDATES = [
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
+  { id: "t-lusu", type: "人物", title: "魯肅來作客：被演成老好人的頂級戰略家", status: "recording", episode: "EP12" },
+  { id: "t-sb03", type: "故事", title: "孫子兵法 SB03：兵勢篇與虛實篇，怎麼靠位置與節奏借力使力", status: "recording", episode: "SB03" },
+  { id: "t-yueying", type: "人物", title: "黃月英來作客：打破刻板印象、用實力說話", status: "aired", episode: "EP11" },
   { id: "t-sb02", type: "故事", title: "孫子兵法 SB02：謀攻篇與軍形篇，不戰而屈人之兵與百戰不殆", status: "aired", episode: "SB02" },
   { id: "t-sp03", type: "故事", title: "時事特輯 SP03：黃仁勳 11 天回歸 CEO vs 歷史上的皇帝歸位", status: "aired", episode: "SP03" },
   { id: "t-sb01", type: "故事", title: "孫子兵法 SB01：始計篇與作戰篇，開打前先學會按計算機", status: "aired", episode: "SB01" },
   { id: "t-qa01", type: "生活", title: "聽眾問答 QA01：軍營廁所、赤兔馬食量、盔甲多重", status: "aired", episode: "QA01" },
-  { id: "t-yueying", type: "人物", title: "黃月英來作客：打破刻板印象、用實力說話", status: "recording", episode: "EP11" },
   { id: "t-caocao", type: "人物", title: "曹操坐上來賓椅：主持人反轉大審問", status: "aired", episode: "EP10" },
   { id: "t-food", type: "生活", title: "三國人每天吃什麼？有沒有刷牙？", status: "collecting" },
   { id: "t-diaochan", type: "故事", title: "貂蟬到底存不存在？", status: "collecting" },
@@ -697,23 +730,23 @@ const TOPICS = [
 const PERSONA_QUIZ = [
   { q: "分組報告，大家都不想當組長，你會……", options: [
     { t: "我來！先幫大家分工。", p: ["sunquan", "liubei"] },
-    { t: "我負責最難的部分，交給我。", p: ["zhaoyun", "guanyu"] },
+    { t: "我負責最難的部分，交給我。", p: ["zhaoyun", "guanyu", "huangyueying"] },
     { t: "先觀察一下，等最好的時機再出手。", p: ["simayi", "luxun"] },
     { t: "誰的組最強，我就去哪一組！", p: ["lvbu"] } ] },
   { q: "朋友考得比你好，你心裡想……", options: [
     { t: "好厲害！我要問他怎麼讀的。", p: ["zhouyu", "liubei"] },
     { t: "哼，下次我一定贏回來！", p: ["lvbu", "zhangfei"] },
     { t: "沒關係，我照自己的步調慢慢來。", p: ["simayi"] },
-    { t: "我會默默努力，讓大家刮目相看。", p: ["luxun", "sunquan"] } ] },
+    { t: "我會默默努力，讓大家刮目相看。", p: ["luxun", "sunquan", "huangyueying"] } ] },
   { q: "被別人誤會的時候，你通常……", options: [
     { t: "當場大聲說清楚！", p: ["zhangfei", "guanyu"] },
-    { t: "先冷靜，用行動證明自己。", p: ["luxun", "zhaoyun"] },
+    { t: "先冷靜，用行動證明自己。", p: ["luxun", "zhaoyun", "huangyueying"] },
     { t: "笑笑不生氣，時間會證明一切。", p: ["simayi", "zhouyu"] },
     { t: "找大家一起聊聊，把話講開。", p: ["liubei", "sunquan"] } ] },
   { q: "你最喜歡的下課活動是……", options: [
     { t: "打球、跑步，動起來最開心！", p: ["zhangfei", "lvbu"] },
     { t: "彈琴、畫畫，做點有美感的事。", p: ["zhouyu"] },
-    { t: "下棋、玩策略遊戲。", p: ["simayi", "luxun"] },
+    { t: "下棋、玩策略遊戲。", p: ["simayi", "luxun", "huangyueying"] },
     { t: "和一大群朋友聊天。", p: ["liubei", "sunquan"] },
     { t: "幫老師或同學的忙。", p: ["zhaoyun", "guanyu"] } ] },
   { q: "朋友跟你借了東西一直沒還，你會……", options: [
@@ -731,7 +764,7 @@ const PERSONA_QUIZ = [
     { t: "「有你在，我就放心了。」", p: ["zhaoyun", "liubei"] },
     { t: "「你說到做到，超有信用！」", p: ["guanyu"] },
     { t: "「你好有耐心，好沉得住氣。」", p: ["simayi", "luxun"] },
-    { t: "「你好有才華，又很大方！」", p: ["zhouyu"] },
+    { t: "「你好有才華，又很大方！」", p: ["zhouyu", "huangyueying"] },
     { t: "「你超勇敢、超講義氣！」", p: ["zhangfei", "lvbu", "sunquan"] } ] }
 ];
 

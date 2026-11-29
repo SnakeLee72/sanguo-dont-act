@@ -356,8 +356,8 @@ python -m http.server 8765
 - 市集攤位的貨物偏小（攤位頂棚會擋住），站長說要的話可以把頂棚架高或把貨放大。
 - 遊戲中心「你是誰」卡片的頭像離「進入」有點近；手機上投壺的人物偏小、「最佳」紀錄會換行。
 - 建議過但還沒做的遊戲：**史官快問快答**（限時判斷真假，題目可直接用 `STORIES`）。
-- `episode-links.md` 的 MV02 與 QA01 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
-- EP11（黃月英來作客）是 `upcoming`，上架時照 §4 處理（記得新增 `PEOPLE` 條目 `huangyueying`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
+- `episode-links.md` 的 MV02、QA01、EP11 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
+- SB03（孫子兵法第三集）與 EP12（魯肅來作客）是 `upcoming`，上架時照 §4 處理（EP12 上架記得從 `CANDIDATES` 移除 `lusu`、新增 `PEOPLE` 條目 `lusu`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
 
 ## 13. 更新紀錄
 
@@ -389,5 +389,6 @@ python -m http.server 8765
 | 2026-11-25 | SEO 與社群分享強化：新增 `robots.txt`、`sitemap.xml`、主要頁面 JSON-LD 結構化資料；`quiz.html` 升級結果分享文案、`#r=<id>` 挑戰連結與 PNG 結果圖卡下載 |
 | 2026-11-26 | 新增 Google Search Console 網站擁有權驗證檔（`googlebe1bd2ab77a18d3c.html`） |
 | 2026-11-26 | 新增「空城計」諸葛亮主題曲 MV（MV03，`xBjGoLOFSKg`）與說明欄延伸連結 |
+| 2026-11-29 | EP11 黃月英來作客上架；新增 `PEOPLE` 黃月英、3 則查核（黃頭黑色才堪配、黃月英本名、木牛流馬與連弩）、武將卡圖 `huangyueying.webp`、心理測驗選項與 EP12 魯肅預告 |
 
 > 每次完成一批更新，請在上表新增一行（日期用 YYYY-MM-DD）。

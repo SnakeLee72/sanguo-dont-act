@@ -450,7 +450,7 @@
   const pick = PEOPLE.filter(p => p.role === "guest").sort(() => Math.random() - .5).slice(0, 4);
   $("#randomPeople").innerHTML = pick.map(p => `
     <a class="card card-pad who-card f-${p.faction}" href="${links.person(p.id)}">
-      <div class="who-top">${avatar(p, 50)}<div><b class="who-name">${esc(p.name)}</b><span class="who-meta">${factionChip(p.faction)}<span class="small muted" style="white-space:nowrap">字${esc(p.zi)}</span></span></div></div>
+      <div class="who-top">${avatar(p, 50)}<div><b class="who-name">${esc(p.name)}</b><span class="who-meta">${factionChip(p.faction)}${p.zi ? `<span class="small muted" style="white-space:nowrap">字${esc(p.zi)}</span>` : ""}</span></div></div>
       <p class="small">${esc(p.oneLine)}</p>
     </a>`).join("");
 
