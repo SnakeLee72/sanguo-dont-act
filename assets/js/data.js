@@ -39,16 +39,6 @@ const EPISODES = [
     related: { people: ["sunquan", "zhouyu", "zhugeliang"], idioms: [], stories: [] }
   },
   {
-    code: "PV02", type: "mv", label: "紙上導覽", status: "published", person: "",
-    title: "紙上三國：正史打假大縱走",
-    question: "90 秒搭紙雕木牛小火車，環遊 11 個三國史實現場！",
-    lesson: "",
-    desc: "曹操舉著合約、諸葛亮翻著訪綱、小喬拿著麥克風，搭上紙雕木牛小火車從河北涿郡一路開到陝西五丈原！90 秒帶你繞完 11 站「史官打假」，一次看懂《三國演義》與正史《三國志》的差別。",
-    date: "2026-11-30", length: "1:30",
-    youtube: "F12B-n0enSw", spotify: "",
-    related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: [], stories: ["sanying", "guandu-odds", "sangu", "qijin", "chibi", "muniu-liuma", "qiqin-qizong", "kongcheng"] }
-  },
-  {
     code: "EP11", type: "ep", status: "published", person: "huangyueying",
     title: "黃月英來作客",
     question: "被貼標籤時，怎麼用實力說話？",
