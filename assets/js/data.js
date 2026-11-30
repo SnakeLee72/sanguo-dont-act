@@ -21,11 +21,11 @@ const HOSTS = [
 /* ---------------- 📻 節目單集 ---------------- */
 const EPISODES = [
   {
-    code: "SB03", type: "sp", status: "upcoming", person: "",
-    title: "孫子兵法：兵勢篇＋虛實篇",
-    question: "為什麼從山頂滾一顆石頭，力量比一百個大力士還可怕？",
+    code: "SB04", type: "sp", status: "upcoming", person: "",
+    title: "孫子兵法：軍爭篇＋九變篇",
+    question: "為什麼有時候「故意繞遠路」，反而比別人更快到達？",
     lesson: "",
-    desc: "《三國別演了 × 孫子兵法》第三集預告！力氣比別人小、資源沒人家多，怎麼靠「位置」與「節奏」借力使力、避實擊虛打出漂亮反攻？",
+    desc: "《三國別演了 × 孫子兵法》第四集預告！兩點之間直線最短，為什麼孫子卻說「以迂為直」？還有千萬別把對手逼進死胡同！",
     date: "", length: "", youtube: "", spotify: "",
     related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: [], stories: [] }
   },
@@ -37,6 +37,16 @@ const EPISODES = [
     desc: "第 12 集預告！在《三國演義》裡老是被演成「憨厚老實人」的東吳大將魯肅，在正史《三國志》裡其實是提出「聯劉抗曹」大戰略、眼光比誰都遠的頂級戰略家！你有什麼問題想問他？",
     date: "", length: "", youtube: "", spotify: "",
     related: { people: ["sunquan", "zhouyu", "zhugeliang"], idioms: [], stories: [] }
+  },
+  {
+    code: "SB03", type: "sp", status: "published", person: "",
+    title: "孫子兵法：兵勢篇＋虛實篇",
+    question: "為什麼從山頂滾一顆石頭，力量比一百個大力士還可怕？",
+    lesson: "真正的高手不靠蠻力硬撞，而是先練穩基本功、抓住最好的節奏，再把全力集中到最關鍵的那一點！",
+    desc: "《三國別演了 × 孫子兵法》第三集！看懂第 5 篇〈兵勢篇〉「以正合，以奇勝」「如轉圓石於千仞之山」與第 6 篇〈虛實篇〉「避實擊虛」「兵形象水」，從定軍山、鄧艾偷渡陰平、夜襲烏巢與韓信背水一戰學會以小搏大！",
+    date: "2026-11-30", length: "14:21",
+    youtube: "0BUBtyc7y8M", spotify: "1lI3vHWUJpELRlraoarJ9q",
+    related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: ["zhengsheng", "bishijixu", "beishuiyizhan"], stories: ["wuchao-raid", "dingjunshan", "yinping-dengai", "jingxing-hanxin"] }
   },
   {
     code: "EP11", type: "ep", status: "published", person: "huangyueying",
@@ -592,6 +602,27 @@ const IDIOMS = [
     story: "《孫子兵法・謀攻篇》原文不是「百戰百勝」，而是「知彼知己，百戰不殆」。孫武很務實，知道沒有人能保證次次全贏，但做足功課就能保證自己立於不敗之地。",
     example: "比賽前先把隊友強項和對手打法摸清楚，做到知彼知己，百戰不殆。",
     people: ["caocao", "zhugeliang"], episode: "SB02"
+  },
+  {
+    id: "zhengsheng", word: "以正合，以奇勝", sourceType: "other", source: "《孫子兵法・兵勢篇》",
+    meaning: "正面靠紮實的基本功穩住陣腳，再用出其不意的巧招贏得勝利。",
+    story: "孫武在〈兵勢篇〉比喻：就像音樂只有五個音階、顏色只有五種原色，卻能變化出聽不完、看不盡的組合。先把「正」的基本功練穩，再變化出「奇」的驚喜，就能在關鍵時刻勝出。",
+    example: "籃球比賽先把傳球和防守練穩（「以正合」），關鍵時刻再跑出戰術空檔（「以奇勝」），就能拿下勝利。",
+    people: ["caocao", "zhugeliang"], episode: "SB03"
+  },
+  {
+    id: "bishijixu", word: "避實擊虛", sourceType: "other", source: "《孫子兵法・虛實篇》",
+    meaning: "避開對手最強硬、防備最嚴密的地方，把力量集中在對方空虛薄弱的關鍵點。",
+    story: "《孫子兵法・虛實篇》把用兵比喻成水流：「水之行，避高而趨下；兵之形，避實而擊虛。」水遇到大石頭不會硬撞，而是繞往低窪處流；官渡之戰曹操不去硬攻袁紹主力大營，而是奇襲沒有防備的烏巢糧倉，就是最好的示範。",
+    example: "寫考卷不要卡在一道難題上硬耗時間，先把會寫的題目穩穩拿分，再回來專心攻克難題，就是避實擊虛。",
+    people: ["caocao", "zhugeliang"], episode: "SB03"
+  },
+  {
+    id: "beishuiyizhan", word: "背水一戰", sourceType: "history", source: "《史記・淮陰侯列傳》",
+    meaning: "背後就是河水、沒有退路，比喻在無路可退的絕境中全力拚搏，反敗為勝。",
+    story: "西元前 205 年井陘之戰，漢將韓信以少敵多對抗二十萬趙軍，故意把主力部隊排在河岸邊背水列陣，讓士兵因退無可退而拚死迎戰，同時另派兩千輕騎兵繞去拔掉趙軍旗幟，一舉大敗趙軍。戰後韓信引《孫子兵法》「陷之死地而後生，置之亡地而後存」解釋原因。",
+    example: "最後一場比賽輸了就淘汰，全隊拿出背水一戰的氣勢互相補位，終於逆轉晉級！",
+    people: [], episode: "SB03"
   }
 ];
 
@@ -685,7 +716,15 @@ const STORIES = [
   { id: "huangyueying-name", title: "諸葛亮的妻子在正史裡就叫『黃月英』", verdict: "adapted", verdictText: "確有其人，但正史未記本名", people: ["huangyueying", "zhugeliang"], episode: "EP11", claimLabel: "常見說法",
     novel: "大家都知道諸葛亮的妻子名叫「黃月英」，在歷史書上也是這樣寫的。", history: "歷史上確有其人，但正史《三國志》並未記載黃夫人的本名，「黃月英」是後世民間傳說與戲曲賦予她的名字。" },
   { id: "muniu-liuma", title: "木牛流馬、木人推磨與連弩都是黃月英發明的", verdict: "adapted", verdictText: "正史歸功諸葛亮，機關細節為傳說", people: ["huangyueying", "zhugeliang"], episode: "EP11", claimLabel: "民間傳說",
-    novel: "黃月英做出自動磨麵粉的木人、守護庭院的木狗木虎，還把木牛舌頭設計成防盜鎖，木牛流馬和連弩都是她的發明。", history: "正史《三國志》記載「木牛流馬」與改良「損益連弩」是諸葛亮在北伐期間主持製造的軍工發明，只寫到木牛流馬的尺寸作法與連弩「一弩十矢」；木人推磨、木狗木虎與舌頭防盜鎖都是民間傳說與《三國演義》的情節。" }
+    novel: "黃月英做出自動磨麵粉的木人、守護庭院的木狗木虎，還把木牛舌頭設計成防盜鎖，木牛流馬和連弩都是她的發明。", history: "正史《三國志》記載「木牛流馬」與改良「損益連弩」是諸葛亮在北伐期間主持製造的軍工發明，只寫到木牛流馬的尺寸作法與連弩「一弩十矢」；木人推磨、木狗木虎與舌頭防盜鎖都是民間傳說與《三國演義》的情節。" },
+  { id: "wuchao-raid", title: "官渡之戰曹操親率五千步騎夜襲烏巢燒糧", verdict: "true", people: ["caocao"], episode: "SB03", claimLabel: "正史記載",
+    novel: "官渡之戰相持不下時，曹操趁夜親自帶一支精銳部隊繞過袁紹大營，直撲守備空虛的烏巢糧倉放火燒糧。", history: "是真的！《三國志・魏書・武帝紀》記載建安五年（200 年），許攸來投並指出袁紹糧草屯於烏巢且「無嚴備」，曹操遂親率步騎五千連夜偽裝襲擊，燒毀袁軍糧穀，成為〈虛實篇〉「避實擊虛」的經典戰例。" },
+  { id: "dingjunshan", title: "定軍山之戰黃忠居高臨下大破夏侯淵", verdict: "true", people: [], episode: "SB03", claimLabel: "正史記載",
+    novel: "漢中之戰時，老將黃忠佔據定軍山高處，抓準時機居高鼓譟衝鋒，一舉擊敗曹魏名將夏侯淵。", history: "是真的！《三國志・蜀書・先主傳》與《法正傳》記載建安二十四年（219 年），黃忠於定軍山「乘高鼓譟攻之」大破夏侯淵，正是〈兵勢篇〉「如轉圓石於千仞之山」借重地勢出擊的寫照。" },
+  { id: "yinping-dengai", title: "魏國大將鄧艾真的裹著毛氈從山崖滾下偷渡陰平", verdict: "true", people: [], episode: "SB03", claimLabel: "正史記載",
+    novel: "鍾會在劍閣正面拖住蜀軍主力時，鄧艾帶軍走無人小道翻越七百里險峻高山，自己拿毛氈包住身體滾下山坡，奇襲成都！", history: "是真的！《三國志・魏書・鄧艾傳》記載景元四年（263 年），鄧艾自陰平走無人之地七百餘里，鑿山通道、將士攀木緣崖前進，鄧艾更「以氈自裹，推轉而下」，逼近成都，正是〈兵勢篇〉「以正合，以奇勝」的實戰。" },
+  { id: "jingxing-hanxin", title: "韓信背水一戰只靠正面死拚就打垮二十萬趙軍", verdict: "adapted", verdictText: "背水列陣為真，還靠奇兵奪旗配合", people: [], episode: "SB03", claimLabel: "常見誤會",
+    novel: "有人以為韓信在井陘之戰只是把軍隊擺在河邊沒有退路，靠士兵硬衝就把二十萬趙軍正面擊潰。", history: "《史記・淮陰侯列傳》確實記載韓信（西元前 205 年）背水列陣並引兵法「陷之死地而後生」；但這不是盲目硬拚，他同時早已暗派兩千輕騎兵埋伏在趙軍營外，趁趙軍傾巢而出時衝進空營換上漢軍旗幟，讓趙軍以為後方失守而潰敗，是「奇正並用」的經典配合。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -706,8 +745,9 @@ const CANDIDATES = [
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
+  { id: "t-sb04", type: "故事", title: "孫子兵法 SB04：軍爭篇與九變篇，為什麼故意繞遠路反而更快", status: "recording", episode: "SB04" },
   { id: "t-lusu", type: "人物", title: "魯肅來作客：被演成老好人的頂級戰略家", status: "recording", episode: "EP12" },
-  { id: "t-sb03", type: "故事", title: "孫子兵法 SB03：兵勢篇與虛實篇，怎麼靠位置與節奏借力使力", status: "recording", episode: "SB03" },
+  { id: "t-sb03", type: "故事", title: "孫子兵法 SB03：兵勢篇與虛實篇，怎麼靠位置與節奏借力使力", status: "aired", episode: "SB03" },
   { id: "t-yueying", type: "人物", title: "黃月英來作客：打破刻板印象、用實力說話", status: "aired", episode: "EP11" },
   { id: "t-sb02", type: "故事", title: "孫子兵法 SB02：謀攻篇與軍形篇，不戰而屈人之兵與百戰不殆", status: "aired", episode: "SB02" },
   { id: "t-sp03", type: "故事", title: "時事特輯 SP03：黃仁勳 11 天回歸 CEO vs 歷史上的皇帝歸位", status: "aired", episode: "SP03" },

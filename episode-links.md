@@ -568,3 +568,33 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## SB03 孫子兵法：兵勢篇＋虛實篇
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「官渡之戰曹操親率五千步騎夜襲烏巢燒糧」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=wuchao-raid
+🔍 「定軍山之戰黃忠居高臨下大破夏侯淵」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=dingjunshan
+📖 名句「以正合，以奇勝」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=zhengsheng
+📖 成語「避實擊虛」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=bishijixu
+📖 成語「背水一戰」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=beishuiyizhan
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「官渡之戰曹操親率五千步騎夜襲烏巢燒糧」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=wuchao-raid
+🔍 「定軍山之戰黃忠居高臨下大破夏侯淵」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=dingjunshan
+📖 名句「以正合，以奇勝」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=zhengsheng
+📖 成語「避實擊虛」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=bishijixu
+📖 成語「背水一戰」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=beishuiyizhan
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
