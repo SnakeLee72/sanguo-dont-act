@@ -598,3 +598,33 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## CY01 三國成語大追緝①
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「『畫餅充飢』竟然真是三國正史，還是曹操的孫子說的」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=huabing-zhenjia
+🔍 「曹植在哥哥曹丕面前『七步成詩』，寫在正史《三國志》裡」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=qibuchengshi-zhenjia
+📖 成語「畫餅充飢」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=huabing
+📖 成語「七步成詩」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=qibuchengshi
+📖 成語「草木皆兵」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=caomujiebing
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「『畫餅充飢』竟然真是三國正史，還是曹操的孫子說的」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=huabing-zhenjia
+🔍 「曹植在哥哥曹丕面前『七步成詩』，寫在正史《三國志》裡」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=qibuchengshi-zhenjia
+📖 成語「畫餅充飢」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=huabing
+📖 成語「七步成詩」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=qibuchengshi
+📖 成語「草木皆兵」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=caomujiebing
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
