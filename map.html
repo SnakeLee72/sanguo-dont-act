@@ -138,6 +138,24 @@
   .tl-cta { display: flex; gap: 10px; align-items: center; text-decoration: none; color: var(--ink); background: #FFF6E2; border: 2px solid var(--lantern); border-radius: 14px; padding: 12px 14px; font-size: 16px; }
   .tl-cta:hover { border-color: var(--curtain); }
   .tl-cta b { color: var(--curtain); }
+  .tour-card { max-width: 880px; margin: 0 auto 22px; background: #FFF8EA; border: 2px solid var(--lantern); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .tour-card summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; font-weight: 700; color: var(--ink); }
+  .tour-card summary::-webkit-details-marker { display: none; }
+  .tour-card summary:hover { background: #FFF2D6; }
+  .tour-title { display: flex; flex-direction: column; gap: 2px; }
+  .tour-title b { font-family: var(--head); font-size: 20px; color: var(--curtain); }
+  .tour-title span { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .tour-pill { flex-shrink: 0; font-size: 14px; font-weight: 700; color: #FFF8EA; background: var(--curtain); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+  .tour-card[open] .tour-pill::before { content: "收合影片 ▲"; }
+  .tour-card:not([open]) .tour-pill::before { content: "▶ 展開 90 秒導覽"; }
+  .tour-body { padding: 0 18px 18px; display: grid; gap: 12px; }
+  .tour-frame { position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #2A140B; }
+  .tour-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .tour-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  @media (max-width: 560px) {
+    .tour-card summary { flex-direction: column; align-items: flex-start; padding: 14px; }
+    .tour-title b { font-size: 18px; }
+  }
 </style>
 </head>
 <body data-page="map">
@@ -151,6 +169,22 @@
   </section>
   <section class="section">
     <div class="wrap">
+      <details class="tour-card" id="tourCard">
+        <summary>
+          <span class="tour-title">
+            <b>🚂 紙上三國：正史打假大縱走（90 秒導覽）</b>
+            <span>跟著曹操、諸葛亮、小喬搭紙雕木牛小火車，從涿郡一路開到五丈原，一次看 11 個史實現場！</span>
+          </span>
+          <span class="tour-pill" aria-hidden="true"></span>
+        </summary>
+        <div class="tour-body">
+          <div class="tour-frame" id="tourFrame"></div>
+          <div class="tour-links">
+            <span>涵蓋 11 站：桃園三結義 → 虎牢關 → 官渡 → 隆中 → 長坂坡 → 赤壁 → 益陽 → 定軍山 → 成都 → 南中 → 五丈原</span>
+            <a class="btn btn-line btn-sm" href="wiki.html#stories">🔍 去小百科翻牌查核 →</a>
+          </div>
+        </div>
+      </details>
       <div class="tl-box" id="tl"></div>
     </div>
   </section>
@@ -160,5 +194,22 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/map.js"></script>
+<script>
+(function () {
+  const card = document.getElementById("tourCard");
+  const box = document.getElementById("tourFrame");
+  if (!card || !box) return;
+  card.addEventListener("toggle", () => {
+    if (card.open && !box.firstChild) {
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/F12B-n0enSw?rel=0";
+      f.title = "紙上三國：正史打假大縱走｜三國別演了";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      box.appendChild(f);
+    }
+  });
+})();
+</script>
 </body>
 </html>
