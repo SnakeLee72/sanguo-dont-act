@@ -39,6 +39,16 @@ const EPISODES = [
     related: { people: ["sunquan", "zhouyu", "zhugeliang"], idioms: [], stories: [] }
   },
   {
+    code: "MV04", type: "mv", label: "小喬主題曲", status: "published", person: "xiaoqiao",
+    title: "「假戲說拜拜」小喬主題曲 MV",
+    question: "清茶與合約先放一邊，今天假戲通通說拜拜！",
+    lesson: "",
+    desc: "小喬主題曲《假戲說拜拜》！誰說小喬只能待在江東陪喝茶？清茶與合約先放一邊，小喬拿著麥克風，微笑把歷史課本沒寫的那些秘密全部攤在陽光下！",
+    date: "2026-12-02", length: "3:55",
+    youtube: "8Ecc6WybNBM", spotify: "",
+    related: { people: ["xiaoqiao", "zhouyu"], idioms: [], stories: ["tongque-erqiao", "chibi"] }
+  },
+  {
     code: "PV02", type: "mv", label: "紙上導覽", status: "published", person: "",
     title: "紙上三國：正史打假大縱走",
     question: "90 秒搭紙雕木牛小火車，環遊 11 個三國史實現場！",
@@ -771,7 +781,9 @@ const STORIES = [
   { id: "qibuchengshi-zhenjia", title: "曹植在哥哥曹丕面前『七步成詩』，寫在正史《三國志》裡", verdict: "adapted", verdictText: "兄弟猜忌為真，限七步作詩非正史", people: ["caocao"], episode: "CY01", claimLabel: "常見說法",
     novel: "曹丕當上皇帝後逼弟弟曹植在七步之內寫出詩，不然就處死，曹植當場吟出「煮豆燃豆萁」。", history: "曹丕即位後猜忌弟弟曹植、曹植屢遭貶削，《三國志・陳思王植傳》確有記載；但「限七步作詩」在正文與裴注裡都找不到，最早見於南朝《世說新語・文學》，再經《三國演義》第七十九回渲染。《世說新語》是六句版，與四句版有別，屬於後世筆記與小說的場面，並非正史。" },
   { id: "caomujiebing-sanguo", title: "『草木皆兵』是三國時代赤壁或空城計的成語", verdict: "fiction", verdictText: "晚了一百多年，不是三國", people: [], episode: "CY01", claimLabel: "常見誤會",
-    novel: "打仗嚇到把風吹草動都看成伏兵，「草木皆兵」一定是三國時期曹軍或司馬懿的故事。", history: "別演了！這出自《晉書・苻堅載記》：西元 383 年淝水之戰，前秦苻堅登壽陽城，望見八公山草木被風吹動，都看成人形士兵，心裡發慌。三國在西元 280 年晉滅吳就結束了，淝水之戰晚了一百多年，千萬別寫進三國作文裡！" }
+    novel: "打仗嚇到把風吹草動都看成伏兵，「草木皆兵」一定是三國時期曹軍或司馬懿的故事。", history: "別演了！這出自《晉書・苻堅載記》：西元 383 年淝水之戰，前秦苻堅登壽陽城，望見八公山草木被風吹動，都看成人形士兵，心裡發慌。三國在西元 280 年晉滅吳就結束了，淝水之戰晚了一百多年，千萬別寫進三國作文裡！" },
+  { id: "tongque-erqiao", title: "曹操打赤壁之戰，是為了把大喬、小喬搶進銅雀台", verdict: "fiction", verdictText: "詩人與小說的想像", people: ["xiaoqiao", "caocao", "zhouyu"], episode: "MV04",
+    novel: "曹操在〈銅雀台賦〉裡寫要搶江東的大喬、小喬放進銅雀台，諸葛亮唸這段賦激怒周瑜，才促成赤壁之戰。", history: "這出自唐朝杜牧詩句「銅雀春深鎖二喬」，以及《三國演義》第四十四回諸葛亮改寫賦文的橋段。正史《三國志・武帝紀》記載赤壁之戰發生在西元 208 年，而曹操直到 210 年才在鄴城蓋銅雀台、曹植 212 年才寫〈登臺賦〉，時間晚了好幾年，賦裡更沒有提到二喬！" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
