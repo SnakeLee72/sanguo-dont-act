@@ -21,6 +21,15 @@ const HOSTS = [
 /* ---------------- 📻 節目單集 ---------------- */
 const EPISODES = [
   {
+    code: "EP13", type: "ep", status: "upcoming", person: "",
+    title: "劉禪來作客",
+    question: "被貼上『扶不起』標籤的時候，怎麼找回屬於自己的步調與生存智慧？",
+    lesson: "",
+    desc: "第 13 集預告！在亂世裡當了整整四十一年皇帝、最後還平安善終的劉禪要來作客！他到底是真傻，還是大智若愚的保命高手？快來投稿問他！",
+    date: "", length: "", youtube: "", spotify: "",
+    related: { people: ["liubei", "zhugeliang"], idioms: ["lebusishu"], stories: ["shuaidou"] }
+  },
+  {
     code: "SB05", type: "sp", status: "upcoming", person: "",
     title: "孫子兵法：行軍篇＋地形篇＋九地篇",
     question: "古人怎麼靠看飛鳥、看灰塵抓敵人？馬謖失街亭又犯了哪條地形大忌？",
@@ -30,13 +39,14 @@ const EPISODES = [
     related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: [], stories: [] }
   },
   {
-    code: "EP12", type: "ep", status: "upcoming", person: "",
+    code: "EP12", type: "ep", status: "published", person: "lusu",
     title: "魯肅來作客",
-    question: "當別人把你的善良與退讓當成好欺負時，怎麼展現真正的格局？",
-    lesson: "",
-    desc: "第 12 集預告！在《三國演義》裡老是被演成「憨厚老實人」的東吳大將魯肅，在正史《三國志》裡其實是提出「聯劉抗曹」大戰略、眼光比誰都遠的頂級戰略家！你有什麼問題想問他？",
-    date: "", length: "", youtube: "", spotify: "",
-    related: { people: ["sunquan", "zhouyu", "zhugeliang"], idioms: [], stories: [] }
+    question: "被當成好欺負時，怎麼展現真正的格局？",
+    lesson: "真正的善良不是沒有底線的妥協，而是看清大局後依然選擇大方，守住原則時卻比誰都堅定；格局夠大，就沒有人能欺負你。",
+    desc: "第十二集來賓是諸葛亮最敬佩的東吳頂級戰略家魯肅！從「指囷相贈」三千斛米、早〈隆中對〉七年的《榻上策》、力勸孫權「借荊州」抗曹，到主動約關羽「單刀赴會」——看懂他小事看大局、底線亮劍的真功夫！",
+    date: "2026-12-04", length: "17:32",
+    youtube: "BqwqaoSntzU", spotify: "4kc74lCrS6Ppi7gf6pgpE4",
+    related: { people: ["lusu", "sunquan", "zhouyu", "zhugeliang", "guanyu"], idioms: ["zhikun", "dandaofuhui"], stories: ["lusu-tashangce", "lusu-jiejingzhou", "dandaofuhui-host"] }
   },
   {
     code: "SB04", type: "sp", status: "published", person: "",
@@ -456,6 +466,22 @@ const PEOPLE = [
     quizBlurb: "你不在意別人怎麼貼標籤，習慣用真正的實力與好奇心把難題一一拆解！"
   },
   {
+    id: "lusu", name: "魯肅", zi: "子敬", faction: "wu", life: "172－217", role: "guest", episode: "EP12",
+    tags: ["指囷相贈", "榻上策", "戰略家"],
+    oneLine: "東吳頂級戰略家，看似溫厚大方卻比誰都看清大局，提出「聯劉抗曹」的關鍵藍圖。",
+    history: [
+      "《三國志・吳書・魯肅傳》記載他「家富於財，性好施與」「思度弘遠，有過人之明」，周瑜缺糧時他曾直接指著三千斛糧倉「指囷相贈」。",
+      "西元 200 年與剛接掌江東的孫權「合榻對飲」密談《榻上策》，畫出鼎足江東的戰略藍圖，比諸葛亮〈隆中對〉還早七年。",
+      "赤壁戰前力促孫劉結盟，赤壁後又力勸孫權把南郡借給劉備共同抗曹，曹操聽聞時驚得「方作書，落筆於地」。",
+      "武藝精湛，早年被袁術追趕時能「引弓射之，矢皆洞貫」追兵盾牌，並非只會搓手的書生；周瑜臨終上書推薦「可以代瑜」（魯肅從未任大都督）。"
+    ],
+    myths: [
+      { novel: "在《三國演義》裡老實受氣，草船借箭與三氣周瑜時常被諸葛亮和周瑜兩頭瞞。", truth: "這是小說為了襯托周瑜急躁與諸葛亮神機妙算的戲劇設計；正史魯肅極有戰略定見，深受孫權敬重。" },
+      { novel: "「單刀赴會」是關羽單槍匹馬去東吳虎穴反客為主，挾持魯肅脫身。", truth: "《三國志》記載西元 215 年是魯肅主動約關羽「各駐兵馬百步上，但諸將軍單刀俱會」，還當面責問到關羽無言以對！" }
+    ],
+    quizBlurb: "你看事情總是看得比別人更遠一步。平時溫和好相處，遇到原則問題卻比誰都堅定！"
+  },
+  {
     id: "caocao", name: "曹操", zi: "孟德", faction: "wei", life: "155－220", role: "host", episode: "EP10",
     tags: ["主持人", "唯才是舉", "詩人"],
     oneLine: "節目主持人之一。統一北方的政治家、軍事家，也是傑出的詩人。",
@@ -705,6 +731,20 @@ const IDIOMS = [
     story: "《孫子兵法・軍爭篇》寫「歸師勿遏，圍師必闕，窮寇勿迫」，孫子原文用「迫」字（逼得太緊），後來常說成「窮寇勿追」。包圍或追擊時留一點缺口與台階，對方才有退路、不會死戰到底。",
     example: "同學已經承認錯誤想道歉了，就留個台階給他下，「窮寇勿追」，大家才能和好。",
     people: ["caocao"], episode: "SB04"
+  },
+  {
+    id: "zhikun", word: "指囷相贈", sourceType: "history", source: "《三國志・吳書・魯肅傳》",
+    meaning: "指著糧倉相送，形容大方豪爽地幫助真正需要幫忙、值得託付的朋友。",
+    story: "周瑜擔任居巢長時帶了幾百人路過向魯肅求糧，魯肅家有兩座各裝三千斛米的大圓倉，他二話不說指著其中一座就全部送給周瑜！兩人從此成為生死之交。",
+    example: "朋友為了趕校刊作品缺器材，他立刻把自己整套工具借出，非常有指囷相贈的義氣。",
+    people: ["lusu", "zhouyu"], episode: "EP12"
+  },
+  {
+    id: "dandaofuhui", word: "單刀赴會", sourceType: "history", source: "《三國志・吳書・魯肅傳》",
+    meaning: "原本指將領各帶一把隨身佩刀就親自前往談判，後來常比喻有膽識地單獨面對困難或強敵。",
+    story: "西元 215 年孫權與劉備在益陽對峙，魯肅主動邀關羽各把軍隊停在一百步外，「但諸將軍單刀俱會」面對面談判，當場嚴厲指責關羽失信、讓關羽無言以對。《三國演義》把這段改成關羽赴東吳鴻門宴反客為主，跟正史剛好相反喔！",
+    example: "雖然只有他一個人代表班上去跟評審老師說明，卻能條理分明、鎮定應對，頗有單刀赴會的氣勢。",
+    people: ["lusu", "guanyu"], episode: "EP12"
   }
 ];
 
@@ -820,7 +860,13 @@ const STORIES = [
   { id: "fenglin-source", title: "『風林火山』是日本戰國武將武田信玄發明的兵法口號", verdict: "fiction", verdictText: "出自《孫子兵法・軍爭篇》", people: [], episode: "SB04", claimLabel: "常見誤會",
     novel: "在遊戲和戲劇裡常看到日本戰國大名武田信玄的「風林火山」軍旗，有人以為這四個字是他原創的。", history: "不是喔！武田信玄確實用「風林火山」當軍旗，但這四個字源自兩千多年前的《孫子兵法・軍爭篇》：「其疾如風，其徐如林，侵掠如火，不動如山。」武田信玄也是在引用孫武的話！" },
   { id: "zhangxiu-zhui", title: "張繡第一次追擊撤退的曹操慘敗，聽賈詡的話馬上再追一次反而打贏", verdict: "true", people: ["caocao"], episode: "SB04", claimLabel: "正史記載",
-    novel: "曹操撤軍時，張繡不聽勸去追擊結果打輸；軍師賈詡這時卻叫他立刻再追一次，張繡竟然反敗為勝！", history: "是真的！《三國志・魏書・張繡傳》與〈賈詡傳〉記載建安三年（198 年）曹操撤軍時親自斷後、戰力正強，賈詡斷言「追必敗」；等張繡敗歸，曹操急著回許都沒再嚴加防備，賈詡便改說「促更追之，更戰必勝」，張繡聽從果然大勝！正好印證〈軍爭篇〉看準節奏與變通的智慧。" }
+    novel: "曹操撤軍時，張繡不聽勸去追擊結果打輸；軍師賈詡這時卻叫他立刻再追一次，張繡竟然反敗為勝！", history: "是真的！《三國志・魏書・張繡傳》與〈賈詡傳〉記載建安三年（198 年）曹操撤軍時親自斷後、戰力正強，賈詡斷言「追必敗」；等張繡敗歸，曹操急著回許都沒再嚴加防備，賈詡便改說「促更追之，更戰必勝」，張繡聽從果然大勝！正好印證〈軍爭篇〉看準節奏與變通的智慧。" },
+  { id: "lusu-tashangce", title: "魯肅提出的『榻上策』戰略藍圖，比諸葛亮〈隆中對〉還早七年", verdict: "true", people: ["lusu", "sunquan", "zhugeliang"], episode: "EP12", claimLabel: "正史記載",
+    novel: "大家都以為諸葛亮的〈隆中對〉最早規劃出三分天下的藍圖，其實東吳魯肅早在好幾年前就提出類似戰略！", history: "是真的！《三國志・吳書・魯肅傳》記載西元 200 年孫權剛接手江東，魯肅與他「合榻對飲」分析曹操一時難除，不如鼎足江東、進取荊州以圖天下，比西元 207 年的〈隆中對〉還早整整七年！" },
+  { id: "lusu-jiejingzhou", title: "魯肅力勸孫權『借荊州』給劉備，氣得曹操寫信寫到筆掉在地上", verdict: "true", people: ["lusu", "sunquan", "caocao", "liubei"], episode: "EP12", claimLabel: "正史記載",
+    novel: "演義把東吳借荊州演成周瑜和魯肅被諸葛亮騙了，其實借出南郡反而是魯肅主動勸孫權的妙計！", history: "是真的！《三國志・吳書・魯肅傳》記載赤壁之後魯肅主動「勸權以荊州借備，與共拒曹公」，好讓劉備替東吳分擔北邊曹操的壓力；曹操正在寫信時聽說孫權把土地借給劉備，嚇得「方作書，落筆於地」！" },
+  { id: "dandaofuhui-host", title: "『單刀赴會』是關羽單槍匹馬去東吳赴宴，把魯肅嚇得不敢動", verdict: "adapted", verdictText: "是魯肅主動約關羽，還把關羽問倒", people: ["lusu", "guanyu"], episode: "EP12",
+    novel: "《三國演義》寫魯肅設鴻門宴想討回荊州，關羽卻只帶一把青龍偃月刀赴宴，抓著魯肅的手大笑脫身。", history: "小說顛倒了主客！《三國志・吳書・魯肅傳》記載西元 215 年益陽對峙時，是魯肅主動邀關羽「各駐兵馬百步上，但諸將軍單刀俱會」，當面嚴詞責備關羽失信、把關羽講到無言以對，最後雙方才畫湘水為界講和。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -831,19 +877,20 @@ const CANDIDATES = [
   { id: "huatuo", name: "華佗", faction: "qun", teaser: "神醫真的想幫曹操開腦嗎？" },
   { id: "diaochan", name: "貂蟬", faction: "qun", teaser: "四大美女之一……但她真的存在嗎？" },
   { id: "sunce", name: "孫策", faction: "wu", teaser: "小霸王打下江東，為什麼那麼年輕就走了？" },
-  { id: "lusu", name: "魯肅", faction: "wu", teaser: "小說把他寫成老好人，正史卻是戰略高手！" },
   { id: "lvmeng", name: "呂蒙", faction: "wu", teaser: "從不讀書到讓人刮目相看，白衣渡江的主角。" },
   { id: "jiangwei", name: "姜維", faction: "shu", teaser: "諸葛亮的接班人，一個人扛起北伐。" },
   { id: "dongzhuo", name: "董卓", faction: "qun", teaser: "大反派也有話要說？" },
   { id: "liushan", name: "劉禪", faction: "shu", teaser: "「樂不思蜀」的阿斗，真的是扶不起嗎？" },
-  { id: "guojia", name: "郭嘉", faction: "wei", teaser: "曹操最信任的天才軍師。" }
+  { id: "guojia", name: "郭嘉", faction: "wei", teaser: "曹操最信任的天才軍師。" },
+  { id: "zhangliao", name: "張遼", faction: "wei", teaser: "逍遙津八百破十萬，連孫權都差點被他抓走！" }
 ];
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
+  { id: "t-liushan", type: "人物", title: "劉禪來作客：被叫「扶不起」的阿斗，其實當了 41 年皇帝", status: "recording", episode: "EP13" },
   { id: "t-sb05", type: "故事", title: "孫子兵法 SB05：行軍篇、地形篇與九地篇，看懂自然線索與置之死地而後生", status: "recording", episode: "SB05" },
   { id: "t-sb04", type: "故事", title: "孫子兵法 SB04：軍爭篇與九變篇，為什麼故意繞遠路反而更快", status: "aired", episode: "SB04" },
-  { id: "t-lusu", type: "人物", title: "魯肅來作客：被演成老好人的頂級戰略家", status: "recording", episode: "EP12" },
+  { id: "t-lusu", type: "人物", title: "魯肅來作客：被演成老好人的頂級戰略家", status: "aired", episode: "EP12" },
   { id: "t-cy01", type: "成語", title: "三國成語大追緝 CY01：畫餅充飢、七步成詩、草木皆兵哪個才是正史？", status: "aired", episode: "CY01" },
   { id: "t-sb03", type: "故事", title: "孫子兵法 SB03：兵勢篇與虛實篇，怎麼靠位置與節奏借力使力", status: "aired", episode: "SB03" },
   { id: "t-yueying", type: "人物", title: "黃月英來作客：打破刻板印象、用實力說話", status: "aired", episode: "EP11" },
@@ -867,7 +914,7 @@ const TOPICS = [
 /* ---------------- 🎭 你是哪位三國人物 ---------------- */
 const PERSONA_QUIZ = [
   { q: "分組報告，大家都不想當組長，你會……", options: [
-    { t: "我來！先幫大家分工。", p: ["sunquan", "liubei"] },
+    { t: "我來！先幫大家分工。", p: ["sunquan", "liubei", "lusu"] },
     { t: "我負責最難的部分，交給我。", p: ["zhaoyun", "guanyu", "huangyueying"] },
     { t: "先觀察一下，等最好的時機再出手。", p: ["simayi", "luxun"] },
     { t: "誰的組最強，我就去哪一組！", p: ["lvbu"] } ] },
@@ -880,7 +927,7 @@ const PERSONA_QUIZ = [
     { t: "當場大聲說清楚！", p: ["zhangfei", "guanyu"] },
     { t: "先冷靜，用行動證明自己。", p: ["luxun", "zhaoyun", "huangyueying"] },
     { t: "笑笑不生氣，時間會證明一切。", p: ["simayi", "zhouyu"] },
-    { t: "找大家一起聊聊，把話講開。", p: ["liubei", "sunquan"] } ] },
+    { t: "找大家一起聊聊，把話講開。", p: ["liubei", "sunquan", "lusu"] } ] },
   { q: "你最喜歡的下課活動是……", options: [
     { t: "打球、跑步，動起來最開心！", p: ["zhangfei", "lvbu"] },
     { t: "彈琴、畫畫，做點有美感的事。", p: ["zhouyu"] },
@@ -891,18 +938,18 @@ const PERSONA_QUIZ = [
     { t: "直接去要回來！", p: ["zhangfei", "lvbu"] },
     { t: "提醒一次，相信他會還。", p: ["guanyu", "liubei"] },
     { t: "先不說，看看他什麼時候想起來。", p: ["simayi"] },
-    { t: "想一個不傷感情的方法提醒他。", p: ["zhouyu", "luxun", "sunquan"] } ] },
+    { t: "想一個不傷感情的方法提醒他。", p: ["zhouyu", "luxun", "sunquan", "lusu"] } ] },
   { q: "如果你有一個超能力，你想要……", options: [
     { t: "永遠不會害怕。", p: ["zhaoyun"] },
     { t: "天下無敵的力量。", p: ["lvbu", "guanyu"] },
     { t: "看穿每個人在想什麼。", p: ["simayi", "zhouyu"] },
-    { t: "讓大家都願意跟我一起努力。", p: ["liubei", "sunquan"] },
+    { t: "讓大家都願意跟我一起努力。", p: ["liubei", "sunquan", "lusu"] },
     { t: "生氣時能瞬間冷靜。", p: ["zhangfei", "luxun"] } ] },
   { q: "你最想聽到別人怎麼稱讚你？", options: [
     { t: "「有你在，我就放心了。」", p: ["zhaoyun", "liubei"] },
     { t: "「你說到做到，超有信用！」", p: ["guanyu"] },
     { t: "「你好有耐心，好沉得住氣。」", p: ["simayi", "luxun"] },
-    { t: "「你好有才華，又很大方！」", p: ["zhouyu", "huangyueying"] },
+    { t: "「你好有才華，又很大方！」", p: ["zhouyu", "huangyueying", "lusu"] },
     { t: "「你超勇敢、超講義氣！」", p: ["zhangfei", "lvbu", "sunquan"] } ] }
 ];
 

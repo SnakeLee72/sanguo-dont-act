@@ -710,3 +710,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## EP12 魯肅來作客
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 魯肅人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=yt#p=lusu
+🔍 「魯肅提出的『榻上策』戰略藍圖，比諸葛亮〈隆中對〉還早七年」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=lusu-tashangce
+🔍 「魯肅力勸孫權『借荊州』給劉備，氣得曹操寫信寫到筆掉在地上」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=lusu-jiejingzhou
+📖 成語「指囷相贈」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=zhikun
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 魯肅人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=spotify#p=lusu
+🔍 「魯肅提出的『榻上策』戰略藍圖，比諸葛亮〈隆中對〉還早七年」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=lusu-tashangce
+🔍 「魯肅力勸孫權『借荊州』給劉備，氣得曹操寫信寫到筆掉在地上」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=lusu-jiejingzhou
+📖 成語「指囷相贈」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=zhikun
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
