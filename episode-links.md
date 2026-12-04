@@ -680,3 +680,33 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## SB04 孫子兵法：軍爭篇＋九變篇
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「曹操北征烏桓遇到大路淹水，改走荒廢兩百年小路奇襲白狼山」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=bailangshan-yiyu
+🔍 「『風林火山』是日本戰國武將武田信玄發明的兵法口號」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=fenglin-source
+📖 成語「以迂為直」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=yiyuweizhi
+📖 名句「風林火山（其疾如風，其徐如林）」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=fenglinhuoshan
+📖 名句「窮寇勿追（窮寇勿迫）」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=qiongkouwupo
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「曹操北征烏桓遇到大路淹水，改走荒廢兩百年小路奇襲白狼山」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=bailangshan-yiyu
+🔍 「『風林火山』是日本戰國武將武田信玄發明的兵法口號」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=fenglin-source
+📖 成語「以迂為直」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=yiyuweizhi
+📖 名句「風林火山（其疾如風，其徐如林）」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=fenglinhuoshan
+📖 名句「窮寇勿追（窮寇勿迫）」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=qiongkouwupo
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+

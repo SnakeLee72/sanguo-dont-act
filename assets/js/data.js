@@ -21,11 +21,11 @@ const HOSTS = [
 /* ---------------- 📻 節目單集 ---------------- */
 const EPISODES = [
   {
-    code: "SB04", type: "sp", status: "upcoming", person: "",
-    title: "孫子兵法：軍爭篇＋九變篇",
-    question: "為什麼有時候「故意繞遠路」，反而比別人更快到達？",
+    code: "SB05", type: "sp", status: "upcoming", person: "",
+    title: "孫子兵法：行軍篇＋地形篇＋九地篇",
+    question: "古人怎麼靠看飛鳥、看灰塵抓敵人？馬謖失街亭又犯了哪條地形大忌？",
     lesson: "",
-    desc: "《三國別演了 × 孫子兵法》第四集預告！兩點之間直線最短，為什麼孫子卻說「以迂為直」？還有千萬別把對手逼進死胡同！",
+    desc: "《三國別演了 × 孫子兵法》第五集預告！一次看懂〈行軍〉〈地形〉〈九地〉三篇：從自然界線索判讀敵情、看清地形禁忌，再讀懂什麼叫「置之死地而後生」！",
     date: "", length: "", youtube: "", spotify: "",
     related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: [], stories: [] }
   },
@@ -37,6 +37,16 @@ const EPISODES = [
     desc: "第 12 集預告！在《三國演義》裡老是被演成「憨厚老實人」的東吳大將魯肅，在正史《三國志》裡其實是提出「聯劉抗曹」大戰略、眼光比誰都遠的頂級戰略家！你有什麼問題想問他？",
     date: "", length: "", youtube: "", spotify: "",
     related: { people: ["sunquan", "zhouyu", "zhugeliang"], idioms: [], stories: [] }
+  },
+  {
+    code: "SB04", type: "sp", status: "published", person: "",
+    title: "孫子兵法：軍爭篇＋九變篇",
+    question: "故意繞遠路反而贏？還有千萬別把對手逼進死胡同！",
+    lesson: "搶先一步不靠蠻衝，懂變通、留台階、提前做好準備，才是讓自己從容過關的真正底氣！",
+    desc: "《三國別演了 × 孫子兵法》第四集！讀第 7 篇〈軍爭篇〉與第 8 篇〈九變篇〉：從曹操白狼山繞路破烏桓、白馬聲東擊西、張繡追曹軍先敗後勝，看懂「以迂為直」「風林火山」「窮寇勿迫」與未雨綢繆！",
+    date: "2026-12-03", length: "13:45",
+    youtube: "DowO-t3Ac4g", spotify: "2ARfEWCR3cdgODNYM0ksN1",
+    related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: ["yiyuweizhi", "fenglinhuoshan", "qiongkouwupo"], stories: ["bailangshan-yiyu", "fenglin-source", "zhangxiu-zhui"] }
   },
   {
     code: "MV04", type: "mv", label: "小喬主題曲", status: "published", person: "xiaoqiao",
@@ -674,6 +684,27 @@ const IDIOMS = [
     story: "西元 383 年淝水之戰，前秦苻堅登壽陽城，望見八公山草木被風吹動，都看成人形士兵，心裡發慌。常被誤以為是《空城計》或赤壁的場面，其實三國在西元 280 年晉滅吳就結束了，淝水之戰晚了一百多年，寫三國主題作文時可別用錯時代喔！",
     example: "看恐怖片看到一半，他連窗簾被風吹動都草木皆兵，嚇得跳起來。",
     people: [], episode: "CY01"
+  },
+  {
+    id: "yiyuweizhi", word: "以迂為直", sourceType: "other", source: "《孫子兵法・軍爭篇》",
+    meaning: "有時候故意繞一條比較遠、但沒人防備的路，反而比直衝擁擠的主線更快達成目標。",
+    story: "《孫子兵法・軍爭篇》指出「軍爭之難者，以迂為直，以患為利」。西元 207 年曹操北征烏桓，正面大路被大雨淹斷，他採納田疇帶路改走兩百多年無人行走的盧龍塞小路、並依郭嘉建議丟下笨重糧車輕裝急行，繞遠路反而奇襲白狼山成功。",
+    example: "假日高速公路大塞車，改走省道雖然距離長一點，卻能「以迂為直」準時抵達外婆家！",
+    people: ["caocao"], episode: "SB04"
+  },
+  {
+    id: "fenglinhuoshan", word: "風林火山（其疾如風，其徐如林）", sourceType: "other", source: "《孫子兵法・軍爭篇》",
+    meaning: "行動快速像狂風、列陣整齊安靜像森林、進攻猛烈像大火、防守穩固像大山。",
+    story: "「風林火山」最早出自《孫子兵法・軍爭篇》原文：「其疾如風，其徐如林，侵掠如火，不動如山，難知如陰，動如雷震。」意思是軍隊該快時要像風、該靜時要像林，每種節奏都收放自如，後來也被日本戰國武將武田信玄借用為軍旗。",
+    example: "大隊接力交棒衝刺時要「其疾如風」，站上起跑線等鳴槍時則要「不動如山」。",
+    people: ["caocao", "zhugeliang"], episode: "SB04"
+  },
+  {
+    id: "qiongkouwupo", word: "窮寇勿追（窮寇勿迫）", sourceType: "other", source: "《孫子兵法・軍爭篇》",
+    meaning: "不要把走投無路的對手逼進絕境，以免對方拚死反撲造成兩敗俱傷。",
+    story: "《孫子兵法・軍爭篇》寫「歸師勿遏，圍師必闕，窮寇勿迫」，孫子原文用「迫」字（逼得太緊），後來常說成「窮寇勿追」。包圍或追擊時留一點缺口與台階，對方才有退路、不會死戰到底。",
+    example: "同學已經承認錯誤想道歉了，就留個台階給他下，「窮寇勿追」，大家才能和好。",
+    people: ["caocao"], episode: "SB04"
   }
 ];
 
@@ -783,7 +814,13 @@ const STORIES = [
   { id: "caomujiebing-sanguo", title: "『草木皆兵』是三國時代赤壁或空城計的成語", verdict: "fiction", verdictText: "晚了一百多年，不是三國", people: [], episode: "CY01", claimLabel: "常見誤會",
     novel: "打仗嚇到把風吹草動都看成伏兵，「草木皆兵」一定是三國時期曹軍或司馬懿的故事。", history: "別演了！這出自《晉書・苻堅載記》：西元 383 年淝水之戰，前秦苻堅登壽陽城，望見八公山草木被風吹動，都看成人形士兵，心裡發慌。三國在西元 280 年晉滅吳就結束了，淝水之戰晚了一百多年，千萬別寫進三國作文裡！" },
   { id: "tongque-erqiao", title: "曹操打赤壁之戰，是為了把大喬、小喬搶進銅雀台", verdict: "fiction", verdictText: "詩人與小說的想像", people: ["xiaoqiao", "caocao", "zhouyu"], episode: "MV04",
-    novel: "曹操在〈銅雀台賦〉裡寫要搶江東的大喬、小喬放進銅雀台，諸葛亮唸這段賦激怒周瑜，才促成赤壁之戰。", history: "這出自唐朝杜牧詩句「銅雀春深鎖二喬」，以及《三國演義》第四十四回諸葛亮改寫賦文的橋段。正史《三國志・武帝紀》記載赤壁之戰發生在西元 208 年，而曹操直到 210 年才在鄴城蓋銅雀台、曹植 212 年才寫〈登臺賦〉，時間晚了好幾年，賦裡更沒有提到二喬！" }
+    novel: "曹操在〈銅雀台賦〉裡寫要搶江東的大喬、小喬放進銅雀台，諸葛亮唸這段賦激怒周瑜，才促成赤壁之戰。", history: "這出自唐朝杜牧詩句「銅雀春深鎖二喬」，以及《三國演義》第四十四回諸葛亮改寫賦文的橋段。正史《三國志・武帝紀》記載赤壁之戰發生在西元 208 年，而曹操直到 210 年才在鄴城蓋銅雀台、曹植 212 年才寫〈登臺賦〉，時間晚了好幾年，賦裡更沒有提到二喬！" },
+  { id: "bailangshan-yiyu", title: "曹操北征烏桓遇到大路淹水，改走荒廢兩百年小路奇襲白狼山", verdict: "true", people: ["caocao"], episode: "SB04", claimLabel: "正史記載",
+    novel: "曹操攻打烏桓時正面道路積水難行，竟然改走兩百多年沒人走的盧龍塞小路，還丟下糧車輕裝急行。", history: "是真的！《三國志・魏書・武帝紀》與〈郭嘉傳〉記載建安十二年（西元 207 年），曹操聽從田疇帶路走盧龍塞無人故道，並依郭嘉建議「留輜重，輕兵兼道以出」，成功在白狼山打得烏桓措手不及，正是〈軍爭篇〉「以迂為直」的實戰。" },
+  { id: "fenglin-source", title: "『風林火山』是日本戰國武將武田信玄發明的兵法口號", verdict: "fiction", verdictText: "出自《孫子兵法・軍爭篇》", people: [], episode: "SB04", claimLabel: "常見誤會",
+    novel: "在遊戲和戲劇裡常看到日本戰國大名武田信玄的「風林火山」軍旗，有人以為這四個字是他原創的。", history: "不是喔！武田信玄確實用「風林火山」當軍旗，但這四個字源自兩千多年前的《孫子兵法・軍爭篇》：「其疾如風，其徐如林，侵掠如火，不動如山。」武田信玄也是在引用孫武的話！" },
+  { id: "zhangxiu-zhui", title: "張繡第一次追擊撤退的曹操慘敗，聽賈詡的話馬上再追一次反而打贏", verdict: "true", people: ["caocao"], episode: "SB04", claimLabel: "正史記載",
+    novel: "曹操撤軍時，張繡不聽勸去追擊結果打輸；軍師賈詡這時卻叫他立刻再追一次，張繡竟然反敗為勝！", history: "是真的！《三國志・魏書・張繡傳》與〈賈詡傳〉記載建安三年（198 年）曹操撤軍時親自斷後、戰力正強，賈詡斷言「追必敗」；等張繡敗歸，曹操急著回許都沒再嚴加防備，賈詡便改說「促更追之，更戰必勝」，張繡聽從果然大勝！正好印證〈軍爭篇〉看準節奏與變通的智慧。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -804,7 +841,8 @@ const CANDIDATES = [
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
-  { id: "t-sb04", type: "故事", title: "孫子兵法 SB04：軍爭篇與九變篇，為什麼故意繞遠路反而更快", status: "recording", episode: "SB04" },
+  { id: "t-sb05", type: "故事", title: "孫子兵法 SB05：行軍篇、地形篇與九地篇，看懂自然線索與置之死地而後生", status: "recording", episode: "SB05" },
+  { id: "t-sb04", type: "故事", title: "孫子兵法 SB04：軍爭篇與九變篇，為什麼故意繞遠路反而更快", status: "aired", episode: "SB04" },
   { id: "t-lusu", type: "人物", title: "魯肅來作客：被演成老好人的頂級戰略家", status: "recording", episode: "EP12" },
   { id: "t-cy01", type: "成語", title: "三國成語大追緝 CY01：畫餅充飢、七步成詩、草木皆兵哪個才是正史？", status: "aired", episode: "CY01" },
   { id: "t-sb03", type: "故事", title: "孫子兵法 SB03：兵勢篇與虛實篇，怎麼靠位置與節奏借力使力", status: "aired", episode: "SB03" },
