@@ -493,7 +493,7 @@
     footer.className = "footer";
     footer.innerHTML = `<div class="wrap">
       <div><h4>${esc(SITE.name)}</h4><p style="color:#D8BC98">${esc(SITE.slogan)}</p><p style="color:var(--lantern);margin-top:4px">${esc(SITE.tagline || "")}</p><p class="small" style="margin-top:8px;color:#B8987A">歷史喜劇＋史實查核，從小學生到大人都聽得懂，適合全家一起收聽。</p></div>
-      <div><h4>收聽節目</h4><a href="${SITE.youtube}" target="_blank" rel="noopener">📺 YouTube 頻道</a><a href="${SITE.spotify}" target="_blank" rel="noopener">🎧 Spotify Podcast</a>${SITE.applePodcast ? `<a href="${SITE.applePodcast}" target="_blank" rel="noopener">🎙️ Apple Podcasts</a>` : ""}</div>
+      <div><h4>收聽節目</h4><a href="${SITE.youtube}" target="_blank" rel="noopener">📺 YouTube 頻道</a><a href="${SITE.spotify}" target="_blank" rel="noopener">🎧 Spotify Podcast</a>${SITE.applePodcast ? `<a href="${SITE.applePodcast}" target="_blank" rel="noopener">🎙️ Apple Podcasts</a>` : ""}${SITE.rss ? `<a href="${SITE.rss}" target="_blank" rel="noopener">📡 RSS 訂閱</a>` : ""}</div>
       <div><h4>網站導覽</h4><div class="foot-links">${PAGES.flatMap(p => SUBNAV[p.key] ? SUBNAV[p.key].map(([, h, i, l]) => `<a href="${h}">${i} ${l}</a>`) : [`<a href="${p.href}">${p.ico} ${p.label}</a>`]).join("")}</div></div>
       <p class="copy">史實查核以陳壽《三國志》、裴松之注為主要依據；小說情節出自羅貫中《三國演義》。</p>
     </div>`;
