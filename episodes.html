@@ -84,6 +84,7 @@
         <a class="btn btn-red" href="request.html">🗳️ 前往點播台</a>
         <a class="btn btn-yt" id="ytBtn" target="_blank" rel="noopener">訂閱 YouTube</a>
         <a class="btn btn-sp" id="spBtn" target="_blank" rel="noopener">追蹤 Spotify</a>
+        <a class="btn btn-ap" id="apBtn" target="_blank" rel="noopener">追蹤 Apple Podcasts</a>
       </div>
     </div>
   </section>
@@ -95,7 +96,7 @@
 <script>
 (function () {
   const { $, $$, episodeCard, personById, openPlayer, epByCode, published, Cards } = SG;
-  $("#ytBtn").href = SITE.youtubeSubscribe; $("#spBtn").href = SITE.spotify;
+  $("#ytBtn").href = SITE.youtubeSubscribe; $("#spBtn").href = SITE.spotify; $("#apBtn").href = SITE.applePodcast;
 
   const FILTERS = [["all", "全部"], ["ep", "人物來作客"], ["sp", "特別篇"], ["mv", "MV・預告片"], ["unheard", "尚未收聽"]];
   let filter = "all", oldestFirst = false, q = "";

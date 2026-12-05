@@ -17,7 +17,7 @@
 | 技術 | 純 HTML / CSS / 原生 JavaScript。**沒有框架、沒有 npm 套件、沒有打包工具** |
 | 語言 | 網站內容一律**繁體中文（台灣用語）** |
 | 讀者 | 小學生到大人，以親子共聽為主 |
-| 節目來源 | YouTube：https://www.youtube.com/@sanguo-dont-act/videos<br>Spotify：https://open.spotify.com/show/3x36G48NufkZM1Er2Mvp2b |
+| 節目來源 | YouTube：https://www.youtube.com/@sanguo-dont-act/videos<br>Spotify：https://open.spotify.com/show/3x36G48NufkZM1Er2Mvp2b<br>Apple Podcasts：https://podcasts.apple.com/tw/podcast/%E4%B8%89%E5%9C%8B%E5%88%A5%E6%BC%94%E4%BA%86/id6843295213 |
 
 節目設定：曹操、諸葛亮、小喬三位主持人跨越時空，每集訪問一位三國人物；「史官提醒」負責區分《三國演義》（小說）與《三國志》（正史）。
 官方標語：「《三國演義》沒說的，今天當面問清楚！」／「曹操問動機，諸葛亮想辦法，小喬問真話。」
@@ -395,5 +395,6 @@ python -m http.server 8765
 | 2026-12-02 | 《紙上三國：正史打假大縱走》上架（PV02，`F12B-n0enSw`），於節目列表與地圖頁 `map.html` 恢復 90 秒導覽影片卡片；新增小喬「假戲說拜拜」主題曲 MV（MV04，`8Ecc6WybNBM`）與銅雀台二喬查核 |
 | 2026-12-04 | SB04 孫子兵法第四集（軍爭篇＋九變篇）上架；新增 SB05 預告、3 則成語/名句（以迂為直、風林火山、窮寇勿追）與 3 則查核（白狼山以迂為直、風林火山出處、張繡再追曹軍） |
 | 2026-12-04 | EP12 魯肅來作客上架；新增 `PEOPLE` 魯肅、武將卡圖 `lusu.webp`、2 則成語（指囷相贈、單刀赴會）、3 則查核（榻上策、借荊州落筆於地、單刀赴會主客）、心理測驗選項與 EP13 劉禪預告 |
+| 2026-12-05 | 新增 Apple Podcasts 收聽平台連結（`config.js`、首頁主視覺與 JSON-LD `sameAs`、`episodes.html`、全站頁尾與 `.btn-ap` 按鈕樣式） |
 
 > 每次完成一批更新，請在上表新增一行（日期用 YYYY-MM-DD）。

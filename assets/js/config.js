@@ -14,6 +14,7 @@ const SITE = {
   youtube: "https://www.youtube.com/@sanguo-dont-act/videos",
   youtubeSubscribe: "https://www.youtube.com/@sanguo-dont-act?sub_confirmation=1",
   spotify: "https://open.spotify.com/show/3x36G48NufkZM1Er2Mvp2b",
+  applePodcast: "https://podcasts.apple.com/tw/podcast/%E4%B8%89%E5%9C%8B%E5%88%A5%E6%BC%94%E4%BA%86/id6843295213",
   apiUrl: "https://script.google.com/macros/s/AKfycbx3D2hTO1Vsz_RhNWpr7Hyc7IarZXWG2wpjrIYQnvMAqMNIY-CzROm31BfneUlZEPxJ/exec",
   guestVotesPerDay: 3   // 每位聽眾每天可投「下一位來賓」幾票
 };

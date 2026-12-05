@@ -5,6 +5,7 @@
   $("#heroAbout").textContent = SITE.about;
   $("#ytBtn").href = SITE.youtube;
   $("#spBtn").href = SITE.spotify;
+  $("#apBtn").href = SITE.applePodcast;
 
   /* ---------- 戲台：絲絨布幕（連續布料物理）、流蘇、燈籠、聚光燈的互動 ---------- */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;

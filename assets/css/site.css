@@ -107,6 +107,7 @@ p { margin: 0; }
 .btn-sm { padding: 7px 14px; font-size: 14px; }
 .btn-yt { background: #E62117; color: #fff; }
 .btn-sp { background: #1DB954; color: #062B14; }
+.btn-ap { background: #8E3BE6; color: #fff; }
 
 /* ---------- 區塊標題 ---------- */
 .section { padding: 56px 0; }
