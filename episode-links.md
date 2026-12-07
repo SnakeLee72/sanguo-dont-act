@@ -738,3 +738,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## SB05 孫子兵法：行軍篇＋地形篇＋九地篇
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「馬謖守街亭真的因為『捨水上山』紮營在沒水的山頂而慘敗」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=masu-jieting
+🔍 「張遼在逍遙津趁孫權過河到一半殺出，真的差點把孫權抓走」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=xiaoyaojin-zhangliao
+📖 名句「置之死地而後生」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=zhizhisidi
+📖 成語「半渡而擊」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=banduerji
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「馬謖守街亭真的因為『捨水上山』紮營在沒水的山頂而慘敗」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=masu-jieting
+🔍 「張遼在逍遙津趁孫權過河到一半殺出，真的差點把孫權抓走」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=xiaoyaojin-zhangliao
+📖 名句「置之死地而後生」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=zhizhisidi
+📖 成語「半渡而擊」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=banduerji
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+

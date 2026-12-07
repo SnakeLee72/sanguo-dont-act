@@ -356,8 +356,8 @@ python -m http.server 8765
 - 市集攤位的貨物偏小（攤位頂棚會擋住），站長說要的話可以把頂棚架高或把貨放大。
 - 遊戲中心「你是誰」卡片的頭像離「進入」有點近；手機上投壺的人物偏小、「最佳」紀錄會換行。
 - 建議過但還沒做的遊戲：**史官快問快答**（限時判斷真假，題目可直接用 `STORIES`）。
-- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
-- SB05（孫子兵法第五集）與 EP13（劉禪來作客）是 `upcoming`，上架時照 §4 處理（EP13 上架記得從 `CANDIDATES` 移除 `liushan`、新增 `PEOPLE` 條目 `liushan`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
+- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
+- SB06（孫子兵法最終回）與 EP13（劉禪來作客）是 `upcoming`，上架時照 §4 處理（EP13 上架記得從 `CANDIDATES` 移除 `liushan`、新增 `PEOPLE` 條目 `liushan`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
 
 ## 13. 更新紀錄
 
@@ -396,5 +396,6 @@ python -m http.server 8765
 | 2026-12-04 | SB04 孫子兵法第四集（軍爭篇＋九變篇）上架；新增 SB05 預告、3 則成語/名句（以迂為直、風林火山、窮寇勿追）與 3 則查核（白狼山以迂為直、風林火山出處、張繡再追曹軍） |
 | 2026-12-04 | EP12 魯肅來作客上架；新增 `PEOPLE` 魯肅、武將卡圖 `lusu.webp`、2 則成語（指囷相贈、單刀赴會）、3 則查核（榻上策、借荊州落筆於地、單刀赴會主客）、心理測驗選項與 EP13 劉禪預告 |
 | 2026-12-05 | 新增 Apple Podcasts 收聽平台連結（`config.js`、首頁主視覺與 JSON-LD `sameAs`、`episodes.html`、全站頁尾與 `.btn-ap` 按鈕樣式）與 RSS 訂閱連結（`webFeed`、`alternate` 標籤與頁尾） |
+| 2026-12-07 | SB05 孫子兵法第五集（行軍篇＋地形篇＋九地篇）上架；新增 SB06 預告、2 則成語/名句（置之死地而後生、半渡而擊）與 3 則查核（馬謖失街亭、張遼逍遙津、破釜沉舟與背水一戰） |
 
 > 每次完成一批更新，請在上表新增一行（日期用 YYYY-MM-DD）。

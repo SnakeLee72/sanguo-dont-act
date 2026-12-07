@@ -21,6 +21,15 @@ const HOSTS = [
 /* ---------------- 📻 節目單集 ---------------- */
 const EPISODES = [
   {
+    code: "SB06", type: "sp", status: "upcoming", person: "",
+    title: "孫子兵法：火攻篇＋用間篇",
+    question: "放火要看風向科學，情報員為什麼是最不能省的錢？",
+    lesson: "",
+    desc: "《三國別演了 × 孫子兵法》十三篇最終回預告！看懂第 12 篇〈火攻篇〉的氣象科學與第 13 篇〈用間篇〉的情報哲學，替整部《孫子兵法》畫下句點！",
+    date: "", length: "", youtube: "", spotify: "",
+    related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: [], stories: [] }
+  },
+  {
     code: "EP13", type: "ep", status: "upcoming", person: "",
     title: "劉禪來作客",
     question: "被貼上『扶不起』標籤的時候，怎麼找回屬於自己的步調與生存智慧？",
@@ -30,13 +39,14 @@ const EPISODES = [
     related: { people: ["liubei", "zhugeliang"], idioms: ["lebusishu"], stories: ["shuaidou"] }
   },
   {
-    code: "SB05", type: "sp", status: "upcoming", person: "",
+    code: "SB05", type: "sp", status: "published", person: "",
     title: "孫子兵法：行軍篇＋地形篇＋九地篇",
-    question: "古人怎麼靠看飛鳥、看灰塵抓敵人？馬謖失街亭又犯了哪條地形大忌？",
-    lesson: "",
-    desc: "《三國別演了 × 孫子兵法》第五集預告！一次看懂〈行軍〉〈地形〉〈九地〉三篇：從自然界線索判讀敵情、看清地形禁忌，再讀懂什麼叫「置之死地而後生」！",
-    date: "", length: "", youtube: "", spotify: "",
-    related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: [], stories: [] }
+    question: "看鳥飛就能抓到埋伏？還有把人逼進『死地』反而贏的心理魔法！",
+    lesson: "張開眼睛看懂環境的線索、用愛與原則帶好身邊的夥伴；遇到沒退路的關卡時，勇往直前就能逼出最強大的自己！",
+    desc: "《三國別演了 × 孫子兵法》第五集！一次讀懂第 9 篇〈行軍篇〉、第 10 篇〈地形篇〉與第 11 篇〈九地篇〉：從鳥飛灰塵判讀埋伏、馬謖失街亭的紮營禁忌、張遼逍遙津半渡而擊，到「視卒如愛子」與「置之死地而後生」！",
+    date: "2026-12-07", length: "20:46",
+    youtube: "3K425990T30", spotify: "55qftma3Sa0pI08CcAux5y",
+    related: { people: ["caocao", "zhugeliang", "xiaoqiao"], idioms: ["zhizhisidi", "banduerji"], stories: ["masu-jieting", "xiaoyaojin-zhangliao", "pofu-chenzhou"] }
   },
   {
     code: "EP12", type: "ep", status: "published", person: "lusu",
@@ -745,6 +755,20 @@ const IDIOMS = [
     story: "西元 215 年孫權與劉備在益陽對峙，魯肅主動邀關羽各把軍隊停在一百步外，「但諸將軍單刀俱會」面對面談判，當場嚴厲指責關羽失信、讓關羽無言以對。《三國演義》把這段改成關羽赴東吳鴻門宴反客為主，跟正史剛好相反喔！",
     example: "雖然只有他一個人代表班上去跟評審老師說明，卻能條理分明、鎮定應對，頗有單刀赴會的氣勢。",
     people: ["lusu", "guanyu"], episode: "EP12"
+  },
+  {
+    id: "zhizhisidi", word: "置之死地而後生", sourceType: "other", source: "《孫子兵法・九地篇》",
+    meaning: "在沒有退路的關鍵時刻放下猶豫、全力以赴，反而能逼出最強大的潛力而獲勝。",
+    story: "出自《孫子兵法・九地篇》：「投之亡地然後存，陷之死地然後生。」井陘之戰韓信故意背水列陣、鉅鹿之戰項羽砸鍋沉船，都是讓大家知道沒有退路、齊心向前拚搏；不過孫子也提醒要有準備與出口，不是像馬謖佔無水孤山那樣坐著等死。",
+    example: "考前只剩兩天時我把手機收進抽屜，「置之死地而後生」，專心把錯題全部複習完！",
+    people: ["caocao", "zhugeliang"], episode: "SB05"
+  },
+  {
+    id: "banduerji", word: "半渡而擊", sourceType: "other", source: "《孫子兵法・行軍篇》",
+    meaning: "趁對手正在過河、隊形分開而還沒站穩的時機出擊，能用最小力氣打出最大優勢。",
+    story: "《孫子兵法・行軍篇》寫道：「客絕水而來，勿迎之於水內，令半濟而擊之，利。」建安二十年（215 年）合肥逍遙津之戰，張遼趁孫權撤軍剛過橋一半、前後脫節時殺出，險些生擒孫權，就是抓準交界時機的示範。",
+    example: "羽球雙打時趁對方剛接完球、還沒回位站穩時「半渡而擊」殺一記空檔，最容易得分！",
+    people: ["caocao"], episode: "SB05"
   }
 ];
 
@@ -866,7 +890,13 @@ const STORIES = [
   { id: "lusu-jiejingzhou", title: "魯肅力勸孫權『借荊州』給劉備，氣得曹操寫信寫到筆掉在地上", verdict: "true", people: ["lusu", "sunquan", "caocao", "liubei"], episode: "EP12", claimLabel: "正史記載",
     novel: "演義把東吳借荊州演成周瑜和魯肅被諸葛亮騙了，其實借出南郡反而是魯肅主動勸孫權的妙計！", history: "是真的！《三國志・吳書・魯肅傳》記載赤壁之後魯肅主動「勸權以荊州借備，與共拒曹公」，好讓劉備替東吳分擔北邊曹操的壓力；曹操正在寫信時聽說孫權把土地借給劉備，嚇得「方作書，落筆於地」！" },
   { id: "dandaofuhui-host", title: "『單刀赴會』是關羽單槍匹馬去東吳赴宴，把魯肅嚇得不敢動", verdict: "adapted", verdictText: "是魯肅主動約關羽，還把關羽問倒", people: ["lusu", "guanyu"], episode: "EP12",
-    novel: "《三國演義》寫魯肅設鴻門宴想討回荊州，關羽卻只帶一把青龍偃月刀赴宴，抓著魯肅的手大笑脫身。", history: "小說顛倒了主客！《三國志・吳書・魯肅傳》記載西元 215 年益陽對峙時，是魯肅主動邀關羽「各駐兵馬百步上，但諸將軍單刀俱會」，當面嚴詞責備關羽失信、把關羽講到無言以對，最後雙方才畫湘水為界講和。" }
+    novel: "《三國演義》寫魯肅設鴻門宴想討回荊州，關羽卻只帶一把青龍偃月刀赴宴，抓著魯肅的手大笑脫身。", history: "小說顛倒了主客！《三國志・吳書・魯肅傳》記載西元 215 年益陽對峙時，是魯肅主動邀關羽「各駐兵馬百步上，但諸將軍單刀俱會」，當面嚴詞責備關羽失信、把關羽講到無言以對，最後雙方才畫湘水為界講和。" },
+  { id: "masu-jieting", title: "馬謖守街亭真的因為『捨水上山』紮營在沒水的山頂而慘敗", verdict: "true", people: ["zhugeliang"], episode: "SB05", claimLabel: "正史記載",
+    novel: "228 年諸葛亮派馬謖去守街亭要道，馬謖卻把大軍帶上沒有水源的南山頂，副將王平勸都勸不住。", history: "是真的！《三國志・蜀書・王平傳》及〈諸葛亮傳〉明載馬謖「捨水上山」，王平數諫不聽，結果曹魏名將張郃「絕其汲道」（切斷山下水源），蜀軍大亂潰敗，正好犯了《孫子兵法・行軍篇》「絕山依谷」的大忌。" },
+  { id: "xiaoyaojin-zhangliao", title: "張遼在逍遙津趁孫權過河到一半殺出，真的差點把孫權抓走", verdict: "true", people: ["sunquan", "caocao"], episode: "SB05", claimLabel: "正史記載",
+    novel: "孫權帶十萬大軍攻打合肥撤退時，張遼趁吳軍已經過橋大半、只剩少數人留在北岸時突然衝殺出來。", history: "是真的！《三國志・魏書・張遼傳》與〈吳書・凌統傳〉記載建安二十年（215 年）孫權撤軍未盡渡，張遼趁機衝陣，凌統率親近三百人拚死護衛才讓孫權策馬躍過斷橋脫險，正是〈行軍篇〉「半濟而擊之」的實戰。" },
+  { id: "pofu-chenzhou", title: "韓信背水一戰和項羽破釜沉舟，都是兵法『置之死地而後生』的實戰", verdict: "true", people: [], episode: "SB05", claimLabel: "史書記載",
+    novel: "項羽打鉅鹿砸破飯鍋沉掉船隻、韓信打井陘背靠河水列陣，都是切斷退路、逼自己全力贏下來。", history: "是真的！《史記・項羽本紀》記西元前 207 年項羽鉅鹿破釜沉舟九戰破秦；《史記・淮陰侯列傳》記西元前 205 年韓信井陘之戰後更親口引用兵法「陷之死地而後生，置之亡地而後存」解釋戰術，與《孫子兵法・九地篇》完全呼應。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -887,8 +917,9 @@ const CANDIDATES = [
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
+  { id: "t-sb06", type: "故事", title: "孫子兵法 SB06：火攻篇與用間篇，最終回看懂風向科學與情報哲學", status: "recording", episode: "SB06" },
   { id: "t-liushan", type: "人物", title: "劉禪來作客：被叫「扶不起」的阿斗，其實當了 41 年皇帝", status: "recording", episode: "EP13" },
-  { id: "t-sb05", type: "故事", title: "孫子兵法 SB05：行軍篇、地形篇與九地篇，看懂自然線索與置之死地而後生", status: "recording", episode: "SB05" },
+  { id: "t-sb05", type: "故事", title: "孫子兵法 SB05：行軍篇、地形篇與九地篇，看懂自然線索與置之死地而後生", status: "aired", episode: "SB05" },
   { id: "t-sb04", type: "故事", title: "孫子兵法 SB04：軍爭篇與九變篇，為什麼故意繞遠路反而更快", status: "aired", episode: "SB04" },
   { id: "t-lusu", type: "人物", title: "魯肅來作客：被演成老好人的頂級戰略家", status: "aired", episode: "EP12" },
   { id: "t-cy01", type: "成語", title: "三國成語大追緝 CY01：畫餅充飢、七步成詩、草木皆兵哪個才是正史？", status: "aired", episode: "CY01" },
