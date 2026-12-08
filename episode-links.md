@@ -766,3 +766,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## SP04 三國版 AI 假新聞與釣魚訊息
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「曹操在信上故意塗改字跡，讓馬超以為韓遂偷偷改約投降（抹書間韓遂）」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=moshu-hansui
+🔍 「蔣幹去東吳偷走周瑜桌上的假信，害曹操斬殺水軍大將蔡瑁、張允」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=jianggan-daoshu
+📖 成語「白衣渡江」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=baiyidujing
+📖 成語「苦肉計」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=kuroju
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「曹操在信上故意塗改字跡，讓馬超以為韓遂偷偷改約投降（抹書間韓遂）」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=moshu-hansui
+🔍 「蔣幹去東吳偷走周瑜桌上的假信，害曹操斬殺水軍大將蔡瑁、張允」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=jianggan-daoshu
+📖 成語「白衣渡江」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=baiyidujing
+📖 成語「苦肉計」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=kuroju
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+

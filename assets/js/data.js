@@ -39,6 +39,16 @@ const EPISODES = [
     related: { people: ["liubei", "zhugeliang"], idioms: ["lebusishu"], stories: ["shuaidou"] }
   },
   {
+    code: "SP04", type: "sp", status: "published", person: "",
+    title: "三國版 AI 假新聞與釣魚訊息",
+    question: "曹操一招改圖離間馬超，連頂級高手都上當？",
+    lesson: "眼睛看到的截圖可能是修出來的，耳朵聽見的謠言可能是編出來的；先冷靜、多查證、不輕易上當，才是保護自己最強的盾牌！",
+    desc: "特別企劃 SP04！沒有修圖軟體的兩千年前，三國高手早就玩起假截圖、標題黨與社交工程釣魚：曹操「抹書間韓遂」、赤壁「水軍八十萬」與蔣幹盜書、陸遜謙卑信麻痺關羽「白衣渡江」、黃蓋詐降書火燒赤壁！",
+    date: "2026-12-08", length: "15:55",
+    youtube: "dmczHSUmRDQ", spotify: "7pXf0NilF46SyQbAy0y0N6",
+    related: { people: ["caocao", "guanyu", "luxun", "zhouyu", "zhugeliang"], idioms: ["baiyidujing", "kuroju"], stories: ["moshu-hansui", "jianggan-daoshu", "luxun-xie-guanyu", "huanggai-zhaxiang"] }
+  },
+  {
     code: "SB05", type: "sp", status: "published", person: "",
     title: "孫子兵法：行軍篇＋地形篇＋九地篇",
     question: "看鳥飛就能抓到埋伏？還有把人逼進『死地』反而贏的心理魔法！",
@@ -769,6 +779,20 @@ const IDIOMS = [
     story: "《孫子兵法・行軍篇》寫道：「客絕水而來，勿迎之於水內，令半濟而擊之，利。」建安二十年（215 年）合肥逍遙津之戰，張遼趁孫權撤軍剛過橋一半、前後脫節時殺出，險些生擒孫權，就是抓準交界時機的示範。",
     example: "羽球雙打時趁對方剛接完球、還沒回位站穩時「半渡而擊」殺一記空檔，最容易得分！",
     people: ["caocao"], episode: "SB05"
+  },
+  {
+    id: "baiyidujing", word: "白衣渡江", sourceType: "history", source: "《三國志・吳書・呂蒙傳》",
+    meaning: "偽裝成普通人或商人悄悄行動，出其不意達成任務。",
+    story: "西元 219 年關羽重兵守備荊州沿江哨站，呂蒙先裝病回建業、由看似無害的新將領陸遜寫信麻痺關羽；等關羽放鬆戒備調兵北上，呂蒙立刻把精銳士兵藏進商船艙底，讓搖槳的士兵都穿白色平民服裝（「白衣」）偽裝商旅渡過長江，一夜偷襲奪下荊州。",
+    example: "他平時低調練習、不張揚，比賽時一鳴驚人，簡直像呂蒙白衣渡江一樣讓大家嚇一跳。",
+    people: ["luxun", "guanyu"], episode: "SP04"
+  },
+  {
+    id: "kuroju", word: "苦肉計", sourceType: "novel", source: "《三國演義》第四十六回",
+    meaning: "故意讓自己或自己人吃苦受傷，好騙過對手獲得信任的計策。",
+    story: "《三國演義》寫赤壁前黃蓋故意和周瑜吵架被重打五十大板，讓曹操相信他是真心想投降。正史《三國志・周瑜傳》確實記載黃蓋寫信給曹操詐降並火燒曹船，但並沒有周瑜拷打黃蓋的情節，「苦肉計」是小說精彩加工！",
+    example: "他為了讓妹妹答應一起去圖書館，故意假裝找不到漫畫書請她幫忙，結果被一眼看穿這招苦肉計。",
+    people: ["zhouyu", "caocao"], episode: "SP04"
   }
 ];
 
@@ -896,7 +920,15 @@ const STORIES = [
   { id: "xiaoyaojin-zhangliao", title: "張遼在逍遙津趁孫權過河到一半殺出，真的差點把孫權抓走", verdict: "true", people: ["sunquan", "caocao"], episode: "SB05", claimLabel: "正史記載",
     novel: "孫權帶十萬大軍攻打合肥撤退時，張遼趁吳軍已經過橋大半、只剩少數人留在北岸時突然衝殺出來。", history: "是真的！《三國志・魏書・張遼傳》與〈吳書・凌統傳〉記載建安二十年（215 年）孫權撤軍未盡渡，張遼趁機衝陣，凌統率親近三百人拚死護衛才讓孫權策馬躍過斷橋脫險，正是〈行軍篇〉「半濟而擊之」的實戰。" },
   { id: "pofu-chenzhou", title: "韓信背水一戰和項羽破釜沉舟，都是兵法『置之死地而後生』的實戰", verdict: "true", people: [], episode: "SB05", claimLabel: "史書記載",
-    novel: "項羽打鉅鹿砸破飯鍋沉掉船隻、韓信打井陘背靠河水列陣，都是切斷退路、逼自己全力贏下來。", history: "是真的！《史記・項羽本紀》記西元前 207 年項羽鉅鹿破釜沉舟九戰破秦；《史記・淮陰侯列傳》記西元前 205 年韓信井陘之戰後更親口引用兵法「陷之死地而後生，置之亡地而後存」解釋戰術，與《孫子兵法・九地篇》完全呼應。" }
+    novel: "項羽打鉅鹿砸破飯鍋沉掉船隻、韓信打井陘背靠河水列陣，都是切斷退路、逼自己全力贏下來。", history: "是真的！《史記・項羽本紀》記西元前 207 年項羽鉅鹿破釜沉舟九戰破秦；《史記・淮陰侯列傳》記西元前 205 年韓信井陘之戰後更親口引用兵法「陷之死地而後生，置之亡地而後存」解釋戰術，與《孫子兵法・九地篇》完全呼應。" },
+  { id: "moshu-hansui", title: "曹操在信上故意塗改字跡，讓馬超以為韓遂偷偷改約投降（抹書間韓遂）", verdict: "true", people: ["caocao"], episode: "SP04", claimLabel: "正史記載",
+    novel: "沒有修圖軟體的三國時代，曹操竟親手把寄給韓遂的信多處塗改，讓馬超看了大怒、聯軍信任當場瓦解。", history: "百分之百正史！《三國志・武帝紀》與〈賈詡傳〉明載建安十六年（211 年）潼關之戰，曹操先單馬與韓遂敘舊引起馬超猜疑，再於書信「多所點竄，如遂改定者」，成功離間馬超與韓遂。不過「許褚裸衣戰馬超」為小說創作，「割鬚棄袍」則僅見於野史《曹瞞傳》。" },
+  { id: "jianggan-daoshu", title: "蔣幹去東吳偷走周瑜桌上的假信，害曹操斬殺水軍大將蔡瑁、張允", verdict: "fiction", verdictText: "演義虛構，蔣幹沒偷信", people: ["zhouyu", "caocao"], episode: "SP04",
+    novel: "《三國演義》寫周瑜裝醉設局，讓老同學蔣幹偷回蔡瑁、張允通敵的假信，曹操上當把兩員水軍大將砍了。", history: "完全是《三國演義》編出來的假新聞！《三國志・周瑜傳》裴松之注引《江表傳》記載，蔣幹確實去拜訪過周瑜想勸降，但周瑜盛大款待並帶他參觀軍營倉庫，全程不讓他開口；蔣幹回去只回報曹操「瑜雅量高致，非言辭所間」，既沒偷信也沒害死蔡瑁、張允。" },
+  { id: "luxun-xie-guanyu", title: "陸遜寫信把關羽捧上天、呂蒙裝病回家，兩人聯手用『社交工程』騙走荊州", verdict: "true", people: ["luxun", "guanyu"], episode: "SP04", claimLabel: "正史記載",
+    novel: "呂蒙假裝生病卸任，換剛上任的年輕書生陸遜寫信狂誇關羽，關羽一開心撤掉防線，荊州就被呂蒙白衣渡江端走。", history: "是真的！《三國志・呂蒙傳》與〈陸遜傳〉正史完整記載：219 年呂蒙稱病回建業、陸遜刻意寫一封極度謙卑崇拜的信給關羽，讓關羽「意大安，無復所嫌」而抽調後方兵力北上，呂蒙隨即偽裝商船「白衣渡江」偷襲公安與江陵。" },
+  { id: "huanggai-zhaxiang", title: "黃蓋寫信給曹操詐降並放火燒船，還先演了一場『周瑜打黃蓋』苦肉計", verdict: "adapted", verdictText: "寫信詐降為真，苦肉計是演義創作", people: ["zhouyu", "caocao"], episode: "SP04",
+    novel: "周瑜把老將黃蓋打得皮開肉綻，黃蓋再寫密信向曹操投降，曹操信以為真開門迎接火船。", history: "半真半假！《三國志・周瑜傳》明載黃蓋「先書報曹公」詐降並帶蒙衝鬥艦點火衝向曹軍，曹操沒有查證就中計；但「周瑜打黃蓋」的苦肉計是《三國演義》增添的戲劇橋段，正史並沒有周瑜杖責黃蓋的記載。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -919,6 +951,7 @@ const CANDIDATES = [
 const TOPICS = [
   { id: "t-sb06", type: "故事", title: "孫子兵法 SB06：火攻篇與用間篇，最終回看懂風向科學與情報哲學", status: "recording", episode: "SB06" },
   { id: "t-liushan", type: "人物", title: "劉禪來作客：被叫「扶不起」的阿斗，其實當了 41 年皇帝", status: "recording", episode: "EP13" },
+  { id: "t-sp04", type: "故事", title: "時事特輯 SP04：三國版 AI 假新聞與釣魚訊息，抹書間韓遂與假訊息防詐", status: "aired", episode: "SP04" },
   { id: "t-sb05", type: "故事", title: "孫子兵法 SB05：行軍篇、地形篇與九地篇，看懂自然線索與置之死地而後生", status: "aired", episode: "SB05" },
   { id: "t-sb04", type: "故事", title: "孫子兵法 SB04：軍爭篇與九變篇，為什麼故意繞遠路反而更快", status: "aired", episode: "SB04" },
   { id: "t-lusu", type: "人物", title: "魯肅來作客：被演成老好人的頂級戰略家", status: "aired", episode: "EP12" },
