@@ -39,6 +39,16 @@ const EPISODES = [
     related: { people: ["liubei", "zhugeliang"], idioms: ["lebusishu"], stories: ["shuaidou"] }
   },
   {
+    code: "MV05", type: "mv", label: "魯肅主題曲", status: "published", person: "lusu",
+    title: "「拜託別再演」魯肅主題曲 MV",
+    question: "溫柔不代表傻瓜，退讓是為了讓整個團隊走得長大！",
+    lesson: "",
+    desc: "魯肅主題曲《拜託別再演》！老是被《三國演義》演成搓著雙手的老實受氣包？翻開正史《三國志》，魯肅早七年寫出《榻上策》、屋簷下勸孫權抗曹、借南郡嚇得曹操「落筆於地」、益陽單刀赴會問倒關羽——用一首歌替魯子敬平反！",
+    date: "2026-12-09", length: "4:18",
+    youtube: "4dGQBSzqDWM", spotify: "",
+    related: { people: ["lusu", "sunquan", "zhouyu", "zhugeliang", "guanyu"], idioms: ["zhikun", "dandaofuhui"], stories: ["lusu-zhidun", "lusu-quanquan", "lusu-tashangce", "lusu-jiejingzhou", "dandaofuhui-host"] }
+  },
+  {
     code: "SP04", type: "sp", status: "published", person: "",
     title: "三國版 AI 假新聞與釣魚訊息",
     question: "曹操一招改圖離間馬超，連頂級高手都上當？",
@@ -928,7 +938,11 @@ const STORIES = [
   { id: "luxun-xie-guanyu", title: "陸遜寫信把關羽捧上天、呂蒙裝病回家，兩人聯手用『社交工程』騙走荊州", verdict: "true", people: ["luxun", "guanyu"], episode: "SP04", claimLabel: "正史記載",
     novel: "呂蒙假裝生病卸任，換剛上任的年輕書生陸遜寫信狂誇關羽，關羽一開心撤掉防線，荊州就被呂蒙白衣渡江端走。", history: "是真的！《三國志・呂蒙傳》與〈陸遜傳〉正史完整記載：219 年呂蒙稱病回建業、陸遜刻意寫一封極度謙卑崇拜的信給關羽，讓關羽「意大安，無復所嫌」而抽調後方兵力北上，呂蒙隨即偽裝商船「白衣渡江」偷襲公安與江陵。" },
   { id: "huanggai-zhaxiang", title: "黃蓋寫信給曹操詐降並放火燒船，還先演了一場『周瑜打黃蓋』苦肉計", verdict: "adapted", verdictText: "寫信詐降為真，苦肉計是演義創作", people: ["zhouyu", "caocao"], episode: "SP04",
-    novel: "周瑜把老將黃蓋打得皮開肉綻，黃蓋再寫密信向曹操投降，曹操信以為真開門迎接火船。", history: "半真半假！《三國志・周瑜傳》明載黃蓋「先書報曹公」詐降並帶蒙衝鬥艦點火衝向曹軍，曹操沒有查證就中計；但「周瑜打黃蓋」的苦肉計是《三國演義》增添的戲劇橋段，正史並沒有周瑜杖責黃蓋的記載。" }
+    novel: "周瑜把老將黃蓋打得皮開肉綻，黃蓋再寫密信向曹操投降，曹操信以為真開門迎接火船。", history: "半真半假！《三國志・周瑜傳》明載黃蓋「先書報曹公」詐降並帶蒙衝鬥艦點火衝向曹軍，曹操沒有查證就中計；但「周瑜打黃蓋」的苦肉計是《三國演義》增添的戲劇橋段，正史並沒有周瑜杖責黃蓋的記載。" },
+  { id: "lusu-zhidun", title: "魯肅其實是個文武雙全的高手，曾拉弓一箭射穿盾牌退敵", verdict: "true", people: ["lusu"], episode: "MV05", claimLabel: "常見誤會",
+    novel: "很多人看了《三國演義》都以為魯肅只是會搓著雙手說好話的文弱書生，完全不會武藝。", history: "《三國志・吳書・魯肅傳》裴松之注引《吳書》記載，魯肅早年帶著三百多人南下江東時遇上追兵，他一面穩住隊形，一面「自植盾，引弓射之，矢皆洞貫」——親自插好盾牌、拉弓射箭，箭箭穿透盾牌！追兵見他言辭大義又武藝高強，便主動退兵。" },
+  { id: "lusu-quanquan", title: "赤壁戰前群臣都喊投降，魯肅在屋簷下攔住孫權說『只有您不能投降』", verdict: "true", people: ["lusu", "sunquan"], episode: "MV05", claimLabel: "正史記載",
+    novel: "小說常演諸葛亮「舌戰群儒」「智激孫權」才促成東吳抗曹，魯肅只是在旁邊幫忙穿針引線。", history: "《三國志・吳書・魯肅傳》明載：曹操大軍南下時，張昭等大臣大多勸孫權投降，唯獨魯肅不說話。孫權起身更衣時，魯肅追到屋簷下（「追於宇下」）直言分析：「今日肅可迎操耳，如將軍，不可也。」其他人投降還能回去當官，唯有孫權身為江東之主無路可退。孫權讚嘆「此天以卿賜我也」，隨即召回周瑜決定抗曹！" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */

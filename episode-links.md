@@ -794,3 +794,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## 「拜託別再演」魯肅主題曲 MV
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「魯肅其實是個文武雙全的高手，曾拉弓一箭射穿盾牌退敵」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=lusu-zhidun
+🔍 「赤壁戰前群臣都喊投降，魯肅在屋簷下攔住孫權說『只有您不能投降』」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=lusu-quanquan
+📖 成語「指囷相贈」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=zhikun
+🏮 官網首頁 → https://sanguo-dont-act.pages.dev/?from=yt
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「魯肅其實是個文武雙全的高手，曾拉弓一箭射穿盾牌退敵」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=lusu-zhidun
+🔍 「赤壁戰前群臣都喊投降，魯肅在屋簷下攔住孫權說『只有您不能投降』」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=lusu-quanquan
+📖 成語「指囷相贈」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=zhikun
+🏮 官網首頁 → https://sanguo-dont-act.pages.dev/?from=spotify
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
