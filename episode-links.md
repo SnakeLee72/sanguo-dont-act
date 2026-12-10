@@ -822,3 +822,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## SB06 孫子兵法：火攻篇＋用間篇
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「諸葛亮在七星壇作法『借東風』，才燒掉曹操連環船」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=jiedongfeng
+🔍 「劉備執意東征報仇時，趙雲曾苦勸『國賊是曹操，非孫權也』」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=zhaoyun-quanjian
+📖 名句「主不可以怒而興師」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=nukeyifuxi
+📖 成語「反間計」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=fanjianji
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「諸葛亮在七星壇作法『借東風』，才燒掉曹操連環船」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=jiedongfeng
+🔍 「劉備執意東征報仇時，趙雲曾苦勸『國賊是曹操，非孫權也』」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=zhaoyun-quanjian
+📖 名句「主不可以怒而興師」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=nukeyifuxi
+📖 成語「反間計」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=fanjianji
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
