@@ -21,13 +21,23 @@ const HOSTS = [
 /* ---------------- 📻 節目單集 ---------------- */
 const EPISODES = [
   {
-    code: "EP13", type: "ep", status: "upcoming", person: "",
-    title: "劉禪來作客",
-    question: "被貼上『扶不起』標籤的時候，怎麼找回屬於自己的步調與生存智慧？",
+    code: "EP14", type: "ep", status: "upcoming", person: "",
+    title: "黃忠來作客",
+    question: "當別人覺得你『年紀太大、已經過氣』時，怎麼用一次漂亮出手讓全場沸騰？",
     lesson: "",
-    desc: "第 13 集預告！在亂世裡當了整整四十一年皇帝、最後還平安善終的劉禪要來作客！他到底是真傻，還是大智若愚的保命高手？快來投稿問他！",
+    desc: "第 14 集預告！定軍山一戰親手斬下曹魏名將夏侯淵的老將黃忠要來作客！當別人覺得你年紀太大、已經過氣時，怎麼用一次漂亮出手讓全場沸騰？",
     date: "", length: "", youtube: "", spotify: "",
-    related: { people: ["liubei", "zhugeliang"], idioms: ["lebusishu"], stories: ["shuaidou"] }
+    related: { people: ["liubei", "zhugeliang"], idioms: [], stories: ["dingjunshan"] }
+  },
+  {
+    code: "EP13", type: "ep", status: "published", person: "liushan",
+    title: "劉禪來作客",
+    question: "被笑扶不起的阿斗，竟然當了 41 年皇帝？",
+    lesson: "外人笑你『扶不起』，往往只是還沒看懂你的節奏；不跟別人硬搶風頭，在對的時候信任夥伴、在關鍵時刻保住重要的人，就是最務實的生存智慧。",
+    desc: "第十三集來賓是在亂世當了 41 年皇帝、三國在位最久的劉禪！長坂坡劉備真的摔過阿斗嗎？17 歲繼位為何能把政事全交給諸葛亮、諸葛亮走後又怎麼再撐 29 年，直到 263 年降魏後用《樂不思蜀》在洛陽平安善終？",
+    date: "2026-12-11", length: "25:08",
+    youtube: "RBOpJJBPpfA", spotify: "2o7jin3a0mpE3ch9ibfPfY",
+    related: { people: ["liushan", "liubei", "zhugeliang", "zhaoyun"], idioms: ["fubuqideadou", "lebusishu"], stories: ["shuaidou", "liushan-41years", "liushan-lebusishu", "liushan-huanghao"] }
   },
   {
     code: "SB06", type: "sp", status: "published", person: "",
@@ -513,6 +523,21 @@ const PEOPLE = [
     quizBlurb: "你看事情總是看得比別人更遠一步。平時溫和好相處，遇到原則問題卻比誰都堅定！"
   },
   {
+    id: "liushan", name: "劉禪", zi: "公嗣", faction: "shu", life: "207－271", role: "guest", episode: "EP13",
+    tags: ["小名阿斗", "樂不思蜀", "在位41年"],
+    oneLine: "蜀漢後主，在位 41 年是三國在位最久的皇帝，最後以《樂不思蜀》在洛陽平安善終。",
+    history: [
+      "小名阿斗，17 歲在 223 年登基成為蜀漢皇帝，把政事交給諸葛亮全權處理（「政事無巨細，咸決於亮」）；諸葛亮過世後又獨自撐了 29 年，在位共 41 年，是三國在位最久的皇帝（《三國志・後主傳》）。",
+      "263 年曹魏大軍兵臨成都時開城投降（兒子劉諶哭昭烈廟後自盡）；到洛陽後在司馬昭宴會上說出「此間樂，不思蜀也」與「誠如尊命」，受封安樂縣公，271 年善終，享年 65 歲（《三國志・後主傳》裴注引《漢晉春秋》）。",
+      "正史也誠實記錄他的缺點：晚年寵信宦官黃皓，導致朝政失序，是蜀漢後期的一大問題（《三國志・後主傳》）。"
+    ],
+    myths: [
+      { novel: "長坂坡趙雲救回阿斗時，劉備氣得把嬰兒摔在地上說「為汝這孺子，幾損我一員大將」。", truth: "《三國志・趙雲傳》只寫趙雲「身抱弱子，保護甘夫人，皆得免難」，摔孩子情節是《三國演義》加上去的。" },
+      { novel: "劉禪被後世當成什麼都不懂、只想吃喝玩樂的「扶不起的阿斗」。", truth: "他晚年寵信黃皓確實有過失，但能信任諸葛亮、諸葛亮過世後又穩住政局 29 年、並在亡國後保住性命善終，其實有務實的生存智慧。" }
+    ],
+    quizBlurb: "你不愛跟人硬搶風頭，但比誰都看清自己的節奏；懂得信任可靠的夥伴，關鍵時刻也能用低調與冷靜保住重要的人。"
+  },
+  {
     id: "caocao", name: "曹操", zi: "孟德", faction: "wei", life: "155－220", role: "host", episode: "EP10",
     tags: ["主持人", "唯才是舉", "詩人"],
     oneLine: "節目主持人之一。統一北方的政治家、軍事家，也是傑出的詩人。",
@@ -579,7 +604,7 @@ const IDIOMS = [
     meaning: "形容快樂得忘了回家，或忘了根本。",
     story: "蜀漢滅亡後，劉禪被帶到洛陽。司馬昭問他：「很想念蜀國吧？」劉禪說：「此間樂，不思蜀。」",
     example: "表弟到遊樂園玩得樂不思蜀，叫了好幾次都不肯回家。",
-    people: ["liubei"], episode: "SP01"
+    people: ["liushan", "liubei"], episode: "SP01"
   },
   {
     id: "sangu", word: "三顧茅廬", sourceType: "history", source: "《三國志・諸葛亮傳》、〈出師表〉",
@@ -818,6 +843,13 @@ const IDIOMS = [
     story: "《孫子兵法・用間篇》將情報人員分為「五間」（因間、內間、反間、死間、生間），其中「反間」是利用敵方的間諜為我方所用，也是五間的關鍵。東漢末年賈詡建議曹操塗改寄給韓遂的書信，成功離間馬超與韓遂；不過《三國演義》裡周瑜用反間計讓蔣幹偷信害死蔡瑁、張允，則是小說虛構喔！",
     example: "這場猜謎比賽千萬別中了對手的反間計，聽到小道消息一定要先向老師查證清楚。",
     people: ["caocao", "zhouyu"], episode: "SB06"
+  },
+  {
+    id: "fubuqideadou", word: "扶不起的阿斗", sourceType: "other", source: "民間俗語（由蜀漢後主劉禪小名而來）",
+    meaning: "原本比喻怎麼幫忙都站不起來、能力太差的人；但重新看正史，阿斗其實穩住蜀漢多年並善終。",
+    story: "「阿斗」是劉禪的小名。後世常把他說成只會吃喝玩樂的亡國之君，但其實他 17 歲繼位後全心信任諸葛亮，諸葛亮過世後又獨自撐了 29 年，合計在位 41 年，是三國在位最久的皇帝，最後還在洛陽平安善終。",
+    example: "別還沒試過就把人叫成「扶不起的阿斗」，每個人都有自己適合的節奏。",
+    people: ["liushan", "zhugeliang"], episode: "EP13"
   }
 ];
 
@@ -849,7 +881,7 @@ const STORIES = [
     novel: "孫權拔劍砍下桌角，宣布要和曹操決戰。", history: "記載在《江表傳》中，是真實的史料記錄。" },
   { id: "shezhan", title: "諸葛亮舌戰群儒", verdict: "fiction", people: ["zhugeliang", "sunquan"], episode: "EP06",
     novel: "諸葛亮到東吳，把一群主張投降的文臣一一辯倒。", history: "諸葛亮確實出使東吳，但舌戰群儒的場面是小說創作。" },
-  { id: "shuaidou", title: "劉備摔阿斗", verdict: "fiction", people: ["liubei", "zhaoyun"], episode: "EP07",
+  { id: "shuaidou", title: "劉備摔阿斗", verdict: "fiction", people: ["liubei", "zhaoyun", "liushan"], episode: "EP07",
     novel: "劉備把趙雲救回的阿斗摔在地上：「為了你這孩子，差點損我一員大將！」", history: "正史沒有這件事，是小說的藝術加工。" },
   { id: "sangu", title: "劉備三顧茅廬", verdict: "true", people: ["liubei", "zhugeliang"], episode: "EP07",
     novel: "劉備冒著風雪去了三次，終於見到諸葛亮。", history: "「凡三往，乃見」——去三次是真的；風雪等細節是小說加的。" },
@@ -963,7 +995,13 @@ const STORIES = [
   { id: "zhaoyun-quanjian", title: "劉備執意東征報仇時，趙雲曾苦勸『國賊是曹操，非孫權也』", verdict: "true", people: ["zhaoyun", "liubei"], episode: "SB06", claimLabel: "正史記載",
     novel: "關羽過世後，劉備在氣頭上堅持起兵攻打東吳，身邊好像只有文臣敢攔他，常勝將軍趙雲只管帶兵打仗。", history: "是真的！《三國志・蜀書・趙雲傳》裴松之注引《雲別傳》明確記載，趙雲當時冒著觸怒劉備的風險進諫：「國賊是曹操，非孫權也」，建議先滅曹魏、東吳自會服從。可惜劉備在怒氣下沒聽進去，最終在西元 221–222 年夷陵之戰大敗，正是《孫子兵法・火攻篇》「主不可以怒而興師」的歷史印證！" },
   { id: "sunzi-yongjian", title: "強調『不戰而屈人之兵』的《孫子兵法》，最後一章竟然專門教派間諜", verdict: "true", people: ["caocao"], episode: "SB06", claimLabel: "兵法原典",
-    novel: "許多人以為正派的兵法書只講堂堂正正的排兵布陣，不會在最關鍵的結局篇幅大談間諜情報戰。", history: "是真的！《孫子兵法》共十三篇，壓軸的第 13 篇就是〈用間篇〉，把間諜分為因間、內間、反間、死間、生間「五間」。孫武甚至寫出「不知敵之情者，不仁之至也」——不願花成本查明敵情就讓士兵去冒險，才是真正的不仁慈；而且「先知者，不可取於鬼神……必取於人」，情報不能靠求神占卜，一定要靠真實查證。" }
+    novel: "許多人以為正派的兵法書只講堂堂正正的排兵布陣，不會在最關鍵的結局篇幅大談間諜情報戰。", history: "是真的！《孫子兵法》共十三篇，壓軸的第 13 篇就是〈用間篇〉，把間諜分為因間、內間、反間、死間、生間「五間」。孫武甚至寫出「不知敵之情者，不仁之至也」——不願花成本查明敵情就讓士兵去冒險，才是真正的不仁慈；而且「先知者，不可取於鬼神……必取於人」，情報不能靠求神占卜，一定要靠真實查證。" },
+  { id: "liushan-41years", title: "被笑『扶不起』的劉禪，其實是三國在位最久的皇帝", verdict: "true", people: ["liushan", "zhugeliang"], episode: "EP13", claimLabel: "正史記載",
+    novel: "大家常以為劉禪沒多久就把蜀漢搞垮了，比曹操、孫權在位時間短得多。", history: "是真的！《三國志・後主傳》記載劉禪西元 223 年登基、263 年降魏，當了整整 41 年皇帝——比曹操、孫權、諸葛亮在位時間都久，確實是三國在位最久的皇帝；他在諸葛亮過世後還獨自穩住了蜀漢政局 29 年。" },
+  { id: "liushan-lebusishu", title: "劉禪在洛陽宴會說出『此間樂，不思蜀也』與『誠如尊命』，最後善終", verdict: "true", people: ["liushan"], episode: "EP13", claimLabel: "史料記載",
+    novel: "亡國皇帝被帶到敵國首都後，在宴會上故意裝傻說「這裡很快樂，不想回蜀國」，居然真的保住性命？", history: "都有史料記載！開城投降、兒子劉諶哭昭烈廟後自盡、洛陽宴會上那句「此間樂，不思蜀也」與「誠如尊命」，都記載於《三國志・後主傳》裴松之注引《漢晉春秋》；劉禪受封安樂縣公，西元 271 年在洛陽善終，享年 65 歲。" },
+  { id: "liushan-huanghao", title: "正史批評劉禪晚年寵信宦官黃皓，導致蜀漢後期政治失序", verdict: "true", people: ["liushan"], episode: "EP13", claimLabel: "正史記載",
+    novel: "有人幫劉禪平反說他只是大智若愚、裝傻保命，在位時其實一點問題都沒有。", history: "正史誠實保留對劉禪的批評！《三國志・後主傳》與《董允傳》記載，早期有諸葛亮、董允等人約束朝政，晚年劉禪寵信宦官黃皓、聽信鬼神之說，確實是蜀漢後期的一大問題，這也是為什麼不能把他說成完美無缺的皇帝。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -977,15 +1015,15 @@ const CANDIDATES = [
   { id: "lvmeng", name: "呂蒙", faction: "wu", teaser: "從不讀書到讓人刮目相看，白衣渡江的主角。" },
   { id: "jiangwei", name: "姜維", faction: "shu", teaser: "諸葛亮的接班人，一個人扛起北伐。" },
   { id: "dongzhuo", name: "董卓", faction: "qun", teaser: "大反派也有話要說？" },
-  { id: "liushan", name: "劉禪", faction: "shu", teaser: "「樂不思蜀」的阿斗，真的是扶不起嗎？" },
   { id: "guojia", name: "郭嘉", faction: "wei", teaser: "曹操最信任的天才軍師。" },
   { id: "zhangliao", name: "張遼", faction: "wei", teaser: "逍遙津八百破十萬，連孫權都差點被他抓走！" }
 ];
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
+  { id: "t-huangzhong", type: "人物", title: "黃忠來作客：七十歲照樣在定軍山斬夏侯淵的老當益壯傳奇", status: "recording", episode: "EP14" },
   { id: "t-sb06", type: "故事", title: "孫子兵法 SB06：火攻篇與用間篇，最終回看懂風向科學與情報哲學", status: "aired", episode: "SB06" },
-  { id: "t-liushan", type: "人物", title: "劉禪來作客：被叫「扶不起」的阿斗，其實當了 41 年皇帝", status: "recording", episode: "EP13" },
+  { id: "t-liushan", type: "人物", title: "劉禪來作客：被叫「扶不起」的阿斗，其實當了 41 年皇帝", status: "aired", episode: "EP13" },
   { id: "t-sp04", type: "故事", title: "時事特輯 SP04：三國版 AI 假新聞與釣魚訊息，抹書間韓遂與假訊息防詐", status: "aired", episode: "SP04" },
   { id: "t-sb05", type: "故事", title: "孫子兵法 SB05：行軍篇、地形篇與九地篇，看懂自然線索與置之死地而後生", status: "aired", episode: "SB05" },
   { id: "t-sb04", type: "故事", title: "孫子兵法 SB04：軍爭篇與九變篇，為什麼故意繞遠路反而更快", status: "aired", episode: "SB04" },
@@ -1015,17 +1053,17 @@ const PERSONA_QUIZ = [
   { q: "分組報告，大家都不想當組長，你會……", options: [
     { t: "我來！先幫大家分工。", p: ["sunquan", "liubei", "lusu"] },
     { t: "我負責最難的部分，交給我。", p: ["zhaoyun", "guanyu", "huangyueying"] },
-    { t: "先觀察一下，等最好的時機再出手。", p: ["simayi", "luxun"] },
+    { t: "先觀察一下，等最好的時機再出手。", p: ["simayi", "luxun", "liushan"] },
     { t: "誰的組最強，我就去哪一組！", p: ["lvbu"] } ] },
   { q: "朋友考得比你好，你心裡想……", options: [
     { t: "好厲害！我要問他怎麼讀的。", p: ["zhouyu", "liubei"] },
     { t: "哼，下次我一定贏回來！", p: ["lvbu", "zhangfei"] },
-    { t: "沒關係，我照自己的步調慢慢來。", p: ["simayi"] },
+    { t: "沒關係，我照自己的步調慢慢來。", p: ["simayi", "liushan"] },
     { t: "我會默默努力，讓大家刮目相看。", p: ["luxun", "sunquan", "huangyueying"] } ] },
   { q: "被別人誤會的時候，你通常……", options: [
     { t: "當場大聲說清楚！", p: ["zhangfei", "guanyu"] },
     { t: "先冷靜，用行動證明自己。", p: ["luxun", "zhaoyun", "huangyueying"] },
-    { t: "笑笑不生氣，時間會證明一切。", p: ["simayi", "zhouyu"] },
+    { t: "笑笑不生氣，時間會證明一切。", p: ["simayi", "zhouyu", "liushan"] },
     { t: "找大家一起聊聊，把話講開。", p: ["liubei", "sunquan", "lusu"] } ] },
   { q: "你最喜歡的下課活動是……", options: [
     { t: "打球、跑步，動起來最開心！", p: ["zhangfei", "lvbu"] },
@@ -1036,13 +1074,13 @@ const PERSONA_QUIZ = [
   { q: "朋友跟你借了東西一直沒還，你會……", options: [
     { t: "直接去要回來！", p: ["zhangfei", "lvbu"] },
     { t: "提醒一次，相信他會還。", p: ["guanyu", "liubei"] },
-    { t: "先不說，看看他什麼時候想起來。", p: ["simayi"] },
+    { t: "先不說，看看他什麼時候想起來。", p: ["simayi", "liushan"] },
     { t: "想一個不傷感情的方法提醒他。", p: ["zhouyu", "luxun", "sunquan", "lusu"] } ] },
   { q: "如果你有一個超能力，你想要……", options: [
     { t: "永遠不會害怕。", p: ["zhaoyun"] },
     { t: "天下無敵的力量。", p: ["lvbu", "guanyu"] },
     { t: "看穿每個人在想什麼。", p: ["simayi", "zhouyu"] },
-    { t: "讓大家都願意跟我一起努力。", p: ["liubei", "sunquan", "lusu"] },
+    { t: "讓大家都願意跟我一起努力。", p: ["liubei", "sunquan", "lusu", "liushan"] },
     { t: "生氣時能瞬間冷靜。", p: ["zhangfei", "luxun"] } ] },
   { q: "你最想聽到別人怎麼稱讚你？", options: [
     { t: "「有你在，我就放心了。」", p: ["zhaoyun", "liubei"] },

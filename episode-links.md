@@ -850,3 +850,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## EP13 劉禪來作客
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 劉禪人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=yt#p=liushan
+🔍 「劉備摔阿斗」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=shuaidou
+🔍 「被笑『扶不起』的劉禪，其實是三國在位最久的皇帝」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=liushan-41years
+📖 名句「扶不起的阿斗」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=fubuqideadou
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 劉禪人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=spotify#p=liushan
+🔍 「劉備摔阿斗」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=shuaidou
+🔍 「被笑『扶不起』的劉禪，其實是三國在位最久的皇帝」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=liushan-41years
+📖 名句「扶不起的阿斗」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=fubuqideadou
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
