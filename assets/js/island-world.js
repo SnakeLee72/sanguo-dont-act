@@ -233,6 +233,10 @@
     }
 
     var THREE = window.THREE;
+    // v3：以 sRGB 解讀所有色碼，避免整體畫面泛白、彩度不足
+    if (THREE.ColorManagement) {
+      THREE.ColorManagement.legacyMode = false;
+    }
     var DATA = opts.data;
     var canvas = opts.canvas;
     var wrap = opts.wrap;
@@ -275,7 +279,7 @@
       vertexShader:
         "varying vec3 vWorldPos; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vWorldPos = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }",
       fragmentShader:
-        "uniform vec3 uTop; uniform vec3 uHorizon; varying vec3 vWorldPos; void main(){ float h = clamp(normalize(vWorldPos).y * 1.45 + 0.12, 0.0, 1.0); gl_FragColor = vec4(mix(uHorizon, uTop, pow(h, 0.72)), 1.0); }"
+        "uniform vec3 uTop; uniform vec3 uHorizon; varying vec3 vWorldPos; void main(){ float h = clamp(normalize(vWorldPos).y * 1.45 + 0.12, 0.0, 1.0); gl_FragColor = linearToOutputTexel(vec4(mix(uHorizon, uTop, pow(h, 0.72)), 1.0)); }"
     });
     var skyDome = new THREE.Mesh(new THREE.SphereGeometry(95, 24, 16), skyMat);
     scene.add(skyDome);
@@ -844,9 +848,7 @@
         chessBoard.position.set(-1.3, 0.1, 1.3);
         surfaceGroup.add(chessBoard);
 
-        addStickStandee(surfaceGroup, -1.05, 0.72, 0.25, 0.7, "assets/img/cards/zhaoyun.webp", "#C7DCEB");
-        addStickStandee(surfaceGroup, 0.0, 0.9, 0, 0.72, "assets/img/cards/guanyu.webp", "#CBE5CC");
-        addStickStandee(surfaceGroup, 1.05, 0.72, -0.25, 0.7, "assets/img/cards/liushan.webp", "#F3DEC0");
+        // 來賓立牌改由 decorateSignature 依 data.js 動態排成「名人堂」環形廣場
 
         // 點綴
         addSakuraTree(surfaceGroup, -2.0, -1.45, 0.95);
@@ -856,7 +858,6 @@
         addFlowerPatch(surfaceGroup, -0.65, 1.85);
         addFenceSegment(surfaceGroup, -2.2, 0.55, 1.2, 3);
         addBench(surfaceGroup, 0.72, 1.82, -0.4);
-        addStreetLantern(surfaceGroup, 0.82, 0.22, 0.72);
         addDock(surfaceGroup, 0.95, island.radius);
         registerShadow(surfaceGroup, true, true);
       } else if (island.id === "SB") {
@@ -1197,6 +1198,335 @@
       }
     }
 
+    // ===== v3 美術強化：地形細節（草叢、崖石、沙灘卵石）與各島招牌造景 =====
+    var floatingProps = [];
+    var risingProps = [];
+    var stageBeams = [];
+    var tuftGeo = new THREE.ConeGeometry(0.07, 0.26, 4);
+    var pebbleGeo = new THREE.DodecahedronGeometry(0.12, 0);
+    var smokeMat = new THREE.MeshStandardMaterial({ color: 0xf2f2ee, roughness: 1, transparent: true, opacity: 0.72, depthWrite: false });
+    var soldierMat = new THREE.MeshStandardMaterial({ color: 0x34503d, roughness: 0.9, flatShading: true });
+    var darkMat = new THREE.MeshStandardMaterial({ color: 0x2a211d, roughness: 0.7, flatShading: true });
+    var noteMat = new THREE.MeshStandardMaterial({ color: 0xffd36b, emissive: 0xc88a22, emissiveIntensity: 0.55, roughness: 0.4 });
+    var letterMat = new THREE.MeshStandardMaterial({ color: 0xfffdf6, roughness: 0.6, flatShading: true, side: THREE.DoubleSide });
+
+    function seededRand(seed) {
+      var s = Math.abs(Math.floor(seed * 9973)) % 2147483647 || 1;
+      return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function shadeColor(hex, dl) {
+      var c = new THREE.Color(hex);
+      c.offsetHSL(0, 0, dl);
+      return c;
+    }
+
+    function addStringLights(parent, a, b, n, sag) {
+      var pts = [];
+      for (var i = 0; i <= n; i++) {
+        var t = i / n;
+        var p = new THREE.Vector3(
+          a[0] + (b[0] - a[0]) * t,
+          a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * sag,
+          a[2] + (b[2] - a[2]) * t
+        );
+        pts.push(p);
+        if (i > 0 && i < n) {
+          var bulb = new THREE.Mesh(sphereGeo, i % 2 ? shared.lampBulb : shared.lanternRed);
+          bulb.scale.set(0.09, 0.11, 0.09);
+          bulb.position.set(p.x, p.y - 0.05, p.z);
+          parent.add(bulb);
+        }
+      }
+      parent.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x3a2a20 })));
+    }
+
+    // 每座島共用：雙層草叢、崖壁碎石、沙灘卵石，讓島體不再是光滑色塊
+    function decorateTerrain(sg, island) {
+      var isFog = island.status === "fog";
+      var pal = island.palette || {};
+      var elev = island.elevation || 0.65;
+      var rnd = seededRand(island.seed || 1);
+      var tuftMat = isFog ? shared.fogGrass : new THREE.MeshStandardMaterial({ color: shadeColor(pal.grassMain, -0.08), roughness: 0.9, flatShading: true });
+      var rockMat = isFog ? shared.fogRock : new THREE.MeshStandardMaterial({ color: shadeColor(pal.rock, 0.05), roughness: 0.95, flatShading: true });
+
+      var tuftCount = isMobile ? 28 : 54;
+      var tufts = new THREE.InstancedMesh(tuftGeo, tuftMat, tuftCount);
+      var m4 = new THREE.Matrix4();
+      var q = new THREE.Quaternion();
+      var sc = new THREE.Vector3();
+      var pos = new THREE.Vector3();
+      var up = new THREE.Vector3(0, 1, 0);
+      for (var i = 0; i < tuftCount; i++) {
+        var th = rnd() * Math.PI * 2;
+        var edge = islandRadiusAt(island, th);
+        var onRing = i % 3 !== 0;
+        var rr = onRing ? edge * (0.76 + rnd() * 0.12) : edge * (0.3 + rnd() * 0.36);
+        pos.set(Math.cos(th) * rr, onRing ? -0.12 : 0, Math.sin(th) * rr);
+        q.setFromAxisAngle(up, rnd() * 6.28);
+        var s = 0.7 + rnd() * 0.9;
+        sc.set(s, s * (0.8 + rnd() * 0.6), s);
+        m4.compose(pos, q, sc);
+        tufts.setMatrixAt(i, m4);
+      }
+      tufts.receiveShadow = true;
+      sg.add(tufts);
+
+      var rockCount = isMobile ? 10 : 18;
+      for (var r = 0; r < rockCount; r++) {
+        var t2 = (r / rockCount) * Math.PI * 2 + rnd() * 0.3;
+        var e2 = islandRadiusAt(island, t2) * 0.955;
+        var rock = new THREE.Mesh(pebbleGeo, rockMat);
+        var rs = 1.2 + rnd() * 1.8;
+        rock.scale.set(rs, rs * 0.8, rs);
+        rock.position.set(Math.cos(t2) * e2, -elev * (0.3 + rnd() * 0.45), Math.sin(t2) * e2);
+        rock.rotation.set(rnd() * 3, rnd() * 3, 0);
+        rock.castShadow = !isFog;
+        sg.add(rock);
+      }
+
+      var sandY = 0.14 - (0.24 + elev);
+      var pebbleMat = isFog ? shared.fogRock : shared.stone;
+      for (var p = 0; p < (isMobile ? 6 : 10); p++) {
+        var t3 = rnd() * Math.PI * 2;
+        var e3 = islandRadiusAt(island, t3) * (0.99 + rnd() * 0.04);
+        var pb = new THREE.Mesh(pebbleGeo, pebbleMat);
+        var ps = 0.5 + rnd() * 0.6;
+        pb.scale.set(ps, ps * 0.6, ps);
+        pb.position.set(Math.cos(t3) * e3, sandY + 0.03, Math.sin(t3) * e3);
+        sg.add(pb);
+      }
+    }
+
+    // 各島招牌造景（零 3D 中文字）
+    function decorateSignature(sg, island) {
+      var g = new THREE.Group();
+      sg.add(g);
+      var after = [];
+
+      if (island.id === "STUDIO") {
+        // 紅柱門廊、無字金匾、紅地毯、前院串燈
+        [-1.3, 1.3].forEach(function (px) {
+          var col = new THREE.Mesh(cylGeo, shared.crimson);
+          col.scale.set(0.15, 1.4, 0.15);
+          col.position.set(px, 0.7, -0.1);
+          g.add(col);
+          var capital = new THREE.Mesh(boxGeo, shared.gold);
+          capital.scale.set(0.24, 0.08, 0.24);
+          capital.position.set(px, 1.42, -0.1);
+          g.add(capital);
+        });
+        var plaque = new THREE.Mesh(boxGeo, shared.gold);
+        plaque.scale.set(0.9, 0.2, 0.06);
+        plaque.position.set(0, 1.32, -0.1);
+        g.add(plaque);
+        var plaqueInner = new THREE.Mesh(boxGeo, shared.crimson);
+        plaqueInner.scale.set(0.76, 0.12, 0.07);
+        plaqueInner.position.set(0, 1.32, -0.1);
+        g.add(plaqueInner);
+        var carpet = new THREE.Mesh(boxGeo, shared.crimson);
+        carpet.scale.set(3.0, 0.02, 1.5);
+        carpet.position.set(0, 0.012, 0.92);
+        g.add(carpet);
+        var carpetTrim = new THREE.Mesh(boxGeo, shared.gold);
+        carpetTrim.scale.set(3.1, 0.015, 1.6);
+        carpetTrim.position.set(0, 0.006, 0.92);
+        g.add(carpetTrim);
+        addStringLights(g, [-1.5, 0.92, 2.0], [1.5, 0.92, 2.0], 12, 0.26);
+      } else if (island.id === "EP") {
+        // 來賓名人堂：依 data.js 已上架人物集數，自動排成環形貼紙立牌
+        var plaza = new THREE.Mesh(cylGeo, shared.stone);
+        plaza.scale.set(2.3, 0.04, 2.3);
+        plaza.position.set(0, 0.02, -0.35);
+        g.add(plaza);
+        var plazaRing = new THREE.Mesh(cylGeo, shared.gold);
+        plazaRing.scale.set(2.42, 0.025, 2.42);
+        plazaRing.position.set(0, 0.012, -0.35);
+        g.add(plazaRing);
+        var guests = (island.episodes || []).filter(function (e) { return e.avatar; });
+        var ringR = 0.92;
+        guests.forEach(function (ep, idx) {
+          var a = (idx / guests.length) * Math.PI * 2;
+          addStickStandee(g, Math.sin(a) * ringR, -0.35 + Math.cos(a) * ringR, a, 0.44, ep.avatar, "#F3E8D5");
+        });
+      } else if (island.id === "SB") {
+        // 後方尖木柵欄、戰鼓、箭樓紅旗
+        for (var k = 0; k < 16; k++) {
+          var t = ((200 + (140 * k) / 15) * Math.PI) / 180;
+          var edge = islandRadiusAt(island, t);
+          var er = Math.min(edge * 0.7, Math.max(2.05, edge * 0.64));
+          var log = new THREE.Mesh(cylGeo, shared.wood);
+          log.scale.set(0.13, 0.56, 0.13);
+          log.position.set(Math.cos(t) * er, 0.28, Math.sin(t) * er);
+          g.add(log);
+          var tip = new THREE.Mesh(coneGeo, shared.woodDark);
+          tip.scale.set(0.13, 0.18, 0.13);
+          tip.position.set(Math.cos(t) * er, 0.65, Math.sin(t) * er);
+          g.add(tip);
+        }
+        var drum = new THREE.Mesh(cylGeo, shared.crimsonBright);
+        drum.scale.set(0.46, 0.36, 0.46);
+        drum.position.set(0.3, 0.3, -0.22);
+        g.add(drum);
+        [0.12, 0.48].forEach(function (yy) {
+          var rim = new THREE.Mesh(cylGeo, shared.gold);
+          rim.scale.set(0.49, 0.04, 0.49);
+          rim.position.set(0.3, yy, -0.22);
+          g.add(rim);
+        });
+        var pennantPole = new THREE.Mesh(cylGeo, shared.woodDark);
+        pennantPole.scale.set(0.04, 0.6, 0.04);
+        pennantPole.position.set(-0.2, 2.05, -1.55);
+        g.add(pennantPole);
+        var pennant = new THREE.Mesh(boxGeo, shared.crimsonBright);
+        pennant.scale.set(0.42, 0.24, 0.03);
+        pennant.position.set(0.02, 2.22, -1.55);
+        g.add(pennant);
+        wavingFlags.push({ mesh: pennant, baseRotY: 0, phase: 1.7 });
+      } else if (island.id === "CY") {
+        // 遠看就認得的金色大圓餅招牌、茅屋炊煙、草木皆兵林中暗影
+        var signPole = new THREE.Mesh(cylGeo, shared.woodDark);
+        signPole.scale.set(0.06, 1.55, 0.06);
+        signPole.position.set(-1.6, 0.78, 0.45);
+        g.add(signPole);
+        var bigBing = new THREE.Mesh(cylGeo, shared.gold);
+        bigBing.scale.set(0.7, 0.1, 0.7);
+        bigBing.rotation.x = Math.PI / 2;
+        bigBing.position.set(-1.6, 1.62, 0.5);
+        g.add(bigBing);
+        var bingCenter = new THREE.Mesh(cylGeo, new THREE.MeshStandardMaterial({ color: 0xc9772b, roughness: 0.6, flatShading: true }));
+        bingCenter.scale.set(0.42, 0.11, 0.42);
+        bingCenter.rotation.x = Math.PI / 2;
+        bingCenter.position.set(-1.6, 1.62, 0.51);
+        g.add(bingCenter);
+        [[-0.75, -1.0], [0.0, -1.05], [0.72, -1.25], [1.4, -0.55], [-1.15, -1.25]].forEach(function (sp) {
+          var soldier = new THREE.Mesh(coneGeo, soldierMat);
+          soldier.scale.set(0.2, 0.46, 0.2);
+          soldier.position.set(sp[0], 0.23, sp[1]);
+          g.add(soldier);
+          var tinyFlag = new THREE.Mesh(boxGeo, shared.crimsonBright);
+          tinyFlag.scale.set(0.14, 0.09, 0.02);
+          tinyFlag.position.set(sp[0] + 0.08, 0.56, sp[1]);
+          g.add(tinyFlag);
+        });
+        for (var sm = 0; sm < 4; sm++) {
+          var puff = new THREE.Mesh(sphereGeo, smokeMat);
+          puff.position.set(1.18, 1.3, 0.35);
+          after.push(puff);
+          risingProps.push({ mesh: puff, baseX: 1.18, baseY: 1.3, speed: 0.32, phase: sm * 0.25 });
+        }
+      } else if (island.id === "QA_SP") {
+        // 繞著信箱塔飛舞的信件、拱門到信箱塔的燈籠串
+        var orbit = new THREE.Group();
+        orbit.position.set(-0.95, 2.05, -0.55);
+        for (var lt = 0; lt < 5; lt++) {
+          var la = (lt / 5) * Math.PI * 2;
+          var letter = new THREE.Mesh(boxGeo, letterMat);
+          letter.scale.set(0.22, 0.02, 0.15);
+          letter.position.set(Math.cos(la) * 0.62, Math.sin(la * 2) * 0.12, Math.sin(la) * 0.62);
+          letter.rotation.set(0.3, -la, 0.2);
+          orbit.add(letter);
+          var seal = new THREE.Mesh(sphereGeo, shared.crimsonBright);
+          seal.scale.set(0.05, 0.03, 0.05);
+          seal.position.set(Math.cos(la) * 0.62, Math.sin(la * 2) * 0.12 + 0.015, Math.sin(la) * 0.62);
+          orbit.add(seal);
+        }
+        g.add(orbit);
+        rotatingProps.push({ mesh: orbit, axis: "y", speed: 0.85 });
+        addStringLights(g, [-0.5, 1.12, 1.25], [-0.95, 1.4, -0.2], 8, 0.22);
+      } else if (island.id === "MV") {
+        // 舞台背板金框、喇叭、雙聚光燈與光束、漂浮音符、空城城牆垛口
+        var backdrop = new THREE.Mesh(boxGeo, shared.crimson);
+        backdrop.scale.set(2.0, 1.15, 0.08);
+        backdrop.position.set(0, 0.86, -0.3);
+        g.add(backdrop);
+        var frameTop = new THREE.Mesh(boxGeo, shared.gold);
+        frameTop.scale.set(2.15, 0.12, 0.12);
+        frameTop.position.set(0, 1.47, -0.3);
+        g.add(frameTop);
+        [-1.03, 1.03].forEach(function (fx) {
+          var side = new THREE.Mesh(boxGeo, shared.gold);
+          side.scale.set(0.1, 1.22, 0.12);
+          side.position.set(fx, 0.8, -0.3);
+          g.add(side);
+          var spk = new THREE.Mesh(boxGeo, darkMat);
+          spk.scale.set(0.34, 0.52, 0.3);
+          spk.position.set(fx * 1.02, 0.26, 0.18);
+          g.add(spk);
+          var cone = new THREE.Mesh(cylGeo, shared.gold);
+          cone.scale.set(0.2, 0.03, 0.2);
+          cone.rotation.x = Math.PI / 2;
+          cone.position.set(fx * 1.02, 0.3, 0.34);
+          g.add(cone);
+        });
+        [-1.2, 1.2].forEach(function (lx) {
+          var lpole = new THREE.Mesh(cylGeo, shared.steel);
+          lpole.scale.set(0.05, 1.6, 0.05);
+          lpole.position.set(lx, 0.8, 0.95);
+          g.add(lpole);
+          var head = new THREE.Mesh(boxGeo, darkMat);
+          head.scale.set(0.22, 0.17, 0.22);
+          head.position.set(lx, 1.64, 0.95);
+          g.add(head);
+          var from = new THREE.Vector3(lx, 1.6, 0.95);
+          var to = new THREE.Vector3(0, 0.3, 0.42);
+          var dir = from.clone().sub(to);
+          var len = dir.length();
+          var beamMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide });
+          var beam = new THREE.Mesh(new THREE.ConeGeometry(0.42, len, 12, 1, true), beamMat);
+          beam.position.copy(from).add(to).multiplyScalar(0.5);
+          beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+          after.push(beam);
+          stageBeams.push(beamMat);
+        });
+        [[-0.62, 1.75, 0.45, 0], [0.58, 2.0, 0.6, 1.6], [0.1, 2.3, 0.1, 3.1]].forEach(function (nd) {
+          var note = new THREE.Group();
+          var headN = new THREE.Mesh(sphereGeo, noteMat);
+          headN.scale.set(0.18, 0.13, 0.13);
+          note.add(headN);
+          var stem = new THREE.Mesh(boxGeo, noteMat);
+          stem.scale.set(0.03, 0.32, 0.03);
+          stem.position.set(0.075, 0.16, 0);
+          note.add(stem);
+          var flagN = new THREE.Mesh(boxGeo, noteMat);
+          flagN.scale.set(0.12, 0.04, 0.03);
+          flagN.position.set(0.13, 0.3, 0);
+          flagN.rotation.z = -0.5;
+          note.add(flagN);
+          note.position.set(nd[0], nd[1], nd[2]);
+          after.push(note);
+          floatingProps.push({ mesh: note, baseY: nd[1], amp: 0.14, speed: 1.5, phase: nd[3] });
+        });
+        [-1.35, 1.35].forEach(function (wx) {
+          var wall = new THREE.Mesh(boxGeo, shared.stoneDark);
+          wall.scale.set(0.62, 0.74, 0.38);
+          wall.position.set(wx, 0.37, -1.25);
+          g.add(wall);
+          for (var cr = 0; cr < 3; cr++) {
+            var crenel = new THREE.Mesh(boxGeo, shared.stone);
+            crenel.scale.set(0.14, 0.16, 0.38);
+            crenel.position.set(wx - 0.22 + cr * 0.22, 0.82, -1.25);
+            g.add(crenel);
+          }
+        });
+      } else if (island.status === "fog") {
+        // 霧島：緩慢旋轉的低空霧帶
+        var mist = new THREE.Mesh(new THREE.TorusGeometry(island.radius * 0.92, 0.34, 6, 28), shared.fogPuff);
+        mist.rotation.x = Math.PI / 2;
+        mist.position.y = 0.25;
+        after.push(mist);
+        rotatingProps.push({ mesh: mist, axis: "z", speed: 0.12 });
+      }
+
+      registerShadow(g, true, true);
+      after.forEach(function (obj) {
+        sg.add(obj);
+      });
+    }
+
     // 建構島嶼實體、地標光球、霧粒子、木橋、小船、動物與散步島民
     var clickableIslandMeshes = [];
     var clickableEntityMeshes = [];
@@ -1239,6 +1569,8 @@
       var surfaceGroup = new THREE.Group();
       surfaceGroup.position.y = 0.24 + elev;
       populateIsland(surfaceGroup, island);
+      decorateTerrain(surfaceGroup, island);
+      decorateSignature(surfaceGroup, island);
       group.add(surfaceGroup);
 
       // 隱形點擊感應體
@@ -1916,6 +2248,9 @@
         b.mat.opacity = nf * 0.34;
         if (!rm) b.pivot.rotation.y = sec * 1.15;
       });
+      stageBeams.forEach(function (sbm) {
+        sbm.opacity = 0.06 + nf * 0.24;
+      });
       rainbowGroup.children.forEach(function (arc) {
         arc.material.opacity = preset.rainbowOpacity;
       });
@@ -1975,6 +2310,19 @@
 
         flameMeshes.forEach(function (fm) {
           fm.mesh.scale.y = fm.baseScaleY * (0.86 + Math.sin(sec * 8.5 + fm.phase) * 0.16);
+        });
+
+        floatingProps.forEach(function (flp) {
+          flp.mesh.position.y = flp.baseY + Math.sin(sec * flp.speed + flp.phase) * flp.amp;
+          flp.mesh.rotation.y += dt * 0.9;
+        });
+
+        risingProps.forEach(function (rsp) {
+          var k = (sec * rsp.speed + rsp.phase) % 1;
+          rsp.mesh.position.y = rsp.baseY + k * 1.1;
+          rsp.mesh.position.x = rsp.baseX + Math.sin(k * 6.2) * 0.09;
+          var ss = 0.12 + k * 0.24;
+          rsp.mesh.scale.set(ss, ss, ss);
         });
 
         fogPuffs.forEach(function (fp) {
