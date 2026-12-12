@@ -27,12 +27,16 @@
 ## 2. 檔案結構（哪些可以改）
 
 ```
-index.html  episodes.html  wiki.html  request.html  map.html  city.html  play.html  battle.html  touhu.html  danqi.html  weiqi.html  quiz.html  cards.html   ← 13 個頁面
+index.html  episodes.html  wiki.html  request.html  map.html  city.html  play.html  island.html  battle.html  touhu.html  danqi.html  weiqi.html  quiz.html  cards.html   ← 14 個頁面
 assets/
   css/site.css            樣式（設計 token 在 :root）
+  css/island.css          互動群島專屬樣式
   js/config.js            站名、標語、平台連結、後端網址 apiUrl        ⚠️ 謹慎
   js/data.js              ★ 全站內容資料（集數、人物、成語、查核、候選人、題目、測驗）
   js/core.js              共用：導覽列、頁尾、播放器、資料儲存 Store、背景音樂 BGM
+  js/island-data.js       互動群島資料轉接層（直接讀取 config.js 與 data.js 自動同步）
+  js/island-world.js      互動群島 3D 低多邊形微縮世界引擎（Three.js）
+  js/island.js            互動群島互動控制層（搜尋、集章、隨機、導覽、2D 備案）
   js/home.js wiki.js request.js battle.js map.js cards.js city.js touhu.js danqi.js weiqi.js   各頁邏輯（重點見 §12）
   img/                    favicon、og-image.png（分享預覽圖）
   audio/bgm.mp3           背景音樂（96kbps）
@@ -239,7 +243,7 @@ favicon.ico  site.webmanifest
 - 必須支援手機（375px 寬）且不能出現橫向捲動；手機有底部導覽列，固定元件要避開（`bottom` ≥ 92px）。
 - **導覽只有 5 個主選單**（首頁／節目／小百科／遊戲／點播台），寫在 `core.js` 的 `PAGES`；同一區的頁面用 `SUBNAV` 在頁面標題下方顯示分頁籤：
   - 小百科：人物・成語・查核（wiki）、地圖時間軸（map）、三國城池（city）
-  - 遊戲：遊戲中心（play）、你來當軍師（battle）、投壺（touhu）、彈棋（danqi）、吃子棋（weiqi）、你是誰（quiz）、武將卡冊（cards）
+  - 遊戲：遊戲中心（play）、互動群島（island）、你來當軍師（battle）、投壺（touhu）、彈棋（danqi）、吃子棋（weiqi）、你是誰（quiz）、武將卡冊（cards）
   新增頁面時，加進其中一區的 `group` 與 `SUBNAV`，**不要再加主選單項目**（手機底部列只放得下 5 個）。首頁的「邊聽邊玩」與遊戲中心共用 `SG.playBento()`。
 - App 圖示（`icon-192/512.png`、`apple-touch-icon.png`、`icon-maskable-512.png`）必須是**不透明的正方形**，四角不能透明，否則手機加到主畫面會出現黑角；系統會自己裁成圓角。
 - 地圖上的文字要畫在紙紋、暗角等覆蓋層的上面；手機版字會變小，白色描邊要變細、字色要深，才看得清楚。
@@ -401,5 +405,6 @@ python -m http.server 8765
 | 2026-12-09 | 新增魯肅「拜託別再演」主題曲 MV（MV05，`4dGQBSzqDWM`）、2 則魯肅史實查核（自植盾射箭、屋簷下勸孫權不可降）與說明欄延伸連結 |
 | 2026-12-10 | SB06 孫子兵法最終回（火攻篇＋用間篇）上架；新增 2 則成語/名句（主不可以怒而興師、反間計）與 3 則查核（諸葛亮借東風、趙雲勸諫劉備、孫子兵法用間篇） |
 | 2026-12-11 | EP13 劉禪來作客上架；新增 `PEOPLE` 劉禪、武將卡圖 `liushan.webp`、1 則成語（扶不起的阿斗）、3 則查核（在位41年、樂不思蜀與善終、晚年寵信黃皓）、心理測驗選項與 EP14 黃忠預告 |
+| 2026-12-12 | 新增 3D 互動群島探索頁（`island.html`、`island-world.js`、`island-data.js`、`island.js`、`island.css`），直接串接 `data.js` 集數、於首頁「邊聽邊玩」與 `play.html` 加入入口並支援日夜切換、自動導覽、關鍵字搜尋、集章（`sgby_island_stamps_v1`）與 2D 清單備案 |
 
 > 每次完成一批更新，請在上表新增一行（日期用 YYYY-MM-DD）。

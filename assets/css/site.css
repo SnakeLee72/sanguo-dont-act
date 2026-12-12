@@ -340,6 +340,23 @@ a.tile:hover { transform: translateY(-3px); border-color: var(--gold); }
 .tile .t-bar { height: 8px; border-radius: 4px; background: var(--paper-2); overflow: hidden; }
 .tile .t-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--curtain), var(--gold)); border-radius: 4px; }
 .tile-feature { background: radial-gradient(ellipse at 85% 0%, #B53A2A, var(--curtain-dark) 55%, var(--curtain-deep)); color: #FFF4DE; border: 0; padding: 24px; gap: 10px; }
+.tile-island {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 18px;
+  background: linear-gradient(135deg, #164857 0%, #1E4A3B 55%, #4D1414 100%);
+  color: #FFF4DE; border: 1.5px solid var(--gold);
+}
+.tile-island .kick { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 99px; background: rgba(240,178,62,.2); color: var(--lantern); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.tile-island .ti-copy { flex: 1; min-width: 0; }
+.tile-island h3 { margin: 2px 0 4px; font-size: 23px; color: var(--lantern); }
+.tile-island p { margin: 0; font-size: 14px; color: #EFE1C6; line-height: 1.55; }
+.tile-island .ti-cta {
+  flex-shrink: 0; padding: 10px 16px; border-radius: 12px;
+  background: var(--lantern); color: var(--curtain-deep); font-weight: 900; font-size: 14px; white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .tile-island { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .tile-island h3 { font-size: 20px; }
+}
 .tile-feature .kick { color: var(--lantern); font-weight: 700; font-size: 14px; }
 .tile-feature h3 { font-size: clamp(26px, 3.6vw, 34px); color: #fff; }
 .tile-feature > p { color: #F0D3B0; font-size: 15px; }

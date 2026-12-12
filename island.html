@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>互動群島探索｜《三國別演了》</title>
+  <meta name="description" content="探索《三國別演了》低多邊形 3D 互動群島，拜訪錄音室主島、人物島、兵法島、成語島、問答特輯島與音樂島，收集每一集聽眾集章。">
+  <!-- meta:start -->
+  <link rel="canonical" href="https://sanguo-dont-act.pages.dev/island" />
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#4D1414" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="三國別演了" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="互動群島探索｜三國別演了" />
+  <meta property="og:description" content="曹操、諸葛亮與小喬邀你登上低多邊形 3D 群島，點島探索人物訪談、孫子兵法、三國成語與角色主題曲！" />
+  <meta property="og:url" content="https://sanguo-dont-act.pages.dev/island" />
+  <meta property="og:image" content="https://sanguo-dont-act.pages.dev/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="互動群島探索｜三國別演了" />
+  <meta name="twitter:description" content="點島探索《三國別演了》各系列集數與聽眾集章，適合全家一起邊聽邊玩！" />
+  <meta name="twitter:image" content="https://sanguo-dont-act.pages.dev/assets/img/og-image.png" />
+  <!-- meta:end -->
+  <link rel="stylesheet" href="assets/css/island.css">
+</head>
+<body data-page="island">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <a class="back-home" href="index.html" aria-label="返回《三國別演了》官網首頁">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>回官網</span>
+      </a>
+      <div class="brand-title-wrap">
+        <h1 class="brand-title">《三國別演了》互動群島</h1>
+        <p class="brand-sub">親子歷史播客微縮群島・點島探索每一集</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <label class="sr-only" for="search-input">搜尋島嶼或集數關鍵字</label>
+      <input id="search-input" class="search-input" type="search" placeholder="搜尋島嶼或集數（如 孫子兵法、小喬）" autocomplete="off">
+      <button type="button" id="search-clear" class="search-clear" aria-label="清除搜尋" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div id="search-results" class="search-results" role="region" aria-label="搜尋結果" hidden></div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="stamp-pill" aria-live="polite">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <strong id="global-stamp-text">已收集 0／30</strong>
+      </div>
+
+      <button type="button" id="btn-random" class="btn-action">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="10 14 16 8 14 16 8 14 10 14" />
+        </svg>
+        <span>隨機選島</span>
+      </button>
+
+      <button type="button" id="btn-tour" class="btn-action btn-action-ghost">
+        導覽
+      </button>
+
+      <button type="button" id="btn-mode-toggle" class="btn-action btn-action-ghost" aria-pressed="false">
+        清單模式
+      </button>
+    </div>
+  </header>
+
+  <main class="stage-main">
+    <section id="scene-wrap" class="scene-wrap" aria-label="3D 群島互動地圖">
+      <canvas id="island-canvas" aria-label="可拖曳旋轉與縮放的 3D 微縮群島場景"></canvas>
+      <div id="pin-layer" class="pin-layer" aria-label="各島嶼快捷按鈕"></div>
+
+      <div class="scene-hud-bottom">
+        <div class="hud-group" role="group" aria-label="日夜時段切換">
+          <button type="button" class="hud-btn is-selected" data-time-mode="day">白天</button>
+          <button type="button" class="hud-btn" data-time-mode="dusk">黃昏</button>
+          <button type="button" class="hud-btn" data-time-mode="night">夜晚</button>
+          <button type="button" class="hud-btn" data-time-mode="auto">自動</button>
+        </div>
+
+        <div class="hud-group">
+          <button type="button" id="btn-motion" class="hud-btn" aria-pressed="false">減少動態</button>
+          <button type="button" id="btn-overview" class="hud-btn hud-btn-gold btn-overview" hidden>回到全景</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="list-view" class="list-view" aria-label="2D 島嶼清單模式">
+      <div id="fallback-banner" class="fallback-banner" role="status" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <circle cx="12" cy="16" r="1" fill="currentColor" />
+        </svg>
+        <span id="fallback-text"></span>
+      </div>
+
+      <div class="list-intro">
+        <h2>群島探索清單</h2>
+        <p>點擊任一座島嶼，瀏覽已上架集數並收集你的聽眾集章。</p>
+      </div>
+
+      <div id="island-grid-2d" class="island-grid-2d"></div>
+    </section>
+  </main>
+
+  <div id="tour-bar" class="tour-bar" role="region" aria-label="自動導覽控制器" hidden>
+    <div class="tour-head">
+      <span id="tour-step" class="tour-step">群島導覽 1／8</span>
+      <button type="button" id="tour-stop" class="btn-mini">結束導覽</button>
+    </div>
+    <h2 id="tour-title" class="tour-title">錄音室主島</h2>
+    <p id="tour-desc" class="tour-desc"></p>
+    <div class="tour-controls">
+      <button type="button" id="tour-prev" class="btn-mini">上一站</button>
+      <button type="button" id="tour-pause" class="btn-mini btn-mini-primary">暫停</button>
+      <button type="button" id="tour-next" class="btn-mini">下一站</button>
+    </div>
+  </div>
+
+  <div id="speech-bubble" class="speech-bubble" role="dialog" aria-live="polite" hidden>
+    <div class="speech-head">
+      <span id="speech-who" class="speech-who"></span>
+      <span id="speech-place" class="speech-place"></span>
+    </div>
+    <p id="speech-text" class="speech-text"></p>
+    <div class="speech-actions">
+      <button type="button" id="speech-next" class="btn-mini btn-mini-primary">再聊聊</button>
+      <button type="button" id="speech-close" class="btn-mini">關閉</button>
+    </div>
+  </div>
+
+  <aside id="island-panel" class="island-panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" hidden>
+    <div class="panel-grab" aria-hidden="true"><span></span></div>
+
+    <div class="panel-header">
+      <div class="panel-header-text">
+        <div id="panel-eyebrow" class="panel-eyebrow"></div>
+        <h2 id="panel-title" class="panel-title">島嶼詳情</h2>
+      </div>
+      <button type="button" id="panel-close" class="panel-close" aria-label="關閉島嶼面板並回到全景">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="panel-body" class="panel-body"></div>
+
+    <div class="panel-footer" aria-label="收聽完整節目平台">
+      <a id="link-spotify" class="btn-platform btn-spotify" href="https://open.spotify.com/show/3x36G48NufkZM1Er2Mvp2b" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.8.8 0 0 1-1.1.3c-3-1.8-6.8-2.2-11.2-1.2a.8.8 0 1 1-.3-1.5c4.8-1.1 9-.6 12.3 1.4.4.2.5.7.3 1zm1.2-2.7a1 1 0 0 1-1.4.3c-3.4-2.1-8.7-2.7-12.7-1.5a1 1 0 0 1-.6-1.9c4.6-1.4 10.4-.7 14.3 1.7.5.3.6.9.4 1.4zm.1-2.8C13.8 8.5 7 8.3 3.1 9.5a1.2 1.2 0 1 1-.7-2.2c4.5-1.4 12-1.1 16.7 1.7a1.2 1.2 0 0 1-1.2 1.9z" />
+        </svg>
+        <span>Spotify 收聽</span>
+      </a>
+      <a id="link-apple" class="btn-platform btn-apple" href="https://podcasts.apple.com/tw/podcast/%E4%B8%89%E5%9C%8B%E5%88%A5%E6%BC%94%E4%BA%86/id6843295213" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="11" r="2.2" fill="currentColor" />
+          <path d="M8.5 14.5a5 5 0 1 1 7 0" />
+          <path d="M5.5 17.5a9 9 0 1 1 13 0" />
+          <path d="M12 15v6" />
+        </svg>
+        <span>Apple Podcasts</span>
+      </a>
+    </div>
+  </aside>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/island-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" onerror="window.__THREE_LOAD_FAILED__=true"></script>
+  <script src="assets/js/island-world.js"></script>
+  <script src="assets/js/island.js"></script>
+</body>
+</html>
