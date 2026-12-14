@@ -2366,7 +2366,8 @@
           nightBulbGlowList.push(lamp);
         });
       } else if (island.id === "SB") {
-        // 雙層飛簷敵樓城樓（在原箭樓上疊加朱紅廊樓、二層飛簷屋頂與戰樓紅燈籠）
+        // ===== 第 3 座島深度精雕：兵法島（SB） =====
+        // 1. 雙層飛簷敵樓城樓（朱紅廊樓、二層飛簷屋頂、金寶頂與戰樓紅燈籠）
         var balc = new THREE.Mesh(boxGeo, shared.crimson);
         balc.scale.set(0.86, 0.36, 0.86);
         balc.position.set(-0.2, 1.48, -1.55);
@@ -2387,8 +2388,88 @@
           g.add(wl);
           redLanternGlowList.push(wl);
         });
+
+        // 2. 軍營轅門（碼頭入口雙木柱＋紅金橫額＋雙火把）
+        [-0.48, 0.48].forEach(function (gx) {
+          var gPost = new THREE.Mesh(cylGeo, shared.woodDark);
+          gPost.scale.set(0.08, 1.05, 0.08);
+          gPost.position.set(gx, 0.52, 1.72);
+          g.add(gPost);
+          var torch = new THREE.Mesh(coneGeo, shared.flame);
+          torch.scale.set(0.14, 0.22, 0.14);
+          torch.position.set(gx, 1.14, 1.72);
+          g.add(torch);
+          flameMeshes.push({ mesh: torch, baseScaleY: 0.22, phase: gx * 2.1 });
+        });
+        var gBeam = new THREE.Mesh(boxGeo, shared.crimson);
+        gBeam.scale.set(1.22, 0.15, 0.12);
+        gBeam.position.set(0, 0.96, 1.72);
+        g.add(gBeam);
+
+        // 3. 三國霹靂投石車（東南側空地：木車架、四輪、斜拋臂與石彈吊籃）
+        var cata = new THREE.Group();
+        cata.position.set(1.05, 0, 1.38);
+        cata.rotation.y = -0.55;
+        var cBase = new THREE.Mesh(boxGeo, shared.wood);
+        cBase.scale.set(0.54, 0.12, 0.78);
+        cBase.position.y = 0.16;
+        cata.add(cBase);
+        [[-0.28, -0.26], [0.28, -0.26], [-0.28, 0.26], [0.28, 0.26]].forEach(function (wh) {
+          var wheel = new THREE.Mesh(cylGeo, shared.woodDark);
+          wheel.scale.set(0.2, 0.06, 0.2);
+          wheel.rotation.z = Math.PI / 2;
+          wheel.position.set(wh[0], 0.1, wh[1]);
+          cata.add(wheel);
+        });
+        [-0.2, 0.2].forEach(function (ax) {
+          var frame = new THREE.Mesh(boxGeo, shared.woodDark);
+          frame.scale.set(0.07, 0.54, 0.07);
+          frame.position.set(ax, 0.44, 0.08);
+          cata.add(frame);
+        });
+        var arm = new THREE.Mesh(boxGeo, shared.wood);
+        arm.scale.set(0.08, 0.92, 0.08);
+        arm.rotation.x = 0.58;
+        arm.position.set(0, 0.62, -0.06);
+        cata.add(arm);
+        var stoneBall = new THREE.Mesh(sphereGeo, shared.stone);
+        stoneBall.scale.set(0.18, 0.18, 0.18);
+        stoneBall.position.set(0, 0.96, -0.32);
+        cata.add(stoneBall);
+        g.add(cata);
+
+        // 4. 糧草輜重車（西南側：雙輪木車＋米袋堆）
+        var cart = new THREE.Group();
+        cart.position.set(-1.55, 0, 1.2);
+        cart.rotation.y = 0.45;
+        var cartBed = new THREE.Mesh(boxGeo, shared.wood);
+        cartBed.scale.set(0.56, 0.1, 0.64);
+        cartBed.position.y = 0.18;
+        cart.add(cartBed);
+        [-0.31, 0.31].forEach(function (wx) {
+          var cw = new THREE.Mesh(cylGeo, shared.woodDark);
+          cw.scale.set(0.28, 0.06, 0.28);
+          cw.rotation.z = Math.PI / 2;
+          cw.position.set(wx, 0.14, 0);
+          cart.add(cw);
+        });
+        [[-0.12, 0.3, -0.08], [0.12, 0.3, -0.08], [0, 0.42, 0.06]].forEach(function (bg) {
+          var bag = new THREE.Mesh(sphereGeo, shared.paper);
+          bag.scale.set(0.24, 0.18, 0.32);
+          bag.position.set(bg[0], bg[1], bg[2]);
+          cart.add(bag);
+        });
+        g.add(cart);
+
+        // 5. 間諜木屋暖光窗
+        var spyWin = new THREE.Mesh(boxGeo, shared.lampBulb);
+        spyWin.scale.set(0.28, 0.22, 0.06);
+        spyWin.position.set(0.75, 0.42, -0.81);
+        g.add(spyWin);
+        nightBulbGlowList.push(spyWin);
       } else if (island.id === "CY") {
-        // 詩畫長廊（紅梅青竹水墨三折屏風）＋戶外文房四寶石案（宣紙長卷、黑硯台、毛筆架）
+        // ===== 第 4 座島深度精雕：成語島（CY） =====
+        // 1. 詩畫長廊（紅梅青竹水墨三折屏風）＋戶外文房四寶石案
         addFoldingScreen(g, 0.25, -0.35, 0.25, 0.86, plumScreenMat);
         var desk = new THREE.Mesh(boxGeo, shared.stone);
         desk.scale.set(0.76, 0.32, 0.44);
@@ -2402,8 +2483,45 @@
         inkStone.scale.set(0.14, 0.04, 0.1);
         inkStone.position.set(0.52, 0.35, 0.26);
         g.add(inkStone);
+
+        // 2. 「三顧茅廬」柴門竹籬笆＋門前紙燈籠＋無字紅金酒旗
+        addFenceSegment(g, 0.42, 0.92, -0.3, 3);
+        var bannerPole = new THREE.Mesh(cylGeo, shared.bamboo);
+        bannerPole.scale.set(0.04, 1.38, 0.04);
+        bannerPole.position.set(0.45, 0.69, 0.92);
+        g.add(bannerPole);
+        var wineFlag = new THREE.Mesh(boxGeo, shared.crimsonBright);
+        wineFlag.scale.set(0.36, 0.22, 0.03);
+        wineFlag.position.set(0.64, 1.22, 0.92);
+        g.add(wineFlag);
+        wavingFlags.push({ mesh: wineFlag, baseRotY: 0, phase: 2.3 });
+
+        // 3. 「畫餅充飢」烤餅紅磚土窯爐（帶微火光）
+        var kiln = new THREE.Mesh(sphereGeo, chibiCliffMat);
+        kiln.scale.set(0.52, 0.46, 0.48);
+        kiln.position.set(-1.42, 0.22, 0.18);
+        g.add(kiln);
+        var kilnFire = new THREE.Mesh(boxGeo, shared.flame);
+        kilnFire.scale.set(0.18, 0.16, 0.06);
+        kilnFire.position.set(-1.42, 0.12, 0.41);
+        g.add(kilnFire);
+
+        // 4. 庭園小荷塘與青石小橋
+        var pond = new THREE.Mesh(cylGeo, shared.waterBlue);
+        pond.scale.set(0.75, 0.04, 0.56);
+        pond.position.set(-0.48, 0.02, 1.52);
+        g.add(pond);
+        var miniPad = new THREE.Mesh(cylGeo, shared.leafDeep);
+        miniPad.scale.set(0.22, 0.03, 0.22);
+        miniPad.position.set(-0.62, 0.05, 1.56);
+        g.add(miniPad);
+        var miniLotus = new THREE.Mesh(sphereGeo, shared.sakuraDeep);
+        miniLotus.scale.set(0.1, 0.09, 0.1);
+        miniLotus.position.set(-0.62, 0.1, 1.56);
+        g.add(miniLotus);
       } else if (island.id === "QA_SP") {
-        // 說書台紅布木案＋三折青綠山水說書屏風＋信箱塔頂金寶珠
+        // ===== 第 5 座島深度精雕：問答特輯島（QA_SP） =====
+        // 1. 說書茶棚（紅柱＋紅金彩棚頂＋三折山水屏風＋說書紅布木案＋醒木＋聽書長凳）
         addFoldingScreen(g, -0.1, -0.32, 0.05, 0.78, shanshuiScreenMat);
         var storyTable = new THREE.Mesh(boxGeo, shared.crimson);
         storyTable.scale.set(0.68, 0.34, 0.36);
@@ -2413,16 +2531,81 @@
         gavel.scale.set(0.14, 0.06, 0.08);
         gavel.position.set(-0.1, 0.37, 0.18);
         g.add(gavel);
+        [[-0.58, -0.42], [0.38, -0.42], [-0.58, 0.44], [0.38, 0.44]].forEach(function (cp) {
+          var sCol = new THREE.Mesh(cylGeo, shared.crimson);
+          sCol.scale.set(0.055, 0.98, 0.055);
+          sCol.position.set(cp[0], 0.49, cp[1]);
+          g.add(sCol);
+        });
+        var canopy = new THREE.Mesh(coneGeo, shared.crimson);
+        canopy.scale.set(1.52, 0.4, 1.38);
+        canopy.rotation.y = Math.PI / 4;
+        canopy.position.set(-0.1, 1.15, 0.01);
+        g.add(canopy);
+        var canopyFinial = new THREE.Mesh(sphereGeo, shared.gold);
+        canopyFinial.scale.set(0.14, 0.16, 0.14);
+        canopyFinial.position.set(-0.1, 1.4, 0.01);
+        g.add(canopyFinial);
+
+        // 2. 聽書木長凳＋茶碗
+        addBench(g, -0.1, 0.78, Math.PI);
+
+        // 3. 跨年拱門串連鞭炮＋信箱塔金寶頂＋小郵筒
+        [-0.5, 0.5].forEach(function (ax) {
+          for (var fc = 0; fc < 3; fc++) {
+            var cracker = new THREE.Mesh(cylGeo, shared.crimsonBright);
+            cracker.scale.set(0.07, 0.12, 0.07);
+            cracker.position.set(ax, 0.45 + fc * 0.18, 1.34);
+            g.add(cracker);
+          }
+        });
         var mFinial = new THREE.Mesh(sphereGeo, shared.gold);
         mFinial.scale.set(0.18, 0.22, 0.18);
         mFinial.position.set(-0.95, 1.96, -0.55);
         g.add(mFinial);
+        var miniPost = new THREE.Mesh(cylGeo, shared.crimsonBright);
+        miniPost.scale.set(0.2, 0.42, 0.2);
+        miniPost.position.set(-0.32, 0.21, -0.82);
+        g.add(miniPost);
+        var miniPostCap = new THREE.Mesh(sphereGeo, shared.gold);
+        miniPostCap.scale.set(0.22, 0.12, 0.22);
+        miniPostCap.position.set(-0.32, 0.44, -0.82);
+        g.add(miniPostCap);
       } else if (island.id === "MV") {
-        // 1. 戲台紅金祥雲山河背景畫
+        // ===== 第 6 座島深度精雕：音樂島（MV） =====
+        // 1. 戲台紅金祥雲山河背景畫＋紅金華蓋帷幔＋左右大堂鼓與琵琶古箏架
         var operaArt = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.05), operaScreenMat);
         operaArt.position.set(0, 0.86, -0.25);
         g.add(operaArt);
-        // 2. 空城城門升級重簷歇山古城樓（二層紅柱＋雙層屋頂＋金寶頂）
+        var valance = new THREE.Mesh(boxGeo, shared.crimson);
+        valance.scale.set(2.24, 0.16, 0.22);
+        valance.position.set(0, 1.54, -0.24);
+        g.add(valance);
+        // 左右朱紅金釘大堂鼓（呼應主題曲曹操打鼓！）
+        [-0.78, 0.78].forEach(function (dx) {
+          var drumStand = new THREE.Mesh(boxGeo, shared.woodDark);
+          drumStand.scale.set(0.32, 0.16, 0.26);
+          drumStand.position.set(dx, 0.36, 0.65);
+          g.add(drumStand);
+          var taiko = new THREE.Mesh(cylGeo, shared.crimsonBright);
+          taiko.scale.set(0.36, 0.3, 0.36);
+          taiko.rotation.x = Math.PI / 2;
+          taiko.position.set(dx, 0.56, 0.65);
+          g.add(taiko);
+          var drumFace = new THREE.Mesh(cylGeo, shared.paper);
+          drumFace.scale.set(0.3, 0.32, 0.3);
+          drumFace.rotation.x = Math.PI / 2;
+          drumFace.position.set(dx, 0.56, 0.65);
+          g.add(drumFace);
+        });
+        // 古箏展示架（呼應諸葛亮撫琴！）
+        var guzheng = new THREE.Mesh(boxGeo, shared.wood);
+        guzheng.scale.set(0.62, 0.08, 0.2);
+        guzheng.position.set(-0.52, 0.48, 0.26);
+        guzheng.rotation.y = 0.25;
+        g.add(guzheng);
+
+        // 2. 空城城門重簷歇山古城樓＋深拱門扇＋城頭蜀漢四小旌旗
         var upperGate = new THREE.Mesh(boxGeo, shared.crimson);
         upperGate.scale.set(1.38, 0.42, 0.62);
         upperGate.position.set(0, 1.98, -1.25);
@@ -2436,12 +2619,80 @@
         gFinial.scale.set(0.18, 0.22, 0.18);
         gFinial.position.set(0, 2.75, -1.25);
         g.add(gFinial);
-        // 3. 舞台側古箏／琵琶展示架
-        var guzheng = new THREE.Mesh(boxGeo, shared.wood);
-        guzheng.scale.set(0.62, 0.08, 0.2);
-        guzheng.position.set(-0.62, 0.48, 0.48);
-        guzheng.rotation.y = 0.35;
-        g.add(guzheng);
+        var gateArch = new THREE.Mesh(boxGeo, darkMat);
+        gateArch.scale.set(0.68, 0.78, 0.52);
+        gateArch.position.set(0, 0.39, -1.25);
+        g.add(gateArch);
+        [-1.2, 1.2].forEach(function (fx) {
+          var pole = new THREE.Mesh(cylGeo, shared.woodDark);
+          pole.scale.set(0.04, 0.72, 0.04);
+          pole.position.set(fx, 1.18, -1.25);
+          g.add(pole);
+          var fl = new THREE.Mesh(boxGeo, shared.crimsonBright);
+          fl.scale.set(0.28, 0.18, 0.03);
+          fl.position.set(fx + 0.15, 1.44, -1.25);
+          g.add(fl);
+          wavingFlags.push({ mesh: fl, baseRotY: 0, phase: fx * 1.4 });
+        });
+
+        // 3. 燈塔旁守塔小木屋
+        var lhHut = new THREE.Mesh(boxGeo, shared.paper);
+        lhHut.scale.set(0.65, 0.48, 0.55);
+        lhHut.position.set(-1.72, 0.24, 0.28);
+        g.add(lhHut);
+        var lhHutRoof = new THREE.Mesh(coneGeo, shared.crimson);
+        lhHutRoof.scale.set(0.95, 0.35, 0.85);
+        lhHutRoof.rotation.y = Math.PI / 4;
+        lhHutRoof.position.set(-1.72, 0.65, 0.28);
+        g.add(lhHutRoof);
+      } else if (island.id === "TK") {
+        // ===== 第 7 座島深度精雕：黑科技島（TK 霧島剪影升級，不露未公開集名與日期） =====
+        // 木牛流馬四足＋車把剪影
+        [[-1.18, 0.52], [-1.18, 0.78], [-0.72, 0.52], [-0.72, 0.78]].forEach(function (lg) {
+          var leg = new THREE.Mesh(cylGeo, shared.fogSilhouette);
+          leg.scale.set(0.08, 0.3, 0.08);
+          leg.position.set(lg[0], 0.15, lg[1]);
+          g.add(leg);
+        });
+        var oxHead = new THREE.Mesh(boxGeo, shared.fogSilhouette);
+        oxHead.scale.set(0.28, 0.26, 0.24);
+        oxHead.position.set(-1.45, 0.48, 0.65);
+        g.add(oxHead);
+        // 連弩橫弓剪影
+        var bowArc = new THREE.Mesh(boxGeo, shared.fogSilhouette);
+        bowArc.scale.set(0.14, 0.12, 1.12);
+        bowArc.position.set(1.22, 0.42, 0.72);
+        g.add(bowArc);
+        // 水排工坊屋頂旋轉霧中齒輪剪影
+        var mistGear = new THREE.Mesh(cylGeo, shared.fogSilhouette);
+        mistGear.scale.set(0.55, 0.12, 0.55);
+        mistGear.position.set(0.1, 0.82, -1.1);
+        g.add(mistGear);
+        rotatingProps.push({ mesh: mistGear, axis: "y", speed: 0.65 });
+      } else if (island.id === "SS") {
+        // ===== 第 8 座島深度精雕：世說新語島（SS 霧島剪影升級，不露未公開集名與日期） =====
+        // 八卦涼亭上層重簷剪影＋亭內石桌
+        var upperPav = new THREE.Mesh(coneGeo, shared.fogSilhouette);
+        upperPav.scale.set(0.92, 0.52, 0.92);
+        upperPav.position.set(-0.65, 1.65, -0.55);
+        g.add(upperPav);
+        // 雞肋餐桌酒壺與碗盞剪影
+        var winePot = new THREE.Mesh(cylGeo, shared.fogSilhouette);
+        winePot.scale.set(0.12, 0.22, 0.12);
+        winePot.position.set(-0.3, 0.48, 0.92);
+        g.add(winePot);
+        // 梅林暗香淡白梅花點點（望梅止渴意象）
+        [[0.75, 1.15, -0.58], [1.12, 1.25, -0.82], [0.88, 1.42, -0.95]].forEach(function (mp) {
+          var bl = new THREE.Mesh(sphereGeo, shared.fogPuff);
+          bl.scale.set(0.24, 0.22, 0.24);
+          bl.position.set(mp[0], mp[1], mp[2]);
+          g.add(bl);
+        });
+        // 郭嘉剪影頭冠與手持羽扇輪廓
+        var gjHead = new THREE.Mesh(sphereGeo, shared.fogSilhouette);
+        gjHead.scale.set(0.26, 0.26, 0.26);
+        gjHead.position.set(0.9, 1.15, 0.68);
+        g.add(gjHead);
       }
 
       registerShadow(g, island.status !== "fog", true);
