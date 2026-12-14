@@ -1965,12 +1965,287 @@
       });
     }
 
-    // 外海江心礁石、迎客古松、江防木樁水寨＋夜晚漂浮水燈與孔明燈
+    // ===== v6 詩詞歌畫水墨屏風紋理（純繪畫筆觸與朱紅方印，零中文字） =====
+    function createChinesePaintingTexture(kind) {
+      var c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 160;
+      var ctx = c.getContext("2d");
+
+      if (kind === "opera") {
+        // 紅金戲台祥雲山河背景屏風
+        var og = ctx.createLinearGradient(0, 0, 0, 160);
+        og.addColorStop(0, "#6E1818");
+        og.addColorStop(1, "#9E2A22");
+        ctx.fillStyle = og;
+        ctx.fillRect(0, 0, 256, 160);
+        ctx.strokeStyle = "#F0B23E";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(6, 6, 244, 148);
+        // 金色遠山剪影與祥雲弧線
+        ctx.fillStyle = "rgba(240,178,62,0.28)";
+        ctx.beginPath();
+        ctx.moveTo(10, 148);
+        ctx.lineTo(66, 78);
+        ctx.lineTo(122, 118);
+        ctx.lineTo(186, 62);
+        ctx.lineTo(246, 148);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#F5D076";
+        ctx.lineWidth = 3;
+        for (var ci = 0; ci < 3; ci++) {
+          ctx.beginPath();
+          ctx.arc(54 + ci * 74, 42 + (ci % 2) * 10, 16, Math.PI, 0);
+          ctx.stroke();
+        }
+      } else {
+        // 宣紙底色＋青綠山水 或 紅梅竹枝
+        var pg = ctx.createLinearGradient(0, 0, 0, 160);
+        pg.addColorStop(0, "#F7EEDB");
+        pg.addColorStop(1, "#E7D5B3");
+        ctx.fillStyle = pg;
+        ctx.fillRect(0, 0, 256, 160);
+
+        if (kind === "shanshui") {
+          // 遠山青黛＋近山青綠＋江波＋孤舟
+          ctx.fillStyle = "#4A7A76";
+          ctx.beginPath();
+          ctx.moveTo(0, 120);
+          ctx.lineTo(52, 48);
+          ctx.lineTo(116, 102);
+          ctx.lineTo(176, 36);
+          ctx.lineTo(256, 116);
+          ctx.lineTo(256, 160);
+          ctx.lineTo(0, 160);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = "#2E5B4C";
+          ctx.beginPath();
+          ctx.moveTo(0, 136);
+          ctx.lineTo(86, 82);
+          ctx.lineTo(156, 126);
+          ctx.lineTo(222, 76);
+          ctx.lineTo(256, 128);
+          ctx.lineTo(256, 160);
+          ctx.lineTo(0, 160);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = "#D8E7E5";
+          ctx.fillRect(0, 126, 256, 34);
+          ctx.strokeStyle = "#5B8E94";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(22, 140);
+          ctx.quadraticCurveTo(82, 134, 142, 142);
+          ctx.stroke();
+        } else {
+          // 紅梅青竹水墨畫
+          ctx.strokeStyle = "#3E2C22";
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(22, 152);
+          ctx.quadraticCurveTo(96, 98, 210, 44);
+          ctx.stroke();
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(112, 92);
+          ctx.lineTo(156, 118);
+          ctx.stroke();
+          // 紅梅花點
+          ctx.fillStyle = "#C83430";
+          [[98, 86], [132, 74], [164, 58], [192, 48], [148, 106], [76, 108]].forEach(function (pt) {
+            ctx.beginPath();
+            ctx.arc(pt[0], pt[1], 7, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          // 青竹三枝
+          ctx.strokeStyle = "#2F6F4E";
+          ctx.lineWidth = 4;
+          [206, 224, 238].forEach(function (bx, i) {
+            ctx.beginPath();
+            ctx.moveTo(bx, 156);
+            ctx.lineTo(bx - 6, 34 + i * 16);
+            ctx.stroke();
+          });
+        }
+        // 右上角朱紅方印（無文字純裝飾印塊）
+        ctx.fillStyle = "#B82820";
+        ctx.fillRect(216, 18, 20, 20);
+        ctx.strokeStyle = "#6B4226";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(3, 3, 250, 154);
+      }
+
+      var tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    var shanshuiScreenMat = new THREE.MeshStandardMaterial({ map: createChinesePaintingTexture("shanshui"), roughness: 0.65, side: THREE.DoubleSide });
+    var plumScreenMat = new THREE.MeshStandardMaterial({ map: createChinesePaintingTexture("plum"), roughness: 0.65, side: THREE.DoubleSide });
+    var operaScreenMat = new THREE.MeshStandardMaterial({ map: createChinesePaintingTexture("opera"), roughness: 0.58, side: THREE.DoubleSide });
+
+    function addFoldingScreen(parent, x, z, rotY, scale, artMat) {
+      var scg = new THREE.Group();
+      scg.position.set(x, 0, z);
+      scg.rotation.y = rotY || 0;
+      [-0.58, 0, 0.58].forEach(function (px, idx) {
+        var panel = new THREE.Group();
+        panel.position.set(px * scale, 0.44 * scale, idx === 1 ? 0 : 0.08 * scale);
+        panel.rotation.y = idx === 0 ? 0.28 : idx === 2 ? -0.28 : 0;
+        var frame = new THREE.Mesh(boxGeo, shared.woodDark);
+        frame.scale.set(0.56 * scale, 0.86 * scale, 0.05 * scale);
+        panel.add(frame);
+        var art = new THREE.Mesh(new THREE.PlaneGeometry(0.48 * scale, 0.74 * scale), artMat);
+        art.position.z = 0.03 * scale;
+        panel.add(art);
+        scg.add(panel);
+      });
+      parent.add(scg);
+    }
+
+    function decorateThreeKingdomsArt(sg, island) {
+      var g = new THREE.Group();
+      sg.add(g);
+
+      if (island.id === "STUDIO") {
+        // 1. 書齋側院青綠山水三折屏風
+        addFoldingScreen(g, 1.85, 0.25, -0.75, 0.88, shanshuiScreenMat);
+        // 2. 紅毯入口左右守門金石小獅座
+        [-1.12, 1.12].forEach(function (lx) {
+          var ped = new THREE.Mesh(boxGeo, shared.stone);
+          ped.scale.set(0.28, 0.24, 0.28);
+          ped.position.set(lx, 0.12, 1.82);
+          g.add(ped);
+          var lion = new THREE.Mesh(sphereGeo, shared.gold);
+          lion.scale.set(0.22, 0.24, 0.26);
+          lion.position.set(lx, 0.34, 1.82);
+          g.add(lion);
+        });
+      } else if (island.id === "EP") {
+        // 1. 沖天大牌坊升級：外側雙側柱＋金頂＋雙紅燈籠
+        [-1.02, 1.02].forEach(function (px) {
+          var subCol = new THREE.Mesh(cylGeo, shared.crimson);
+          subCol.scale.set(0.08, 0.9, 0.08);
+          subCol.position.set(px, 0.45, 2.05);
+          g.add(subCol);
+          var subRoof = new THREE.Mesh(boxGeo, shared.roofDark);
+          subRoof.scale.set(0.42, 0.09, 0.22);
+          subRoof.position.set(px, 0.94, 2.05);
+          g.add(subRoof);
+        });
+        [-0.52, 0.52].forEach(function (lx) {
+          var pl = new THREE.Mesh(sphereGeo, shared.lanternRed);
+          pl.scale.set(0.14, 0.18, 0.14);
+          pl.position.set(lx, 1.0, 2.05);
+          g.add(pl);
+          redLanternGlowList.push(pl);
+        });
+        // 2. 英雄碑亭（紅柱四角飛簷亭＋青石碑）
+        var stBase = new THREE.Mesh(boxGeo, shared.stone);
+        stBase.scale.set(0.75, 0.12, 0.75);
+        stBase.position.set(-1.75, 0.06, 0.45);
+        g.add(stBase);
+        var stele = new THREE.Mesh(boxGeo, shared.stoneDark);
+        stele.scale.set(0.26, 0.56, 0.1);
+        stele.position.set(-1.75, 0.4, 0.45);
+        g.add(stele);
+        var stRoof = new THREE.Mesh(coneGeo, shared.crimson);
+        stRoof.scale.set(1.02, 0.42, 1.02);
+        stRoof.rotation.y = Math.PI / 4;
+        stRoof.position.set(-1.75, 0.96, 0.45);
+        g.add(stRoof);
+      } else if (island.id === "SB") {
+        // 雙層飛簷敵樓城樓（在原箭樓上疊加朱紅廊樓、二層飛簷屋頂與戰樓紅燈籠）
+        var balc = new THREE.Mesh(boxGeo, shared.crimson);
+        balc.scale.set(0.86, 0.36, 0.86);
+        balc.position.set(-0.2, 1.48, -1.55);
+        g.add(balc);
+        var upperRoof = new THREE.Mesh(coneGeo, shared.roofDark);
+        upperRoof.scale.set(1.38, 0.48, 1.38);
+        upperRoof.rotation.y = Math.PI / 4;
+        upperRoof.position.set(-0.2, 1.9, -1.55);
+        g.add(upperRoof);
+        var finial = new THREE.Mesh(sphereGeo, shared.gold);
+        finial.scale.set(0.16, 0.2, 0.16);
+        finial.position.set(-0.2, 2.18, -1.55);
+        g.add(finial);
+        [-0.58, 0.18].forEach(function (lx) {
+          var wl = new THREE.Mesh(sphereGeo, shared.lanternRed);
+          wl.scale.set(0.14, 0.18, 0.14);
+          wl.position.set(lx, 1.46, -1.08);
+          g.add(wl);
+          redLanternGlowList.push(wl);
+        });
+      } else if (island.id === "CY") {
+        // 詩畫長廊（紅梅青竹水墨三折屏風）＋戶外文房四寶石案（宣紙長卷、黑硯台、毛筆架）
+        addFoldingScreen(g, 0.25, -0.35, 0.25, 0.86, plumScreenMat);
+        var desk = new THREE.Mesh(boxGeo, shared.stone);
+        desk.scale.set(0.76, 0.32, 0.44);
+        desk.position.set(0.32, 0.16, 0.32);
+        g.add(desk);
+        var paperRoll = new THREE.Mesh(boxGeo, shared.paper);
+        paperRoll.scale.set(0.56, 0.03, 0.28);
+        paperRoll.position.set(0.32, 0.34, 0.32);
+        g.add(paperRoll);
+        var inkStone = new THREE.Mesh(boxGeo, darkMat);
+        inkStone.scale.set(0.14, 0.04, 0.1);
+        inkStone.position.set(0.52, 0.35, 0.26);
+        g.add(inkStone);
+      } else if (island.id === "QA_SP") {
+        // 說書台紅布木案＋三折青綠山水說書屏風＋信箱塔頂金寶珠
+        addFoldingScreen(g, -0.1, -0.32, 0.05, 0.78, shanshuiScreenMat);
+        var storyTable = new THREE.Mesh(boxGeo, shared.crimson);
+        storyTable.scale.set(0.68, 0.34, 0.36);
+        storyTable.position.set(-0.1, 0.17, 0.18);
+        g.add(storyTable);
+        var gavel = new THREE.Mesh(boxGeo, shared.gold);
+        gavel.scale.set(0.14, 0.06, 0.08);
+        gavel.position.set(-0.1, 0.37, 0.18);
+        g.add(gavel);
+        var mFinial = new THREE.Mesh(sphereGeo, shared.gold);
+        mFinial.scale.set(0.18, 0.22, 0.18);
+        mFinial.position.set(-0.95, 1.96, -0.55);
+        g.add(mFinial);
+      } else if (island.id === "MV") {
+        // 1. 戲台紅金祥雲山河背景畫
+        var operaArt = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.05), operaScreenMat);
+        operaArt.position.set(0, 0.86, -0.25);
+        g.add(operaArt);
+        // 2. 空城城門升級重簷歇山古城樓（二層紅柱＋雙層屋頂＋金寶頂）
+        var upperGate = new THREE.Mesh(boxGeo, shared.crimson);
+        upperGate.scale.set(1.38, 0.42, 0.62);
+        upperGate.position.set(0, 1.98, -1.25);
+        g.add(upperGate);
+        var upperGateRoof = new THREE.Mesh(coneGeo, shared.roofDark);
+        upperGateRoof.scale.set(1.75, 0.52, 1.05);
+        upperGateRoof.rotation.y = Math.PI / 4;
+        upperGateRoof.position.set(0, 2.44, -1.25);
+        g.add(upperGateRoof);
+        var gFinial = new THREE.Mesh(sphereGeo, shared.gold);
+        gFinial.scale.set(0.18, 0.22, 0.18);
+        gFinial.position.set(0, 2.75, -1.25);
+        g.add(gFinial);
+        // 3. 舞台側古箏／琵琶展示架
+        var guzheng = new THREE.Mesh(boxGeo, shared.wood);
+        guzheng.scale.set(0.62, 0.08, 0.2);
+        guzheng.position.set(-0.62, 0.48, 0.48);
+        guzheng.rotation.y = 0.35;
+        g.add(guzheng);
+      }
+
+      registerShadow(g, island.status !== "fog", true);
+    }
+
+    // 外海江心礁石（半徑 ~23.3，與船道 17.2–20.3 及遠山 24.5 皆保持安全間距，絕不穿模）
     var seaStacks = [
-      [-15.5, -7.2, 1.15],
-      [15.2, -3.5, 1.3],
-      [13.4, 9.8, 1.0],
-      [-13.8, 10.6, 1.18]
+      [-20.6, -10.8, 1.15],
+      [21.4, -9.2, 1.3],
+      [19.0, 13.6, 1.0],
+      [-19.0, 13.6, 1.18]
     ];
     seaStacks.forEach(function (st, stIdx) {
       var sg = new THREE.Group();
@@ -2081,6 +2356,8 @@
       decorateTerrain(surfaceGroup, island);
       decorateSignature(surfaceGroup, island);
       decorateFineDetails(surfaceGroup, island);
+      // ===== v6 三國演義主題：詩詞歌畫屏風、重簷城樓、牌坊與文房器物（零 3D 中文） =====
+      decorateThreeKingdomsArt(surfaceGroup, island);
       group.add(surfaceGroup);
 
       // 隱形點擊感應體
@@ -2150,43 +2427,75 @@
         scene.add(line);
       }
 
-      // 原創散步島民（每座已上架島與主島 1–2 位）
+      // 原創三國漢服散步島民（交領寬袍、玉帶、儒生高帽／武將紅披風、手持羽扇或竹簡）
       if (Array.isArray(island.residents) && island.residents.length > 0) {
-        var coatColors = [0x8a2323, 0x2b5c8f, 0x2f7c66, 0xb86d28];
+        var coatColors = [0x8a2323, 0x264872, 0x2d6a4f, 0xb56b26];
         island.residents.forEach(function (res, rIdx) {
           var npc = new THREE.Group();
           var coatMat = new THREE.MeshStandardMaterial({
             color: coatColors[(rIdx + Math.round(island.seed)) % coatColors.length],
-            roughness: 0.78,
+            roughness: 0.76,
             flatShading: true
           });
+          var isGeneral = island.id === "SB" || (rIdx === 1 && island.id === "EP");
+
+          // 寬袍下擺＋玉帶＋交領領口
           var body = new THREE.Mesh(coneGeo, coatMat);
-          body.scale.set(0.32, 0.44, 0.32);
-          body.position.y = 0.22;
+          body.scale.set(0.36, 0.48, 0.36);
+          body.position.y = 0.24;
           npc.add(body);
+          var sash = new THREE.Mesh(cylGeo, shared.gold);
+          sash.scale.set(0.24, 0.06, 0.24);
+          sash.position.y = 0.26;
+          npc.add(sash);
+          var collar = new THREE.Mesh(boxGeo, shared.paper);
+          collar.scale.set(0.14, 0.12, 0.16);
+          collar.position.set(0, 0.42, 0.04);
+          npc.add(collar);
+
+          if (isGeneral) {
+            // 武將朱紅披風
+            var cape = new THREE.Mesh(boxGeo, shared.crimsonBright);
+            cape.scale.set(0.28, 0.36, 0.06);
+            cape.position.set(0, 0.26, -0.14);
+            cape.rotation.x = 0.2;
+            npc.add(cape);
+          }
+
           var head = new THREE.Mesh(sphereGeo, shared.skin);
           head.scale.set(0.24, 0.24, 0.24);
-          head.position.y = 0.52;
+          head.position.y = 0.56;
           npc.add(head);
-          var hat = new THREE.Mesh(cylGeo, shared.woodDark);
-          hat.scale.set(0.26, 0.08, 0.26);
-          hat.position.y = 0.64;
+
+          // 儒生高帽＋玉簪 或 武將金冠頭盔
+          var hat = new THREE.Mesh(cylGeo, isGeneral ? shared.stoneDark : darkMat);
+          hat.scale.set(0.25, 0.12, 0.25);
+          hat.position.y = 0.69;
           npc.add(hat);
+          var hatTop = new THREE.Mesh(isGeneral ? coneGeo : boxGeo, isGeneral ? shared.crimsonBright : shared.gold);
+          hatTop.scale.set(0.12, 0.14, 0.12);
+          hatTop.position.y = 0.79;
+          npc.add(hatTop);
 
           var armL = new THREE.Mesh(boxGeo, coatMat);
-          armL.scale.set(0.08, 0.22, 0.08);
-          armL.position.set(-0.18, 0.32, 0);
+          armL.scale.set(0.1, 0.24, 0.1);
+          armL.position.set(-0.2, 0.34, 0);
           npc.add(armL);
           var armR = new THREE.Mesh(boxGeo, coatMat);
-          armR.scale.set(0.08, 0.22, 0.08);
-          armR.position.set(0.18, 0.32, 0);
+          armR.scale.set(0.1, 0.24, 0.1);
+          armR.position.set(0.2, 0.34, 0);
+          // 右手持羽扇或竹簡
+          var prop = new THREE.Mesh(boxGeo, isGeneral ? shared.gold : shared.paper);
+          prop.scale.set(0.14, 0.18, 0.04);
+          prop.position.set(0.04, -0.08, 0.1);
+          armR.add(prop);
           npc.add(armR);
 
           var hitNpc = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.45, 0.45, 0.9, 6),
+            new THREE.CylinderGeometry(0.45, 0.45, 0.95, 6),
             new THREE.MeshBasicMaterial({ visible: false })
           );
-          hitNpc.position.y = 0.45;
+          hitNpc.position.y = 0.48;
           hitNpc.userData.entity = {
             kind: "resident",
             islandId: island.id,
@@ -2208,7 +2517,7 @@
             armR: armR,
             orbitR: island.radius * 0.56,
             angle: rIdx * Math.PI + (island.seed || 0),
-            speed: 0.36 + rIdx * 0.08,
+            speed: 0.34 + rIdx * 0.07,
             entity: hitNpc.userData.entity
           });
         });
@@ -2532,18 +2841,102 @@
       return ship;
     }
 
+    // 三條同心零碰撞航道（半徑 17.2 / 18.7 / 20.3，完全避開島嶼邊緣 <= 15.7 與礁石 >= 22.4，同航道雙船相差 180 度絕不互撞）
     var fleetSpecs = [
-      { type: "louchuan", mat: wuSailMat, radius: 17.5, speed: 0.11, phase: 0.5 },
-      { type: "louchuan", mat: weiSailMat, radius: 19.6, speed: -0.095, phase: 3.4 },
-      { type: "mengchong", mat: shuSailMat, radius: 15.2, speed: 0.15, phase: 1.9 },
-      { type: "mengchong", mat: wuSailMat, radius: 16.4, speed: 0.14, phase: 4.8 },
-      { type: "strawboat", mat: shared.paper, radius: 14.2, speed: 0.125, phase: 2.6 },
-      { type: "strawboat", mat: shuSailMat, radius: 15.8, speed: -0.13, phase: 5.5 }
+      { type: "strawboat", mat: shared.paper, radius: 17.2, speed: 0.11, phase: 0.5 },
+      { type: "strawboat", mat: shuSailMat, radius: 17.2, speed: 0.11, phase: 0.5 + Math.PI },
+      { type: "mengchong", mat: shuSailMat, radius: 18.7, speed: -0.095, phase: 1.4 },
+      { type: "mengchong", mat: wuSailMat, radius: 18.7, speed: -0.095, phase: 1.4 + Math.PI },
+      { type: "louchuan", mat: wuSailMat, radius: 20.3, speed: 0.08, phase: 2.2 },
+      { type: "louchuan", mat: weiSailMat, radius: 20.3, speed: 0.08, phase: 2.2 + Math.PI }
     ];
     fleetSpecs.forEach(function (fs) {
       var shipMesh = createThreeKingdomsShip(fs.type, fs.mat);
       scene.add(shipMesh);
       sailboats.push({ mesh: shipMesh, radius: fs.radius, speed: fs.speed, phase: fs.phase });
+    });
+
+    // ===== v6 三國祥瑞動物：盤旋丹頂白鶴、水畔錦鯉、山林梅花鹿 =====
+    var craneActors = [];
+    for (var cri = 0; cri < 3; cri++) {
+      var crane = new THREE.Group();
+      var cBody = new THREE.Mesh(sphereGeo, shared.paper);
+      cBody.scale.set(0.22, 0.14, 0.52);
+      crane.add(cBody);
+      var cNeck = new THREE.Mesh(cylGeo, shared.paper);
+      cNeck.scale.set(0.05, 0.32, 0.05);
+      cNeck.rotation.x = Math.PI / 3;
+      cNeck.position.set(0, 0.08, 0.32);
+      crane.add(cNeck);
+      var cCrown = new THREE.Mesh(sphereGeo, shared.crimsonBright);
+      cCrown.scale.set(0.07, 0.07, 0.07);
+      cCrown.position.set(0, 0.18, 0.45);
+      crane.add(cCrown);
+      var cwL = new THREE.Mesh(boxGeo, shared.paper);
+      cwL.scale.set(0.58, 0.03, 0.2);
+      cwL.position.set(-0.34, 0.02, 0);
+      crane.add(cwL);
+      var cwR = new THREE.Mesh(boxGeo, shared.paper);
+      cwR.scale.set(0.58, 0.03, 0.2);
+      cwR.position.set(0.34, 0.02, 0);
+      crane.add(cwR);
+      scene.add(crane);
+      craneActors.push({ group: crane, wL: cwL, wR: cwR, radius: 10.5 + cri * 3.2, y: 5.4 + cri * 0.9, speed: 0.26 - cri * 0.03, phase: cri * 2.1 });
+    }
+
+    // 碼頭水畔錦鯉（紅白錦鯉在主島與人物島岸邊戲水）
+    var koiActors = [];
+    var koiMatRed = new THREE.MeshStandardMaterial({ color: 0xe84d2a, roughness: 0.35, flatShading: true });
+    var koiAnchors = [
+      { cx: 3.4, cz: 3.6, r: 0.85 },
+      { cx: -6.2, cz: -3.2, r: 0.75 }
+    ];
+    koiAnchors.forEach(function (ka, kIdx) {
+      for (var kf = 0; kf < 2; kf++) {
+        var koi = new THREE.Mesh(coneGeo, kf === 0 ? koiMatRed : shared.gold);
+        koi.scale.set(0.14, 0.34, 0.09);
+        koi.rotation.x = Math.PI / 2;
+        scene.add(koi);
+        koiActors.push({ mesh: koi, cx: ka.cx, cz: ka.cz, r: ka.r + kf * 0.22, speed: 1.05 + kf * 0.2, phase: kIdx * 2.4 + kf * 3.1 });
+      }
+    });
+
+    // 山林祥瑞梅花鹿（主島與成語島樹下）
+    var deerMat = new THREE.MeshStandardMaterial({ color: 0xc2864d, roughness: 0.8, flatShading: true });
+    [
+      { x: 2.35, z: -0.15, y: 0.96, rot: -0.6 },
+      { x: 10.95, z: 3.9, y: 0.89, rot: 2.1 }
+    ].forEach(function (d) {
+      var deer = new THREE.Group();
+      deer.position.set(d.x, d.y, d.z);
+      deer.rotation.y = d.rot;
+      var dBody = new THREE.Mesh(boxGeo, deerMat);
+      dBody.scale.set(0.2, 0.2, 0.42);
+      dBody.position.y = 0.26;
+      deer.add(dBody);
+      var dNeck = new THREE.Mesh(cylGeo, deerMat);
+      dNeck.scale.set(0.08, 0.24, 0.08);
+      dNeck.position.set(0, 0.42, 0.16);
+      deer.add(dNeck);
+      var dHead = new THREE.Mesh(sphereGeo, deerMat);
+      dHead.scale.set(0.15, 0.14, 0.2);
+      dHead.position.set(0, 0.54, 0.22);
+      deer.add(dHead);
+      [-0.05, 0.05].forEach(function (ax) {
+        var antler = new THREE.Mesh(cylGeo, shared.woodDark);
+        antler.scale.set(0.025, 0.16, 0.025);
+        antler.position.set(ax, 0.66, 0.18);
+        antler.rotation.z = ax < 0 ? 0.3 : -0.3;
+        deer.add(antler);
+      });
+      [[-0.06, 0.14], [0.06, 0.14], [-0.06, -0.14], [0.06, -0.14]].forEach(function (lg) {
+        var leg = new THREE.Mesh(cylGeo, shared.woodDark);
+        leg.scale.set(0.035, 0.22, 0.035);
+        leg.position.set(lg[0], 0.11, lg[1]);
+        deer.add(leg);
+      });
+      registerShadow(deer, true, false);
+      scene.add(deer);
     });
 
     // 天空高處雲朵（位於半徑 29–39、高度 14.5 以上，優雅漂浮於遠山之上不擋鏡頭）
@@ -3021,6 +3414,21 @@
             bird.children[0].rotation.z = flap;
             bird.children[1].rotation.z = -flap;
           });
+        });
+
+        craneActors.forEach(function (cr) {
+          var a = sec * cr.speed + cr.phase;
+          cr.group.position.set(Math.cos(a) * cr.radius, cr.y + Math.sin(sec * 1.1 + cr.phase) * 0.35, Math.sin(a) * cr.radius);
+          cr.group.rotation.y = -a;
+          var flap = Math.sin(sec * 4.5 + cr.phase) * 0.32;
+          cr.wL.rotation.z = flap;
+          cr.wR.rotation.z = -flap;
+        });
+
+        koiActors.forEach(function (ko) {
+          var a = sec * ko.speed + ko.phase;
+          ko.mesh.position.set(ko.cx + Math.cos(a) * ko.r, -0.17, ko.cz + Math.sin(a) * ko.r);
+          ko.mesh.rotation.y = -a;
         });
 
         balloons.forEach(function (hb) {
