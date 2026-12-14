@@ -2112,9 +2112,91 @@
       sg.add(g);
 
       if (island.id === "STUDIO") {
-        // 1. 書齋側院青綠山水三折屏風
+        // ===== 第 1 座島深度精雕：錄音室主島（STUDIO） =====
+        // 1. 書齋重簷雙層瓦頂＋金色正脊鴟吻雙端飾＋屋簷朱紅斗拱＋兩側暖光月洞圓窗
+        var upperStudy = new THREE.Mesh(boxGeo, shared.studyGreen);
+        upperStudy.scale.set(2.15, 0.56, 1.25);
+        upperStudy.position.set(0, 2.02, -1.05);
+        g.add(upperStudy);
+        var upperStudyRoof = new THREE.Mesh(coneGeo, shared.roofDark);
+        upperStudyRoof.scale.set(3.25, 0.72, 2.2);
+        upperStudyRoof.rotation.y = Math.PI / 4;
+        upperStudyRoof.position.set(0, 2.62, -1.05);
+        g.add(upperStudyRoof);
+        var topRidgeBar = new THREE.Mesh(boxGeo, shared.gold);
+        topRidgeBar.scale.set(1.15, 0.08, 0.1);
+        topRidgeBar.position.set(0, 2.98, -1.05);
+        g.add(topRidgeBar);
+        [-0.58, 0.58].forEach(function (rx) {
+          var chiwen = new THREE.Mesh(coneGeo, shared.gold);
+          chiwen.scale.set(0.14, 0.24, 0.14);
+          chiwen.position.set(rx, 3.08, -1.05);
+          chiwen.rotation.z = rx < 0 ? 0.3 : -0.3;
+          g.add(chiwen);
+        });
+        // 屋簷朱紅斗拱列
+        for (var di = -3; di <= 3; di++) {
+          var dougong = new THREE.Mesh(boxGeo, shared.crimson);
+          dougong.scale.set(0.12, 0.12, 0.16);
+          dougong.position.set(di * 0.4, 1.48, -0.16);
+          g.add(dougong);
+        }
+        // 書齋左右兩側暖光月洞圓窗
+        [-1.47, 1.47].forEach(function (sx) {
+          var moonFrame = new THREE.Mesh(cylGeo, shared.gold);
+          moonFrame.scale.set(0.56, 0.06, 0.56);
+          moonFrame.rotation.z = Math.PI / 2;
+          moonFrame.position.set(sx, 0.82, -1.05);
+          g.add(moonFrame);
+          var moonGlass = new THREE.Mesh(cylGeo, shared.lampBulb);
+          moonGlass.scale.set(0.46, 0.08, 0.46);
+          moonGlass.rotation.z = Math.PI / 2;
+          moonGlass.position.set(sx, 0.82, -1.05);
+          g.add(moonGlass);
+          nightBulbGlowList.push(moonGlass);
+        });
+        // 書齋基座漢白玉階梯
+        var plinth = new THREE.Mesh(boxGeo, shared.stone);
+        plinth.scale.set(3.25, 0.14, 2.05);
+        plinth.position.set(0, 0.07, -1.05);
+        g.add(plinth);
+
+        // 2. 錄音桌升級：三張朱紅太師椅背＋金漆算盤＋點心碗＋諸葛亮羽扇（對照 reference 01/02）
+        [-0.82, 0, 0.82].forEach(function (cx) {
+          var chairBack = new THREE.Mesh(boxGeo, shared.crimson);
+          chairBack.scale.set(0.44, 0.48, 0.07);
+          chairBack.position.set(cx, 0.28, 0.16);
+          g.add(chairBack);
+          var chairRim = new THREE.Mesh(boxGeo, shared.gold);
+          chairRim.scale.set(0.48, 0.06, 0.09);
+          chairRim.position.set(cx, 0.53, 0.16);
+          g.add(chairRim);
+        });
+        var abacus = new THREE.Mesh(boxGeo, shared.woodDark);
+        abacus.scale.set(0.32, 0.04, 0.18);
+        abacus.position.set(-0.46, 0.44, 0.94);
+        g.add(abacus);
+        var abacusBeads = new THREE.Mesh(boxGeo, shared.gold);
+        abacusBeads.scale.set(0.24, 0.05, 0.1);
+        abacusBeads.position.set(-0.46, 0.45, 0.94);
+        g.add(abacusBeads);
+        var snackBowl = new THREE.Mesh(cylGeo, shared.stoneDark);
+        snackBowl.scale.set(0.2, 0.08, 0.2);
+        snackBowl.position.set(0.38, 0.46, 1.04);
+        g.add(snackBowl);
+        var snack = new THREE.Mesh(sphereGeo, shared.gold);
+        snack.scale.set(0.14, 0.08, 0.14);
+        snack.position.set(0.38, 0.51, 1.04);
+        g.add(snack);
+        var featherFan = new THREE.Mesh(coneGeo, shared.paper);
+        featherFan.scale.set(0.18, 0.28, 0.03);
+        featherFan.rotation.x = Math.PI / 2;
+        featherFan.rotation.z = 0.5;
+        featherFan.position.set(-0.08, 0.44, 0.78);
+        g.add(featherFan);
+
+        // 3. 書齋側院青綠山水三折屏風＋紅毯守門金石小獅座
         addFoldingScreen(g, 1.85, 0.25, -0.75, 0.88, shanshuiScreenMat);
-        // 2. 紅毯入口左右守門金石小獅座
         [-1.12, 1.12].forEach(function (lx) {
           var ped = new THREE.Mesh(boxGeo, shared.stone);
           ped.scale.set(0.28, 0.24, 0.28);
@@ -2124,6 +2206,30 @@
           lion.scale.set(0.22, 0.24, 0.26);
           lion.position.set(lx, 0.34, 1.82);
           g.add(lion);
+        });
+
+        // 4. 噴泉旁荷葉與粉荷＋櫻花樹下石圓桌茶座＋碼頭迎賓燈柱
+        [[-1.62, 1.62], [-2.05, 1.32]].forEach(function (lp, idx) {
+          var pad = new THREE.Mesh(cylGeo, shared.leafDeep);
+          pad.scale.set(0.24, 0.03, 0.24);
+          pad.position.set(lp[0], 0.21, lp[1]);
+          g.add(pad);
+          if (idx === 0) {
+            var lotus = new THREE.Mesh(sphereGeo, shared.sakuraDeep);
+            lotus.scale.set(0.12, 0.1, 0.12);
+            lotus.position.set(lp[0], 0.26, lp[1]);
+            g.add(lotus);
+          }
+        });
+        var gardenTable = new THREE.Mesh(cylGeo, shared.stone);
+        gardenTable.scale.set(0.46, 0.26, 0.46);
+        gardenTable.position.set(2.35, 0.13, 0.38);
+        g.add(gardenTable);
+        [[2.05, 0.65], [2.62, 0.15]].forEach(function (sd) {
+          var stool = new THREE.Mesh(cylGeo, shared.stoneDark);
+          stool.scale.set(0.2, 0.16, 0.2);
+          stool.position.set(sd[0], 0.08, sd[1]);
+          g.add(stool);
         });
       } else if (island.id === "EP") {
         // 1. 沖天大牌坊升級：外側雙側柱＋金頂＋雙紅燈籠
