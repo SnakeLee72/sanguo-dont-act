@@ -416,6 +416,23 @@
     var fireGlowDiscs = [];
     var animatedOars = [];
     var jumpingFish = [];
+    var seasonalTargets = [];
+    function registerSeasonal(mat, autumnHex, winterHex) {
+      if (!mat || !mat.color) return;
+      seasonalTargets.push({
+        mat: mat,
+        normal: mat.color.clone(),
+        autumn: new THREE.Color(autumnHex),
+        winter: new THREE.Color(winterHex)
+      });
+    }
+    registerSeasonal(shared.leafLight, 0xd94b22, 0xdceaf2);
+    registerSeasonal(shared.leafDeep, 0x8c1e16, 0x7c9eb0);
+    registerSeasonal(shared.bamboo, 0xd4782a, 0xc4d8e4);
+    registerSeasonal(shared.sakura, 0xd43b24, 0xf2f7fc);
+    registerSeasonal(shared.sakuraDeep, 0x9e1f18, 0xd2e2ee);
+    registerSeasonal(shared.roofDark, 0x4c1d18, 0xd2e1ec);
+    registerSeasonal(shared.farMtn, 0x753433, 0xa6c0d4);
 
     function registerShadow(obj, cast, receive) {
       obj.traverse(function (node) {
@@ -456,6 +473,12 @@
     var chibiRockMat = new THREE.MeshStandardMaterial({ color: 0x6b2f24, roughness: 0.92, flatShading: true });
     var mistBandMat = new THREE.MeshBasicMaterial({ color: 0xeef5f7, transparent: true, opacity: 0.24, depthWrite: false });
     var waterfallMat = new THREE.MeshBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.78 });
+    registerSeasonal(shanshuiMidMat, 0x8f2419, 0xd6e5f0);
+    registerSeasonal(shanshuiPeakMat, 0xc44120, 0xf2f8fc);
+    registerSeasonal(shanshuiFarMat, 0x6e3136, 0x9db8cc);
+    registerSeasonal(chibiCliffMat, 0xb03a24, 0xbfc8d1);
+    registerSeasonal(chibiRockMat, 0x82281e, 0x8c9aa6);
+    registerSeasonal(mistBandMat, 0xf7e6d6, 0xf5fbff);
 
     function addMountainCluster(x, z, scale, matMain, matSub, hasWaterfall, hasBeacon, hasPass) {
       var mg = new THREE.Group();
@@ -1473,6 +1496,7 @@
       var elev = island.elevation || 0.65;
       var rnd = seededRand(island.seed || 1);
       var tuftMat = isFog ? shared.fogGrass : new THREE.MeshStandardMaterial({ color: shadeColor(pal.grassMain, -0.08), roughness: 0.9, flatShading: true });
+      if (!isFog) registerSeasonal(tuftMat, 0xc44b2b, 0xe4f0f8);
       var rockMat = isFog ? shared.fogRock : new THREE.MeshStandardMaterial({ color: shadeColor(pal.rock, 0.05), roughness: 0.95, flatShading: true });
 
       var tuftCount = isMobile ? 28 : 54;
@@ -2877,6 +2901,14 @@
       var rockMat = isFog ? shared.fogRock : new THREE.MeshStandardMaterial({ color: pal.rock, roughness: 0.92, flatShading: true });
       var grassMat1 = isFog ? shared.fogGrass : new THREE.MeshStandardMaterial({ color: pal.grassMain, roughness: 0.85, flatShading: true });
       var grassMat2 = isFog ? shared.fogGrass : new THREE.MeshStandardMaterial({ color: pal.grassHigh, roughness: 0.82, flatShading: true });
+      if (!isFog) {
+        var seedMod = (island.seed || 1) % 3;
+        var autumnGrass1 = seedMod === 0 ? 0xb85226 : (seedMod === 1 ? 0xa63f22 : 0xc4642a);
+        var autumnGrass2 = seedMod === 0 ? 0xd17c34 : (seedMod === 1 ? 0xc45a28 : 0xd98a38);
+        registerSeasonal(sandMat, 0xe0c49a, 0xdce7ef);
+        registerSeasonal(grassMat1, autumnGrass1, 0xeaf3fa);
+        registerSeasonal(grassMat2, autumnGrass2, 0xf6fbff);
+      }
 
       var sandMesh = new THREE.Mesh(createOrganicLayerGeo(island, 1.04, -0.25, 0.14, 28), sandMat);
       var rockMesh = new THREE.Mesh(createOrganicLayerGeo(island, 0.95, 0.12, 0.12 + elev * 0.65, 28), rockMat);
@@ -3776,6 +3808,8 @@
     scene.add(weatherPoints);
 
     var rainFogTint = new THREE.Color(0x526b7a);
+    var autumnFogTint = new THREE.Color(0xdca886);
+    var winterFogTint = new THREE.Color(0xdbeaf5);
     function setWeatherMode(mode) {
       var valid = mode === "rain" || mode === "sakura" || mode === "snow" ? mode : "clear";
       worldState.weatherMode = valid;
@@ -3788,7 +3822,7 @@
         weatherMat.opacity = 0.78;
       } else if (valid === "sakura") {
         weatherPoints.visible = true;
-        weatherMat.color.setHex(0xffb5ce);
+        weatherMat.color.setHex(0xff846e);
         weatherMat.size = 0.44;
         weatherMat.opacity = 0.92;
       } else if (valid === "snow") {
@@ -4025,8 +4059,17 @@
       currentFogColor.lerp(preset.fog, tSpeed);
       if (worldState.weatherMode === "rain") {
         scene.fog.color.copy(currentFogColor).lerp(rainFogTint, 0.28);
+      } else if (worldState.weatherMode === "sakura") {
+        scene.fog.color.copy(currentFogColor).lerp(autumnFogTint, 0.22 * (1 - worldState.currentNightFactor * 0.75));
+      } else if (worldState.weatherMode === "snow") {
+        scene.fog.color.copy(currentFogColor).lerp(winterFogTint, 0.24 * (1 - worldState.currentNightFactor * 0.8));
       } else {
         scene.fog.color.copy(currentFogColor);
+      }
+      var seasonLerp = rm ? 1 : Math.min(1, dt * 3.2);
+      var seasonKey = worldState.weatherMode === "sakura" ? "autumn" : (worldState.weatherMode === "snow" ? "winter" : "normal");
+      for (var sti = 0; sti < seasonalTargets.length; sti++) {
+        seasonalTargets[sti].mat.color.lerp(seasonalTargets[sti][seasonKey], seasonLerp);
       }
       oceanMat.color.lerp(preset.ocean, tSpeed);
       sunLight.color.lerp(preset.sunColor, tSpeed);
