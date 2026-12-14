@@ -394,6 +394,192 @@ input {
   color: #C7D6DD;
 }
 
+/* 3D 左上角三國尋寶圖鑑入口 */
+.lore-pill {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(240, 178, 62, 0.8);
+  background: rgba(15, 42, 54, 0.88);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 16px rgba(10, 22, 28, 0.34);
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.lore-pill svg {
+  color: var(--lantern);
+  flex-shrink: 0;
+}
+
+.lore-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(43, 12, 12, 0.92);
+  border-color: var(--lantern);
+}
+
+.lore-pill.is-complete {
+  background: linear-gradient(135deg, #27684f, #174939);
+  border-color: #79f2c8;
+  color: #FFFFFF;
+}
+
+.lore-pill.is-complete svg {
+  color: #ffe27a;
+}
+
+/* 尋寶圖鑑面板卡片 */
+.lore-progress-wrap {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--paper-2);
+  border: 1px solid rgba(138, 35, 35, 0.16);
+}
+
+.lore-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--curtain);
+  margin-bottom: 8px;
+}
+
+.lore-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(42, 31, 26, 0.12);
+  overflow: hidden;
+}
+
+.lore-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), #2e9e73);
+  transition: width 0.3s ease;
+}
+
+.lore-master-banner {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #245b46, #183d30);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.lore-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lore-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  border: 1.5px solid rgba(42, 31, 26, 0.12);
+}
+
+.lore-card.is-found {
+  border-color: rgba(46, 158, 115, 0.55);
+  background: #f5fcf9;
+}
+
+.lore-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.lore-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.lore-card-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(42, 31, 26, 0.08);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.lore-card.is-found .lore-card-badge {
+  background: #d6f5e8;
+  color: #166547;
+}
+
+.lore-card-text {
+  margin: 0 0 9px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.lore-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-lore-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(138, 35, 35, 0.28);
+  background: var(--paper-2);
+  color: var(--curtain);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-lore-jump:hover {
+  background: var(--lantern);
+  color: var(--curtain-deep);
+}
+
+.btn-lore-ep {
+  background: var(--curtain);
+  color: #FFFFFF;
+  border-color: var(--curtain);
+}
+
+.btn-lore-ep:hover {
+  filter: brightness(1.08);
+  background: var(--curtain);
+  color: #FFFFFF;
+}
+
 /* 3D 底部環境與運鏡控制列 */
 .scene-hud-bottom {
   position: absolute;
@@ -1193,6 +1379,13 @@ body.mode-2d .list-view {
   .btn-action {
     padding: 0 8px;
     font-size: 11.5px;
+  }
+
+  .lore-pill {
+    top: 8px;
+    left: 8px;
+    padding: 0 11px;
+    font-size: 12px;
   }
 
   .scene-hud-bottom {

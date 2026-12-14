@@ -421,14 +421,45 @@
     var clickableIslandMeshes = [];
     var clickableEntityMeshes = [];
     var loreMarkerGeo = new THREE.OctahedronGeometry(0.11, 0);
-    var loreMarkerMat = new THREE.MeshStandardMaterial({
-      color: 0xffe27a,
-      emissive: 0xf0a828,
-      emissiveIntensity: 0.55,
-      roughness: 0.25,
-      metalness: 0.4,
-      flatShading: true
-    });
+    var loreMarkersById = {};
+    var burstParticles = [];
+    var burstGeo = new THREE.OctahedronGeometry(0.09, 0);
+    function triggerSparkleBurst(wx, wy, wz, hexColor, count) {
+      if (worldState.reducedMotion) return;
+      var n = count || 16;
+      for (var bi = 0; bi < n; bi++) {
+        var bMat = new THREE.MeshBasicMaterial({ color: hexColor || 0xffdc66, transparent: true, opacity: 1 });
+        var pm = new THREE.Mesh(burstGeo, bMat);
+        pm.position.set(wx, wy, wz);
+        var th = Math.random() * Math.PI * 2;
+        var phi = Math.random() * Math.PI * 0.72;
+        var spd = 1.6 + Math.random() * 2.8;
+        scene.add(pm);
+        burstParticles.push({
+          mesh: pm,
+          mat: bMat,
+          vx: Math.cos(th) * Math.sin(phi) * spd,
+          vy: Math.cos(phi) * spd + 1.4,
+          vz: Math.sin(th) * Math.sin(phi) * spd,
+          life: 0,
+          maxLife: 0.75 + Math.random() * 0.45
+        });
+      }
+    }
+    function celebrateFireworks() {
+      var palette = [0xff4b3e, 0xffd152, 0x45e0a8, 0xff8ec4];
+      var spots = [
+        [0, 5.2, 0],
+        [-3.4, 6.0, -2.2],
+        [3.6, 5.8, -1.8],
+        [0.4, 6.4, 2.8]
+      ];
+      spots.forEach(function (sp, idx) {
+        setTimeout(function () {
+          triggerSparkleBurst(sp[0], sp[1], sp[2], palette[idx % palette.length], 24);
+        }, idx * 280);
+      });
+    }
     function addLoreHotspot(parent, x, y, z, hitR, hitH, markerY, entity) {
       var hit = new THREE.Mesh(
         new THREE.CylinderGeometry(hitR, hitR, hitH, 8),
@@ -439,10 +470,22 @@
       parent.add(hit);
       clickableEntityMeshes.push(hit);
       if (markerY !== null && markerY !== undefined) {
-        var gem = new THREE.Mesh(loreMarkerGeo, loreMarkerMat);
+        var mMat = new THREE.MeshStandardMaterial({
+          color: 0xffe27a,
+          emissive: 0xf0a828,
+          emissiveIntensity: 0.55,
+          roughness: 0.25,
+          metalness: 0.4,
+          flatShading: true
+        });
+        var gem = new THREE.Mesh(loreMarkerGeo, mMat);
         gem.position.set(x, markerY, z);
         parent.add(gem);
         floatingProps.push({ mesh: gem, baseY: markerY, amp: 0.08, speed: 2.4, phase: (x + z) * 0.7 });
+        if (entity && entity.loreId) {
+          if (!loreMarkersById[entity.loreId]) loreMarkersById[entity.loreId] = [];
+          loreMarkersById[entity.loreId].push(mMat);
+        }
       }
     }
     var seasonalTargets = [];
@@ -642,6 +685,7 @@
         }
         addLoreHotspot(mg, 0, mainH * 0.75, 0.1, 1.5 * scale, 2.8 * scale, null, {
           kind: "lore",
+          loreId: "chibi",
           name: "赤壁烽火台",
           role: "三國典故查核",
           islandName: "赤壁丹霞峭壁",
@@ -709,6 +753,7 @@
         wavingFlags.push({ mesh: pFlag, baseRotY: 0, phase: z * 0.15 });
         addLoreHotspot(mg, 0, 1.5 * scale, 2.15 * scale, 2.1 * scale, 2.8 * scale, null, {
           kind: "lore",
+          loreId: "pass",
           name: "三國雄關城樓",
           role: "三國典故查核",
           islandName: "山脊關隘",
@@ -1050,10 +1095,40 @@
         scroll.position.set(0.38, 0.45, 0.76);
         surfaceGroup.add(scroll);
 
-        // 3. 三位主持人粗白邊貼紙立牌（曹操、諸葛亮、小喬粉色袍定版）
+        // 3. 三位主持人粗白邊貼紙立牌（曹操、諸葛亮、小喬粉色袍定版＋專屬點擊互動台詞）
         addStickStandee(surfaceGroup, -0.82, 0.36, 0.08, 0.98, "assets/img/cards/caocao.webp", "#303F56");
         addStickStandee(surfaceGroup, 0.0, 0.34, 0, 1.0, "assets/img/cards/zhugeliang.webp", "#D7E2E8");
         addStickStandee(surfaceGroup, 0.82, 0.36, -0.08, 0.98, "assets/img/cards/xiaoqiao.webp", "#F9D6E2");
+        addLoreHotspot(surfaceGroup, -0.82, 0.35, 0.36, 0.42, 1.15, null, {
+          kind: "host",
+          name: "曹操",
+          role: "節目主持人・問動機",
+          islandName: "錄音室主島",
+          lines: [
+            "孤先問動機：讀歷史不能只看《三國演義》的劇本，你猜得出外海那艘草船跟銅雀台背後的正史真相嗎？",
+            "點左上角「三國尋寶」看看線索，把 10 個正史彩蛋全找齊，孤就為你放一場慶典煙火！"
+          ]
+        });
+        addLoreHotspot(surfaceGroup, 0.0, 0.35, 0.34, 0.42, 1.15, null, {
+          kind: "host",
+          name: "諸葛亮",
+          role: "節目主持人・想辦法",
+          islandName: "錄音室主島",
+          lines: [
+            "亮先想辦法：各座島上漂浮著閃亮「金色菱標」，還有外海三線航行的戰艦與赤壁烽火台，點下去都有正史查核彩蛋喔！",
+            "試試切換左下角「晴、雨、楓、雪」四種季節，還能打開背景音樂邊聽邊逛群島！"
+          ]
+        });
+        addLoreHotspot(surfaceGroup, 0.82, 0.35, 0.36, 0.42, 1.15, null, {
+          kind: "host",
+          name: "小喬",
+          role: "節目主持人・問真話",
+          islandName: "錄音室主島",
+          lines: [
+            "我負責問真話！聽說大家都在問「銅雀春深鎖二喬」是不是真的？快去問答特輯島點那隻金色銅雀就知道囉！",
+            "每聽完一集節目記得在面板裡按「蓋章」，點亮全群島的燈塔與燈籠！"
+          ]
+        });
 
         // 4. 中央小噴泉廣場
         var fBasin = new THREE.Mesh(cylGeo, shared.stone);
@@ -2493,6 +2568,7 @@
         }
         addLoreHotspot(g, -1.28, 0, -1.45, 0.62, 0.95, 1.05, {
           kind: "lore",
+          loreId: "oath",
           name: "桃園結義香案",
           role: "三國典故查核",
           islandName: "人物島",
@@ -2694,6 +2770,7 @@
         }
         addLoreHotspot(g, -1.38, 0, -0.35, 0.65, 0.95, 1.05, {
           kind: "lore",
+          loreId: "wooden-ox",
           name: "木牛流馬與八陣圖",
           role: "三國正史典故",
           islandName: "兵法島",
@@ -2784,6 +2861,7 @@
         g.add(eleBoat);
         addLoreHotspot(g, -0.34, 0, 1.44, 0.65, 0.9, 0.98, {
           kind: "lore",
+          loreId: "elephant",
           name: "曹沖稱象與畫餅充飢",
           role: "三國正史典故",
           islandName: "成語島",
@@ -2835,6 +2913,7 @@
         g.add(bronzeBird);
         addLoreHotspot(g, -0.1, 0.9, 0.01, 0.72, 1.05, 1.98, {
           kind: "lore",
+          loreId: "tongque",
           name: "銅雀台金雀",
           role: "三國典故查核",
           islandName: "問答特輯島",
@@ -2939,6 +3018,7 @@
         g.add(zglMini);
         addLoreHotspot(g, 0, 1.4, -1.1, 0.85, 1.45, 3.05, {
           kind: "lore",
+          loreId: "kongcheng",
           name: "空城計古城樓",
           role: "三國典故查核",
           islandName: "音樂島",
@@ -3700,6 +3780,7 @@
       var shipLore = type === "louchuan"
         ? {
             kind: "lore",
+            loreId: "louchuan",
             name: "樓船旗艦",
             role: "三國水戰典故",
             islandName: "長江外海航道",
@@ -3711,6 +3792,7 @@
         : type === "mengchong"
           ? {
               kind: "lore",
+              loreId: "mengchong",
               name: "艨艟戰艦",
               role: "三國水戰典故",
               islandName: "長江中線航道",
@@ -3721,6 +3803,7 @@
             }
           : {
               kind: "lore",
+              loreId: "strawboat",
               name: "草船借箭輕舟",
               role: "三國典故查核",
               islandName: "長江內線航道",
@@ -4204,6 +4287,14 @@
       cam.targetPitch = 0.56;
     }
 
+    function focusPoint(x, y, z, dist) {
+      skipIntroCinematic();
+      worldState.selectedIslandId = null;
+      cam.targetLook.set(x, y, z);
+      cam.targetDistance = dist || (window.innerWidth < 768 ? 16 : 13.5);
+      cam.targetPitch = 0.52;
+    }
+
     function resetOverview() {
       skipIntroCinematic();
       worldState.selectedIslandId = null;
@@ -4311,11 +4402,15 @@
       ndcVec.y = -((cy - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(ndcVec, camera);
 
-      // 優先檢查點擊居民／動物
+      // 優先檢查點擊居民／動物／三國典故地標
       var entityHits = raycaster.intersectObjects(clickableEntityMeshes, false);
       if (entityHits.length > 0 && entityHits[0].object.userData.entity) {
         var ent = entityHits[0].object.userData.entity;
         ent.pauseUntil = performance.now() + 4500;
+        var pt = entityHits[0].point;
+        if (ent.kind === "lore" || ent.kind === "host") {
+          triggerSparkleBurst(pt.x, pt.y + 0.25, pt.z, ent.kind === "lore" ? 0xffdc66 : 0xff9ec4, 16);
+        }
         if (typeof opts.onCharacterClick === "function") {
           opts.onCharacterClick(ent, cx, cy);
         }
@@ -4333,6 +4428,41 @@
 
       if (typeof opts.onEmptyOceanClick === "function") {
         opts.onEmptyOceanClick();
+      }
+    }
+
+    function syncLore(foundMap) {
+      foundMap = foundMap || {};
+      Object.keys(loreMarkersById).forEach(function (lid) {
+        var found = !!foundMap[lid];
+        loreMarkersById[lid].forEach(function (m) {
+          m.color.setHex(found ? 0x52e0b2 : 0xffe27a);
+          m.emissive.setHex(found ? 0x1ea87c : 0xf0a828);
+          m.emissiveIntensity = found ? 0.65 : 0.55;
+        });
+      });
+    }
+
+    // 慶典煙火／彩蛋金光爆發粒子更新
+    function updateBursts(delta) {
+      for (var bi = burstParticles.length - 1; bi >= 0; bi--) {
+        var bp = burstParticles[bi];
+        bp.life += delta;
+        if (bp.life >= bp.maxLife) {
+          scene.remove(bp.mesh);
+          bp.mat.dispose();
+          burstParticles.splice(bi, 1);
+          continue;
+        }
+        bp.vy -= 4.8 * delta;
+        bp.mesh.position.x += bp.vx * delta;
+        bp.mesh.position.y += bp.vy * delta;
+        bp.mesh.position.z += bp.vz * delta;
+        bp.mesh.rotation.x += delta * 5;
+        bp.mesh.rotation.y += delta * 6;
+        var k = 1 - bp.life / bp.maxLife;
+        bp.mat.opacity = k;
+        bp.mesh.scale.setScalar(0.5 + k * 0.9);
       }
     }
 
@@ -4658,6 +4788,8 @@
           aa.group.position.set(aa.cx + Math.cos(a) * aa.orbitR, aa.baseY + hop, aa.cz + Math.sin(a) * aa.orbitR);
           aa.group.rotation.y = -a;
         });
+
+        updateBursts(dt);
       }
 
       renderer.render(scene, camera);
@@ -4698,8 +4830,11 @@
 
     return {
       focusIsland: focusIsland,
+      focusPoint: focusPoint,
       resetOverview: resetOverview,
       syncStamps: syncStamps,
+      syncLore: syncLore,
+      celebrateFireworks: celebrateFireworks,
       resize: resize,
       setTimeMode: function (mode) { worldState.timeMode = mode; },
       setWeatherMode: setWeatherMode,
