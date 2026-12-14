@@ -30,6 +30,16 @@ const EPISODES = [
     related: { people: ["liubei", "zhugeliang"], idioms: [], stories: ["dingjunshan"] }
   },
   {
+    code: "TK01", type: "sp", status: "published", person: "",
+    title: "三國黑科技①",
+    question: "沒有電的年代竟然有全自動水車與連發弩？揭開《三國志》記載的四大古代黑科技！",
+    lesson: "真正的發明不是為了變魔術炫耀，而是看懂生活裡最讓人卡住的地方，用簡單好用的巧思替身邊的人省下力氣！",
+    desc: "全新系列《三國黑科技》第一集由諸葛亮與黃月英雙主持！開箱曹魏巧匠馬鈞改良翻車・綾機・指南車、諸葛亮損益連弩與木牛流馬、杜詩與韓暨的水排煉鐵，以及蔡侯紙與簡牘並用的過渡時代。",
+    date: "2026-12-14", length: "20:52",
+    youtube: "AdeYL3VvBd4", spotify: "5fSA7YorEo6qmDtCrUY7G5",
+    related: { people: ["zhugeliang", "huangyueying"], idioms: [], stories: ["majun-fanche", "shuipai-hanji", "kongmingdeng-zhenjia", "muniu-liuma"] }
+  },
+  {
     code: "EP13", type: "ep", status: "published", person: "liushan",
     title: "劉禪來作客",
     question: "被笑扶不起的阿斗，竟然當了 41 年皇帝？",
@@ -1001,7 +1011,13 @@ const STORIES = [
   { id: "liushan-lebusishu", title: "劉禪在洛陽宴會說出『此間樂，不思蜀也』與『誠如尊命』，最後善終", verdict: "true", people: ["liushan"], episode: "EP13", claimLabel: "史料記載",
     novel: "亡國皇帝被帶到敵國首都後，在宴會上故意裝傻說「這裡很快樂，不想回蜀國」，居然真的保住性命？", history: "都有史料記載！開城投降、兒子劉諶哭昭烈廟後自盡、洛陽宴會上那句「此間樂，不思蜀也」與「誠如尊命」，都記載於《三國志・後主傳》裴松之注引《漢晉春秋》；劉禪受封安樂縣公，西元 271 年在洛陽善終，享年 65 歲。" },
   { id: "liushan-huanghao", title: "正史批評劉禪晚年寵信宦官黃皓，導致蜀漢後期政治失序", verdict: "true", people: ["liushan"], episode: "EP13", claimLabel: "正史記載",
-    novel: "有人幫劉禪平反說他只是大智若愚、裝傻保命，在位時其實一點問題都沒有。", history: "正史誠實保留對劉禪的批評！《三國志・後主傳》與《董允傳》記載，早期有諸葛亮、董允等人約束朝政，晚年劉禪寵信宦官黃皓、聽信鬼神之說，確實是蜀漢後期的一大問題，這也是為什麼不能把他說成完美無缺的皇帝。" }
+    novel: "有人幫劉禪平反說他只是大智若愚、裝傻保命，在位時其實一點問題都沒有。", history: "正史誠實保留對劉禪的批評！《三國志・後主傳》與《董允傳》記載，早期有諸葛亮、董允等人約束朝政，晚年劉禪寵信宦官黃皓、聽信鬼神之說，確實是蜀漢後期的一大問題，這也是為什麼不能把他說成完美無缺的皇帝。" },
+  { id: "majun-fanche", title: "沒有電的三國時代，馬鈞真的做出小孩一轉就能灌溉的『翻車』與指南車", verdict: "true", people: [], episode: "TK01", claimLabel: "正史記載",
+    novel: "很多人以為全自動抽水車、五十餘綜簡化成十二綜的織布綾機與指南車只是現代人的想像或傳說。", history: "正史有載！《三國志・魏書・杜夔傳》裴松之注引傅玄《馬鈞傳》明確記載，曹魏巧匠馬鈞改良翻車（龍骨水車）讓兒童轉動即可引水灌溉，並改良綾機、復原指南車與水轉百戲；不過指南車內部是否採用差速齒輪則屬後世工程學推測。" },
+  { id: "shuipai-hanji", title: "三國時代已經有水力驅動風箱的高效煉鐵法『水排』，效益增為三倍", verdict: "true", people: [], episode: "TK01", claimLabel: "正史記載",
+    novel: "古人打鐵只能靠人工一推一拉打風箱，三國時代不可能已經大量使用水力工業機械。", history: "是真的！《後漢書・杜詩傳》記載東漢杜詩始創水排鼓風冶鐵，《三國志・魏書・韓暨傳》更記載曹魏韓暨改以水排冶鐵，使效率「三倍於前」；至於其內部具體的曲軸連桿機構設計，則為後世工程推測。" },
+  { id: "kongmingdeng-zhenjia", title: "諸葛亮發明『孔明燈』用來傳遞戰場軍情，正史《三國志》有明確記載", verdict: "fiction", verdictText: "正史未載", people: ["zhugeliang"], episode: "TK01", claimLabel: "民間傳說",
+    novel: "大家都聽說諸葛亮（孔明）被困時製作熱氣球天燈「孔明燈」求援或傳遞軍事訊號。", history: "《三國志・諸葛亮傳》等正史完全沒有記載「孔明燈」，這屬於後世民間傳說附會；不過三國時期確實已使用蔡倫改良後的紙張，從長沙走馬樓吳簡與敦煌漢晉紙張實物可見當時正處於竹簡、木牘、絲帛與紙張並用的過渡時代。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -1021,6 +1037,7 @@ const CANDIDATES = [
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
+  { id: "t-tk01", type: "故事", title: "三國黑科技 TK01：馬鈞翻車、損益連弩、水排與蔡侯紙", status: "aired", episode: "TK01" },
   { id: "t-huangzhong", type: "人物", title: "黃忠來作客：七十歲照樣在定軍山斬夏侯淵的老當益壯傳奇", status: "recording", episode: "EP14" },
   { id: "t-sb06", type: "故事", title: "孫子兵法 SB06：火攻篇與用間篇，最終回看懂風向科學與情報哲學", status: "aired", episode: "SB06" },
   { id: "t-liushan", type: "人物", title: "劉禪來作客：被叫「扶不起」的阿斗，其實當了 41 年皇帝", status: "aired", episode: "EP13" },
