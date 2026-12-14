@@ -30,7 +30,11 @@
     btnModeToggle: document.getElementById("btn-mode-toggle"),
     btnOverview: document.getElementById("btn-overview"),
     btnMotion: document.getElementById("btn-motion"),
+    btnBgm: document.getElementById("btn-bgm"),
+    bgmLabel: document.getElementById("bgm-label"),
+    bgmAudio: document.getElementById("island-bgm"),
     timeButtons: document.querySelectorAll("[data-time-mode]"),
+    weatherButtons: document.querySelectorAll("[data-weather-mode]"),
     speechBubble: document.getElementById("speech-bubble"),
     speechWho: document.getElementById("speech-who"),
     speechPlace: document.getElementById("speech-place"),
@@ -77,6 +81,8 @@
     is2DMode: false,
     webGLReady: false,
     timeMode: "day",
+    weatherMode: "clear",
+    bgmPlaying: false,
     reducedMotion: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     activeSpeech: null,
     speechLineIdx: 0,
@@ -650,6 +656,57 @@
     });
   });
 
+  function setWeatherMode(mode) {
+    var valid = mode === "rain" || mode === "sakura" || mode === "snow" ? mode : "clear";
+    state.weatherMode = valid;
+    els.weatherButtons.forEach(function (btn) {
+      btn.classList.toggle("is-selected", btn.getAttribute("data-weather-mode") === valid);
+    });
+    if (worldCtrl && typeof worldCtrl.setWeatherMode === "function") {
+      worldCtrl.setWeatherMode(valid);
+    }
+  }
+
+  els.weatherButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setWeatherMode(btn.getAttribute("data-weather-mode"));
+    });
+  });
+
+  function updateBgmUI(playing) {
+    state.bgmPlaying = !!playing;
+    if (els.btnBgm) {
+      els.btnBgm.classList.toggle("is-selected", state.bgmPlaying);
+      els.btnBgm.setAttribute("aria-pressed", state.bgmPlaying ? "true" : "false");
+    }
+    if (els.bgmLabel) {
+      els.bgmLabel.textContent = state.bgmPlaying ? "音樂開" : "音樂關";
+    }
+  }
+
+  if (els.btnBgm && els.bgmAudio) {
+    els.bgmAudio.volume = 0.35;
+    els.btnBgm.addEventListener("click", function () {
+      if (state.bgmPlaying) {
+        els.bgmAudio.pause();
+        updateBgmUI(false);
+      } else {
+        var playPromise = els.bgmAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(function () {
+              updateBgmUI(true);
+            })
+            .catch(function () {
+              updateBgmUI(false);
+            });
+        } else {
+          updateBgmUI(true);
+        }
+      }
+    });
+  }
+
   if (els.btnMotion) {
     els.btnMotion.addEventListener("click", function () {
       setReducedMotion(!state.reducedMotion);
@@ -780,6 +837,7 @@
   } else {
     worldCtrl.syncStamps(state.stamps);
     setTimeMode("day");
+    setWeatherMode("clear");
     setReducedMotion(state.reducedMotion);
     updatePinCounts();
     set2DMode(false);

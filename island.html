@@ -95,11 +95,32 @@
           <button type="button" class="hud-btn" data-time-mode="auto">自動</button>
         </div>
 
+        <div class="hud-group" role="group" aria-label="天氣切換">
+          <button type="button" class="hud-btn is-selected" data-weather-mode="clear">晴</button>
+          <button type="button" class="hud-btn" data-weather-mode="rain">雨</button>
+          <button type="button" class="hud-btn" data-weather-mode="sakura">櫻</button>
+          <button type="button" class="hud-btn" data-weather-mode="snow">雪</button>
+        </div>
+
         <div class="hud-group">
+          <button type="button" id="btn-bgm" class="hud-btn hud-btn-bgm" aria-pressed="false" aria-label="開啟或關閉背景音樂">
+            <svg class="bgm-icon-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+            <svg class="bgm-icon-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M19 5a9 9 0 0 1 0 14" />
+            </svg>
+            <span id="bgm-label">音樂關</span>
+          </button>
           <button type="button" id="btn-motion" class="hud-btn" aria-pressed="false">減少動態</button>
           <button type="button" id="btn-overview" class="hud-btn hud-btn-gold btn-overview" hidden>回到全景</button>
         </div>
       </div>
+      <audio id="island-bgm" src="assets/audio/bgm.mp3" loop preload="none"></audio>
     </section>
 
     <section id="list-view" class="list-view" aria-label="2D 島嶼清單模式">

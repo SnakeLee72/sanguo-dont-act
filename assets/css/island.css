@@ -437,6 +437,18 @@ input {
   font-weight: 800;
 }
 
+.hud-btn-bgm .bgm-icon-on {
+  display: none;
+}
+
+.hud-btn-bgm.is-selected .bgm-icon-off {
+  display: none;
+}
+
+.hud-btn-bgm.is-selected .bgm-icon-on {
+  display: inline-block;
+}
+
 .hud-btn-gold {
   border-color: var(--lantern);
   background: rgba(43, 12, 12, 0.88);
