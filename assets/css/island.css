@@ -324,6 +324,10 @@ input {
   cursor: grab;
 }
 
+#island-canvas.is-interactive {
+  cursor: pointer;
+}
+
 #island-canvas.is-dragging {
   cursor: grabbing;
 }

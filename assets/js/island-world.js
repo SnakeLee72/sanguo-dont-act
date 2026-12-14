@@ -416,6 +416,35 @@
     var fireGlowDiscs = [];
     var animatedOars = [];
     var jumpingFish = [];
+    var floatingProps = [];
+    var risingProps = [];
+    var clickableIslandMeshes = [];
+    var clickableEntityMeshes = [];
+    var loreMarkerGeo = new THREE.OctahedronGeometry(0.11, 0);
+    var loreMarkerMat = new THREE.MeshStandardMaterial({
+      color: 0xffe27a,
+      emissive: 0xf0a828,
+      emissiveIntensity: 0.55,
+      roughness: 0.25,
+      metalness: 0.4,
+      flatShading: true
+    });
+    function addLoreHotspot(parent, x, y, z, hitR, hitH, markerY, entity) {
+      var hit = new THREE.Mesh(
+        new THREE.CylinderGeometry(hitR, hitR, hitH, 8),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hit.position.set(x, y + hitH * 0.5, z);
+      hit.userData.entity = entity;
+      parent.add(hit);
+      clickableEntityMeshes.push(hit);
+      if (markerY !== null && markerY !== undefined) {
+        var gem = new THREE.Mesh(loreMarkerGeo, loreMarkerMat);
+        gem.position.set(x, markerY, z);
+        parent.add(gem);
+        floatingProps.push({ mesh: gem, baseY: markerY, amp: 0.08, speed: 2.4, phase: (x + z) * 0.7 });
+      }
+    }
     var seasonalTargets = [];
     function registerSeasonal(mat, autumnHex, winterHex) {
       if (!mat || !mat.color) return;
@@ -603,6 +632,24 @@
         fireGlow.position.set(0, 0.14, 4.1 * scale);
         mg.add(fireGlow);
         fireGlowDiscs.push({ mat: fireGlowMat, mesh: fireGlow, phase: x * 0.25 });
+        // 烽火升空火星
+        for (var emi = 0; emi < 3; emi++) {
+          var ember = new THREE.Mesh(sphereGeo, shared.flameCore);
+          ember.scale.set(0.16, 0.16, 0.16);
+          ember.position.set(0, mainH * 0.94 + 1.6 * scale, 0.1);
+          mg.add(ember);
+          risingProps.push({ mesh: ember, baseX: (emi - 1) * 0.25, baseY: mainH * 0.94 + 1.5 * scale, speed: 0.48 + emi * 0.12, phase: emi * 0.33 });
+        }
+        addLoreHotspot(mg, 0, mainH * 0.75, 0.1, 1.5 * scale, 2.8 * scale, null, {
+          kind: "lore",
+          name: "赤壁烽火台",
+          role: "三國典故查核",
+          islandName: "赤壁丹霞峭壁",
+          lines: [
+            "正史《三國志》中，赤壁之戰主帥是東吳周瑜聯合劉備以少勝多，真正點燃連環船大火的是老將黃蓋詐降放火！",
+            "至於《三國演義》裡的「諸葛亮登七星壇作法借東風」，正史其實沒有這一段——長江冬季偶爾本就會刮起短暫東南風，周瑜與黃蓋是精準抓住了天時！"
+          ]
+        });
       }
 
       if (hasPass) {
@@ -660,6 +707,16 @@
         pFlag.position.set(1.4 * scale, 2.95 * scale, 2.18 * scale);
         mg.add(pFlag);
         wavingFlags.push({ mesh: pFlag, baseRotY: 0, phase: z * 0.15 });
+        addLoreHotspot(mg, 0, 1.5 * scale, 2.15 * scale, 2.1 * scale, 2.8 * scale, null, {
+          kind: "lore",
+          name: "三國雄關城樓",
+          role: "三國典故查核",
+          islandName: "山脊關隘",
+          lines: [
+            "《三國演義》經典名場面「三英戰呂布」發生在虎牢關，但正史裡根本沒有這場單挑——當時擊敗呂布的是江東猛虎孫堅！",
+            "蜀漢守蜀天險則是「劍門關」，一夫當關萬夫莫開；後來魏將鄧艾帶兵偷渡陰平險道，才繞開了姜維重兵把守的劍門關！"
+          ]
+        });
       }
 
       scene.add(mg);
@@ -1444,8 +1501,6 @@
     }
 
     // ===== v3 美術強化：地形細節（草叢、崖石、沙灘卵石）與各島招牌造景 =====
-    var floatingProps = [];
-    var risingProps = [];
     var stageBeams = [];
     var tuftGeo = new THREE.ConeGeometry(0.07, 0.26, 4);
     var pebbleGeo = new THREE.DodecahedronGeometry(0.12, 0);
@@ -2428,6 +2483,24 @@
         censer.scale.set(0.14, 0.12, 0.14);
         censer.position.set(-1.28, 0.41, -1.56);
         g.add(censer);
+        // 香爐裊裊青煙＋桃園結義可點擊典故彩蛋
+        for (var isi = 0; isi < 2; isi++) {
+          var smoke = new THREE.Mesh(sphereGeo, shared.fogPuff);
+          smoke.scale.set(0.08, 0.08, 0.08);
+          smoke.position.set(-1.28, 0.55, -1.56);
+          g.add(smoke);
+          risingProps.push({ mesh: smoke, baseX: -1.28, baseY: 0.52, speed: 0.36 + isi * 0.14, phase: isi * 0.5 });
+        }
+        addLoreHotspot(g, -1.28, 0, -1.45, 0.62, 0.95, 1.05, {
+          kind: "lore",
+          name: "桃園結義香案",
+          role: "三國典故查核",
+          islandName: "人物島",
+          lines: [
+            "《三國志》其實沒寫劉備、關羽、張飛在桃園拜把結義，只用八個字形容三人感情：「寢則同床，恩若兄弟」！",
+            "雖然沒有小說裡的祭天誓詞，但他們從河北涿郡一路相挺到建立蜀漢，革命情誼比親兄弟還鐵喔！"
+          ]
+        });
 
         // 4. 三國演武兵器架（呂布方天畫戟、蛇矛、長劍＋演武銅鑼）
         var wRack = new THREE.Group();
@@ -2579,6 +2652,56 @@
         spyWin.position.set(0.75, 0.42, -0.81);
         g.add(spyWin);
         nightBulbGlowList.push(spyWin);
+
+        // 6. 諸葛亮「木牛流馬」運糧木牛＋「八陣圖」河灘石陣（可點擊典故彩蛋）
+        var oxCart = new THREE.Group();
+        oxCart.position.set(-1.38, 0, -0.35);
+        oxCart.rotation.y = 0.72;
+        var oxBody = new THREE.Mesh(boxGeo, shared.wood);
+        oxBody.scale.set(0.42, 0.24, 0.64);
+        oxBody.position.y = 0.24;
+        oxCart.add(oxBody);
+        var oxHead = new THREE.Mesh(boxGeo, shared.woodDark);
+        oxHead.scale.set(0.24, 0.2, 0.22);
+        oxHead.position.set(0, 0.34, 0.4);
+        oxCart.add(oxHead);
+        [-0.1, 0.1].forEach(function (hx) {
+          var horn = new THREE.Mesh(coneGeo, shared.gold);
+          horn.scale.set(0.04, 0.14, 0.04);
+          horn.rotation.z = hx < 0 ? 0.55 : -0.55;
+          horn.position.set(hx, 0.46, 0.42);
+          oxCart.add(horn);
+        });
+        [[-0.24, -0.18], [0.24, -0.18], [-0.24, 0.18], [0.24, 0.18]].forEach(function (wh) {
+          var ow = new THREE.Mesh(cylGeo, shared.woodDark);
+          ow.scale.set(0.18, 0.05, 0.18);
+          ow.rotation.z = Math.PI / 2;
+          ow.position.set(wh[0], 0.1, wh[1]);
+          oxCart.add(ow);
+        });
+        var oxGrain = new THREE.Mesh(sphereGeo, shared.gold);
+        oxGrain.scale.set(0.28, 0.18, 0.38);
+        oxGrain.position.set(0, 0.42, -0.04);
+        oxCart.add(oxGrain);
+        g.add(oxCart);
+        // 八陣圖八方石堆
+        for (var bzi = 0; bzi < 8; bzi++) {
+          var bza = (bzi / 8) * Math.PI * 2;
+          var bzStone = new THREE.Mesh(coneGeo, shared.stone);
+          bzStone.scale.set(0.16, 0.22, 0.16);
+          bzStone.position.set(1.52 + Math.cos(bza) * 0.42, 0.1, -0.22 + Math.sin(bza) * 0.42);
+          g.add(bzStone);
+        }
+        addLoreHotspot(g, -1.38, 0, -0.35, 0.65, 0.95, 1.05, {
+          kind: "lore",
+          name: "木牛流馬與八陣圖",
+          role: "三國正史典故",
+          islandName: "兵法島",
+          lines: [
+            "正史《三國志》確實記載諸葛亮北伐時主持製造「木牛流馬」運糧，還改良出「一弩十矢」的損益連弩，以及演練兵法「八陣圖」！",
+            "不過木人推磨、木牛舌頭防盜鎖屬於民間傳說與演義加料；學者推測木牛流馬其實是專為崎嶇蜀道改良的山地推車喔！"
+          ]
+        });
       } else if (island.id === "CY") {
         // ===== 第 4 座島深度精雕：成語島（CY） =====
         // 1. 詩畫長廊（紅梅青竹水墨三折屏風）＋戶外文房四寶石案
@@ -2618,19 +2741,57 @@
         kilnFire.position.set(-1.42, 0.12, 0.41);
         g.add(kilnFire);
 
-        // 4. 庭園小荷塘與青石小橋
+        // 4. 庭園荷塘與「曹沖稱象」微縮小舟（可愛低多邊形小象站上木舟＋秤重石塊，可點擊正史彩蛋）
         var pond = new THREE.Mesh(cylGeo, shared.waterBlue);
-        pond.scale.set(0.75, 0.04, 0.56);
-        pond.position.set(-0.48, 0.02, 1.52);
+        pond.scale.set(1.05, 0.04, 0.82);
+        pond.position.set(-0.48, 0.02, 1.48);
         g.add(pond);
         var miniPad = new THREE.Mesh(cylGeo, shared.leafDeep);
         miniPad.scale.set(0.22, 0.03, 0.22);
-        miniPad.position.set(-0.62, 0.05, 1.56);
+        miniPad.position.set(-0.92, 0.05, 1.58);
         g.add(miniPad);
         var miniLotus = new THREE.Mesh(sphereGeo, shared.sakuraDeep);
         miniLotus.scale.set(0.1, 0.09, 0.1);
-        miniLotus.position.set(-0.62, 0.1, 1.56);
+        miniLotus.position.set(-0.92, 0.1, 1.58);
         g.add(miniLotus);
+        // 曹沖稱象小木舟＋小灰象
+        var eleBoat = new THREE.Group();
+        eleBoat.position.set(-0.34, 0.08, 1.44);
+        eleBoat.rotation.y = 0.4;
+        var ebHull = new THREE.Mesh(boxGeo, shared.wood);
+        ebHull.scale.set(0.36, 0.12, 0.56);
+        eleBoat.add(ebHull);
+        var eleMat = new THREE.MeshStandardMaterial({ color: 0x8c97a3, roughness: 0.85, flatShading: true });
+        var eleBody = new THREE.Mesh(sphereGeo, eleMat);
+        eleBody.scale.set(0.24, 0.22, 0.3);
+        eleBody.position.set(0, 0.22, -0.02);
+        eleBoat.add(eleBody);
+        var eleHead = new THREE.Mesh(sphereGeo, eleMat);
+        eleHead.scale.set(0.18, 0.18, 0.18);
+        eleHead.position.set(0, 0.32, 0.14);
+        eleBoat.add(eleHead);
+        var eleTrunk = new THREE.Mesh(cylGeo, eleMat);
+        eleTrunk.scale.set(0.05, 0.18, 0.05);
+        eleTrunk.rotation.x = 0.45;
+        eleTrunk.position.set(0, 0.25, 0.25);
+        eleBoat.add(eleTrunk);
+        [-0.1, 0.1].forEach(function (ex) {
+          var ear = new THREE.Mesh(boxGeo, eleMat);
+          ear.scale.set(0.03, 0.14, 0.12);
+          ear.position.set(ex, 0.32, 0.12);
+          eleBoat.add(ear);
+        });
+        g.add(eleBoat);
+        addLoreHotspot(g, -0.34, 0, 1.44, 0.65, 0.9, 0.98, {
+          kind: "lore",
+          name: "曹沖稱象與畫餅充飢",
+          role: "三國正史典故",
+          islandName: "成語島",
+          lines: [
+            "「曹沖稱象」是真的！正史《三國志・鄧哀王沖傳》記載，五六歲的曹沖把大象牽上船刻下吃水線，再改放石頭稱重，小小年紀就懂等量代換原理！",
+            "「畫餅充飢」也是道地三國正史成語！魏明帝曹叡囑咐盧毓：「選舉莫取有名，名如畫地作餅，不可啖也。」提醒大家真才實學比虛名重要！"
+          ]
+        });
       } else if (island.id === "QA_SP") {
         // ===== 第 5 座島深度精雕：問答特輯島（QA_SP） =====
         // 1. 說書茶棚（紅柱＋紅金彩棚頂＋三折山水屏風＋說書紅布木案＋醒木＋聽書長凳）
@@ -2658,6 +2819,30 @@
         canopyFinial.scale.set(0.14, 0.16, 0.14);
         canopyFinial.position.set(-0.1, 1.4, 0.01);
         g.add(canopyFinial);
+        // 說書紅亭頂「銅雀台金雀」展翅雕像（可點擊典故彩蛋）
+        var bronzeBird = new THREE.Group();
+        bronzeBird.position.set(-0.1, 1.56, 0.01);
+        var bbBody = new THREE.Mesh(sphereGeo, shared.gold);
+        bbBody.scale.set(0.16, 0.14, 0.28);
+        bronzeBird.add(bbBody);
+        [-0.16, 0.16].forEach(function (wx) {
+          var bbWing = new THREE.Mesh(boxGeo, shared.gold);
+          bbWing.scale.set(0.26, 0.04, 0.14);
+          bbWing.rotation.z = wx < 0 ? -0.45 : 0.45;
+          bbWing.position.set(wx, 0.06, 0);
+          bronzeBird.add(bbWing);
+        });
+        g.add(bronzeBird);
+        addLoreHotspot(g, -0.1, 0.9, 0.01, 0.72, 1.05, 1.98, {
+          kind: "lore",
+          name: "銅雀台金雀",
+          role: "三國典故查核",
+          islandName: "問答特輯島",
+          lines: [
+            "杜牧詩寫「東風不與周郎便，銅雀春深鎖二喬」，讓大家都以為曹操打赤壁是為了把大喬、小喬搶進銅雀台！",
+            "其實赤壁之戰在西元 208 年，曹操直到兩年後的 210 年才蓋好銅雀台，曹植〈登臺賦〉也沒提過二喬——這全是後世詩人與小說的浪漫想像喔！"
+          ]
+        });
 
         // 2. 聽書木長凳＋茶碗
         addBench(g, -0.1, 0.78, Math.PI);
@@ -2731,6 +2916,37 @@
         gFinial.scale.set(0.18, 0.22, 0.18);
         gFinial.position.set(0, 2.75, -1.25);
         g.add(gFinial);
+        // 城樓廊下諸葛亮撫琴剪影（白鶴袍＋高黑帽＋綠玉橫簪＋香煙＋空城計典故彩蛋）
+        var zglMini = new THREE.Group();
+        zglMini.position.set(0, 1.72, -0.92);
+        var zRobe = new THREE.Mesh(coneGeo, shared.paper);
+        zRobe.scale.set(0.24, 0.28, 0.24);
+        zRobe.position.y = 0.14;
+        zglMini.add(zRobe);
+        var zHead = new THREE.Mesh(sphereGeo, shared.skin);
+        zHead.scale.set(0.15, 0.15, 0.15);
+        zHead.position.y = 0.34;
+        zglMini.add(zHead);
+        var zHat = new THREE.Mesh(cylGeo, darkMat);
+        zHat.scale.set(0.14, 0.15, 0.14);
+        zHat.position.y = 0.46;
+        zglMini.add(zHat);
+        var zPin = new THREE.Mesh(cylGeo, shared.bamboo);
+        zPin.scale.set(0.025, 0.24, 0.025);
+        zPin.rotation.z = Math.PI / 2;
+        zPin.position.y = 0.44;
+        zglMini.add(zPin);
+        g.add(zglMini);
+        addLoreHotspot(g, 0, 1.4, -1.1, 0.85, 1.45, 3.05, {
+          kind: "lore",
+          name: "空城計古城樓",
+          role: "三國典故查核",
+          islandName: "音樂島",
+          lines: [
+            "《三國演義》最緊張的「諸葛亮空城計」其實沒發生過——當時司馬懿正在千里之外討伐孟達，根本不在西城城下！",
+            "不過正史裡真的上演過「開門嚇退敵軍」的冷靜神操作，主角其實是曹操、趙雲和魏國名將文聘喔！"
+          ]
+        });
         var gateArch = new THREE.Mesh(boxGeo, darkMat);
         gateArch.scale.set(0.68, 0.78, 0.52);
         gateArch.position.set(0, 0.39, -1.25);
@@ -2882,8 +3098,6 @@
     }
 
     // 建構島嶼實體、地標光球、霧粒子、木橋、小船、動物與散步島民
-    var clickableIslandMeshes = [];
-    var clickableEntityMeshes = [];
     var beaconOrbsByIsland = {};
     var walkingActors = [];
     var animalActors = [];
@@ -3482,6 +3696,41 @@
       wake.position.set(0, 0.02, -1.55);
       ship.add(wake);
 
+      // 每艘三國戰艦皆可點擊查看正史典故！
+      var shipLore = type === "louchuan"
+        ? {
+            kind: "lore",
+            name: "樓船旗艦",
+            role: "三國水戰典故",
+            islandName: "長江外海航道",
+            lines: [
+              "《三國志》確實寫到曹操把戰船首尾相連，但並不是龐統獻「連環計」，而是北方士兵不習水戰容易暈船，才用鐵索連船穩定船身！",
+              "雙層樓船是東漢三國時期的旗艦級巨艦，甲板立盾、樓上射箭，但一旦起火又連在一起，反而成了周瑜火攻的絕佳目標！"
+            ]
+          }
+        : type === "mengchong"
+          ? {
+              kind: "lore",
+              name: "艨艟戰艦",
+              role: "三國水戰典故",
+              islandName: "長江中線航道",
+              lines: [
+                "正史裡真正點燃赤壁大火的是東吳老將黃蓋！他把十艘蒙衝鬥艦裝滿乾柴膏油、外披帷幕假裝投降，趁東南風起直衝曹軍水寨！",
+                "艨艟（蒙衝）窄長靈活、船頂覆有生牛皮遮箭斜棚，兩側水手奮力划槳，是三國長江上的高速突擊快艦！"
+              ]
+            }
+          : {
+              kind: "lore",
+              name: "草船借箭輕舟",
+              role: "三國典故查核",
+              islandName: "長江內線航道",
+              lines: [
+                "《三國演義》說諸葛亮濃霧草船借箭十萬支，但正史《魏略》記載，原型主角其實是東吳的「孫權」！",
+                "孫權搭大船去濡須口視察曹軍水寨，船身一側中箭太多差點翻覆，才機智調頭讓另一側也受箭平衡安全返航，並不是故意去借箭喔！"
+              ]
+            };
+      addLoreHotspot(ship, 0, 0, 0, type === "louchuan" ? 1.15 : 0.88, 1.9, null, shipLore);
+
       registerShadow(ship, true, false);
       return ship;
     }
@@ -4013,6 +4262,21 @@
         cam.targetYaw -= dx * 0.007;
         cam.targetPitch = Math.min(1.22, Math.max(0.28, cam.targetPitch + dy * 0.0055));
       }
+    });
+
+    var lastHoverCheck = 0;
+    canvas.addEventListener("pointermove", function (ev) {
+      if (isDragging || worldState.selectedIslandId && ev.buttons > 0) return;
+      var now = performance.now();
+      if (now - lastHoverCheck < 90) return;
+      lastHoverCheck = now;
+      var rect = canvas.getBoundingClientRect();
+      ndcVec.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      ndcVec.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(ndcVec, camera);
+      var hit = raycaster.intersectObjects(clickableEntityMeshes, false).length > 0 ||
+        raycaster.intersectObjects(clickableIslandMeshes, false).length > 0;
+      canvas.classList.toggle("is-interactive", hit);
     });
 
     function onPointerEnd(ev) {
