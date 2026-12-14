@@ -2232,7 +2232,8 @@
           g.add(stool);
         });
       } else if (island.id === "EP") {
-        // 1. 沖天大牌坊升級：外側雙側柱＋金頂＋雙紅燈籠
+        // ===== 第 2 座島深度精雕：人物島（EP） =====
+        // 1. 沖天大牌坊升級：四柱石鼓礎＋金脊鴟吻＋紅金無字匾＋雙紅燈籠＋迎賓串燈
         [-1.02, 1.02].forEach(function (px) {
           var subCol = new THREE.Mesh(cylGeo, shared.crimson);
           subCol.scale.set(0.08, 0.9, 0.08);
@@ -2242,7 +2243,25 @@
           subRoof.scale.set(0.42, 0.09, 0.22);
           subRoof.position.set(px, 0.94, 2.05);
           g.add(subRoof);
+          var drumBase = new THREE.Mesh(cylGeo, shared.stone);
+          drumBase.scale.set(0.18, 0.14, 0.18);
+          drumBase.position.set(px, 0.07, 2.05);
+          g.add(drumBase);
         });
+        [-0.62, 0.62].forEach(function (mx) {
+          var mainBase = new THREE.Mesh(cylGeo, shared.stone);
+          mainBase.scale.set(0.22, 0.16, 0.22);
+          mainBase.position.set(mx, 0.08, 2.05);
+          g.add(mainBase);
+        });
+        var archPlaque = new THREE.Mesh(boxGeo, shared.crimson);
+        archPlaque.scale.set(0.72, 0.16, 0.08);
+        archPlaque.position.set(0, 1.18, 2.13);
+        g.add(archPlaque);
+        var archRidge = new THREE.Mesh(boxGeo, shared.gold);
+        archRidge.scale.set(1.25, 0.07, 0.08);
+        archRidge.position.set(0, 1.4, 2.05);
+        g.add(archRidge);
         [-0.52, 0.52].forEach(function (lx) {
           var pl = new THREE.Mesh(sphereGeo, shared.lanternRed);
           pl.scale.set(0.14, 0.18, 0.14);
@@ -2250,20 +2269,102 @@
           g.add(pl);
           redLanternGlowList.push(pl);
         });
-        // 2. 英雄碑亭（紅柱四角飛簷亭＋青石碑）
+        addStringLights(g, [-0.62, 1.12, 2.05], [-0.9, 0.72, 0.75], 6, 0.16);
+        addStringLights(g, [0.62, 1.12, 2.05], [0.9, 0.72, 0.75], 6, 0.16);
+
+        // 2. 英雄碑亭（補齊四根朱紅角柱＋亭頂金寶珠＋青石碑）
         var stBase = new THREE.Mesh(boxGeo, shared.stone);
-        stBase.scale.set(0.75, 0.12, 0.75);
+        stBase.scale.set(0.78, 0.12, 0.78);
         stBase.position.set(-1.75, 0.06, 0.45);
         g.add(stBase);
+        [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]].forEach(function (cc) {
+          var pCol = new THREE.Mesh(cylGeo, shared.crimson);
+          pCol.scale.set(0.055, 0.72, 0.055);
+          pCol.position.set(-1.75 + cc[0], 0.44, 0.45 + cc[1]);
+          g.add(pCol);
+        });
         var stele = new THREE.Mesh(boxGeo, shared.stoneDark);
         stele.scale.set(0.26, 0.56, 0.1);
         stele.position.set(-1.75, 0.4, 0.45);
         g.add(stele);
         var stRoof = new THREE.Mesh(coneGeo, shared.crimson);
-        stRoof.scale.set(1.02, 0.42, 1.02);
+        stRoof.scale.set(1.06, 0.42, 1.06);
         stRoof.rotation.y = Math.PI / 4;
-        stRoof.position.set(-1.75, 0.96, 0.45);
+        stRoof.position.set(-1.75, 0.98, 0.45);
         g.add(stRoof);
+        var stFinial = new THREE.Mesh(sphereGeo, shared.gold);
+        stFinial.scale.set(0.14, 0.16, 0.14);
+        stFinial.position.set(-1.75, 1.24, 0.45);
+        g.add(stFinial);
+
+        // 3. 桃園結義桃花香案（紅布祭天案＋三只金爵酒杯＋青銅香爐）
+        var oathTable = new THREE.Mesh(boxGeo, shared.crimson);
+        oathTable.scale.set(0.72, 0.32, 0.42);
+        oathTable.position.set(-1.28, 0.16, -1.45);
+        g.add(oathTable);
+        var oathTop = new THREE.Mesh(boxGeo, shared.gold);
+        oathTop.scale.set(0.76, 0.04, 0.46);
+        oathTop.position.set(-1.28, 0.33, -1.45);
+        g.add(oathTop);
+        [-1.46, -1.28, -1.1].forEach(function (jx) {
+          var cup = new THREE.Mesh(cylGeo, shared.gold);
+          cup.scale.set(0.07, 0.1, 0.07);
+          cup.position.set(jx, 0.4, -1.38);
+          g.add(cup);
+        });
+        var censer = new THREE.Mesh(cylGeo, shared.stoneDark);
+        censer.scale.set(0.14, 0.12, 0.14);
+        censer.position.set(-1.28, 0.41, -1.56);
+        g.add(censer);
+
+        // 4. 三國演武兵器架（呂布方天畫戟、蛇矛、長劍＋演武銅鑼）
+        var wRack = new THREE.Group();
+        wRack.position.set(1.75, 0, -0.05);
+        wRack.rotation.y = -0.5;
+        [-0.35, 0.35].forEach(function (rx) {
+          var post = new THREE.Mesh(cylGeo, shared.woodDark);
+          post.scale.set(0.05, 0.72, 0.05);
+          post.position.set(rx, 0.36, 0);
+          wRack.add(post);
+        });
+        var cross = new THREE.Mesh(boxGeo, shared.wood);
+        cross.scale.set(0.82, 0.06, 0.06);
+        cross.position.set(0, 0.56, 0);
+        wRack.add(cross);
+        // 方天畫戟（帶金月牙）＋黑鐵長矛＋紅鞘劍
+        var halberd = new THREE.Mesh(cylGeo, shared.crimson);
+        halberd.scale.set(0.035, 1.15, 0.035);
+        halberd.position.set(-0.2, 0.58, 0.06);
+        halberd.rotation.x = -0.18;
+        wRack.add(halberd);
+        var crescent = new THREE.Mesh(boxGeo, shared.gold);
+        crescent.scale.set(0.22, 0.12, 0.03);
+        crescent.position.set(-0.2, 1.05, -0.02);
+        wRack.add(crescent);
+        var snakeSpear = new THREE.Mesh(cylGeo, darkMat);
+        snakeSpear.scale.set(0.035, 1.1, 0.035);
+        snakeSpear.position.set(0.02, 0.55, 0.06);
+        snakeSpear.rotation.x = -0.18;
+        wRack.add(snakeSpear);
+        var sword = new THREE.Mesh(boxGeo, shared.steel);
+        sword.scale.set(0.06, 0.72, 0.03);
+        sword.position.set(0.22, 0.44, 0.06);
+        sword.rotation.x = -0.18;
+        wRack.add(sword);
+        g.add(wRack);
+
+        // 5. 名人堂四隅石雕宮燈（夜晚照亮 13 位來賓立牌）
+        [[0.95, 0.6], [-0.95, 0.6], [0.95, -1.25], [-0.95, -1.25]].forEach(function (gp) {
+          var base = new THREE.Mesh(cylGeo, shared.stone);
+          base.scale.set(0.16, 0.24, 0.16);
+          base.position.set(gp[0], 0.12, gp[1]);
+          g.add(base);
+          var lamp = new THREE.Mesh(sphereGeo, shared.lampBulb);
+          lamp.scale.set(0.14, 0.16, 0.14);
+          lamp.position.set(gp[0], 0.3, gp[1]);
+          g.add(lamp);
+          nightBulbGlowList.push(lamp);
+        });
       } else if (island.id === "SB") {
         // 雙層飛簷敵樓城樓（在原箭樓上疊加朱紅廊樓、二層飛簷屋頂與戰樓紅燈籠）
         var balc = new THREE.Mesh(boxGeo, shared.crimson);
