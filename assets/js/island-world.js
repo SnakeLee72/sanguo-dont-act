@@ -503,8 +503,8 @@
       rightPeak.position.set(2.8 * scale, rightH * 0.45, 0.4 * scale);
       mg.add(rightPeak);
 
-      // 山腳礁岩基座與松林剪影
-      var baseRock = new THREE.Mesh(new THREE.CylinderGeometry(4.4 * scale, 5.2 * scale, 1.0 * scale, 8), shared.stoneDark);
+      // 山腳礁岩基座與松林剪影（嚴控底徑 4.5*scale，與外圈樓船航道留足 >2.3 安全間距）
+      var baseRock = new THREE.Mesh(new THREE.CylinderGeometry(3.8 * scale, 4.5 * scale, 1.0 * scale, 8), shared.stoneDark);
       baseRock.position.set(0, 0.25, 0.2);
       mg.add(baseRock);
 
@@ -600,7 +600,7 @@
         var fireGlowMat = new THREE.MeshBasicMaterial({ color: 0xff6e2e, transparent: true, opacity: 0.2, depthWrite: false });
         var fireGlow = new THREE.Mesh(new THREE.CircleGeometry(2.6 * scale, 16), fireGlowMat);
         fireGlow.rotation.x = -Math.PI / 2;
-        fireGlow.position.set(0, 0.18, 4.1 * scale);
+        fireGlow.position.set(0, 0.14, 4.1 * scale);
         mg.add(fireGlow);
         fireGlowDiscs.push({ mat: fireGlowMat, mesh: fireGlow, phase: x * 0.25 });
       }
@@ -665,16 +665,16 @@
       scene.add(mg);
     }
 
-    // 內圈青綠山水與赤壁／關隘／瀑布（半徑 24–28，全景一眼可見三國河山）
+    // 內圈青綠山水與赤壁／關隘／瀑布（半徑 29.8–31.2，內緣 >= 24.3，與半徑 21.2 樓船旗艦保持 >2.3 零穿模安全間距）
     var innerMountains = [
-      { ang: -2.45, dist: 24.5, scale: 1.05, chibi: false, pass: true, fall: false, beacon: false },
-      { ang: -1.75, dist: 25.5, scale: 1.2, chibi: true, pass: false, fall: false, beacon: true },
-      { ang: -1.05, dist: 24.8, scale: 1.08, chibi: true, pass: false, fall: true, beacon: false },
-      { ang: -0.35, dist: 26.2, scale: 1.0, chibi: false, pass: false, fall: false, beacon: false },
-      { ang: 0.42, dist: 25.8, scale: 1.12, chibi: false, pass: false, fall: true, beacon: false },
-      { ang: 1.18, dist: 26.5, scale: 0.98, chibi: false, pass: true, fall: false, beacon: false },
-      { ang: 2.02, dist: 25.2, scale: 1.1, chibi: false, pass: false, fall: false, beacon: true },
-      { ang: 2.75, dist: 25.8, scale: 1.04, chibi: false, pass: false, fall: false, beacon: false }
+      { ang: -2.45, dist: 29.8, scale: 1.15, chibi: false, pass: true, fall: false, beacon: false },
+      { ang: -1.75, dist: 30.8, scale: 1.28, chibi: true, pass: false, fall: false, beacon: true },
+      { ang: -1.05, dist: 30.0, scale: 1.18, chibi: true, pass: false, fall: true, beacon: false },
+      { ang: -0.35, dist: 31.2, scale: 1.10, chibi: false, pass: false, fall: false, beacon: false },
+      { ang: 0.42, dist: 30.6, scale: 1.20, chibi: false, pass: false, fall: true, beacon: false },
+      { ang: 1.18, dist: 31.0, scale: 1.08, chibi: false, pass: true, fall: false, beacon: false },
+      { ang: 2.02, dist: 30.2, scale: 1.18, chibi: false, pass: false, fall: false, beacon: true },
+      { ang: 2.75, dist: 30.6, scale: 1.12, chibi: false, pass: false, fall: false, beacon: false }
     ];
     innerMountains.forEach(function (m) {
       addMountainCluster(
@@ -689,10 +689,10 @@
       );
     });
 
-    // 外圈遠黛重巒（半徑 35–42，營造水墨千里江山層次）
+    // 外圈遠黛重巒（半徑 39.5–46，營造水墨千里江山層次）
     for (var mi = 0; mi < 16; mi++) {
       var mAng = (mi / 16) * Math.PI * 2 + 0.22;
-      var mDist = 35.5 + (mi % 3) * 3.2;
+      var mDist = 39.5 + (mi % 3) * 3.2;
       var mH = 7.2 + (mi % 4) * 2.4;
       var mW = 6.2 + (mi % 3) * 2.1;
       var mMesh = new THREE.Mesh(new THREE.ConeGeometry(mW, mH, 7), shanshuiFarMat);
@@ -2810,12 +2810,12 @@
       registerShadow(g, island.status !== "fog", true);
     }
 
-    // 外海江心礁石（半徑 ~23.3，與船道 17.2–20.3 及遠山 24.5 皆保持安全間距，絕不穿模）
+    // 外海江心礁石（半徑 25.4，座落山隙之間，與船道 17.4–21.2 留足 >1.5、與內圈山腳留足 >3.2，絕不穿模）
     var seaStacks = [
-      [-20.6, -10.8, 1.15],
-      [21.4, -9.2, 1.3],
-      [19.0, 13.6, 1.0],
-      [-19.0, 13.6, 1.18]
+      [-12.82, -21.93, 1.15],
+      [19.43, -16.36, 1.25],
+      [17.70, 18.22, 1.05],
+      [-18.38, 17.53, 1.15]
     ];
     seaStacks.forEach(function (st, stIdx) {
       var sg = new THREE.Group();
@@ -3251,8 +3251,8 @@
     spawnAnimal("squirrel", "CY", 1.75, 0.48, 2.1);
     spawnAnimal("rabbit", "EP", 2.05, 0.52, 1.1);
     spawnAnimal("rabbit", "QA_SP", 1.85, 0.46, 3.2);
-    spawnAnimal("duck", "EP", 3.9, 0.25, 0.4);
-    spawnAnimal("duck", "MV", 3.65, 0.28, 2.4);
+    spawnAnimal("duck", "EP", 4.55, 0.24, 0.4);
+    spawnAnimal("duck", "MV", 4.25, 0.27, 2.4);
     spawnAnimal("butterfly", "STUDIO", 1.5, 0.9, 0.7);
     spawnAnimal("butterfly", "QA_SP", 1.4, 1.05, 2.2);
 
@@ -3486,14 +3486,14 @@
       return ship;
     }
 
-    // 三條同心零碰撞航道（半徑 17.2 / 18.7 / 20.3，完全避開島嶼邊緣 <= 15.7 與礁石 >= 22.4，同航道雙船相差 180 度絕不互撞）
+    // 三條同心零碰撞航道（半徑 17.4 / 19.2 / 21.2，全 360 度對島嶼 >=1.09、航道間 >=0.50、礁石 >=1.51、遠山 >=2.30 零穿模）
     var fleetSpecs = [
-      { type: "strawboat", mat: shared.paper, radius: 17.2, speed: 0.11, phase: 0.5 },
-      { type: "strawboat", mat: shuSailMat, radius: 17.2, speed: 0.11, phase: 0.5 + Math.PI },
-      { type: "mengchong", mat: shuSailMat, radius: 18.7, speed: -0.095, phase: 1.4 },
-      { type: "mengchong", mat: wuSailMat, radius: 18.7, speed: -0.095, phase: 1.4 + Math.PI },
-      { type: "louchuan", mat: wuSailMat, radius: 20.3, speed: 0.08, phase: 2.2 },
-      { type: "louchuan", mat: weiSailMat, radius: 20.3, speed: 0.08, phase: 2.2 + Math.PI }
+      { type: "strawboat", mat: shared.paper, radius: 17.4, speed: 0.11, phase: 0.5 },
+      { type: "strawboat", mat: shuSailMat, radius: 17.4, speed: 0.11, phase: 0.5 + Math.PI },
+      { type: "mengchong", mat: shuSailMat, radius: 19.2, speed: -0.095, phase: 1.4 },
+      { type: "mengchong", mat: wuSailMat, radius: 19.2, speed: -0.095, phase: 1.4 + Math.PI },
+      { type: "louchuan", mat: wuSailMat, radius: 21.2, speed: 0.08, phase: 2.2 },
+      { type: "louchuan", mat: weiSailMat, radius: 21.2, speed: 0.08, phase: 2.2 + Math.PI }
     ];
     fleetSpecs.forEach(function (fs) {
       var shipMesh = createThreeKingdomsShip(fs.type, fs.mat);
@@ -3557,8 +3557,8 @@
     var koiActors = [];
     var koiMatRed = new THREE.MeshStandardMaterial({ color: 0xe84d2a, roughness: 0.35, flatShading: true });
     var koiAnchors = [
-      { cx: 3.4, cz: 3.6, r: 0.85 },
-      { cx: -6.2, cz: -3.2, r: 0.75 }
+      { cx: 5.1, cz: 4.9, r: 0.72 },
+      { cx: -2.1, cz: -6.9, r: 0.72 }
     ];
     koiAnchors.forEach(function (ka, kIdx) {
       for (var kf = 0; kf < 2; kf++) {
@@ -3578,11 +3578,11 @@
       }
     });
 
-    // 開闊水道躍水金鯉（週期性弧線躍出江面＋白色水花漣漪）
+    // 開闊水道躍水金鯉（週期性弧線躍出江面＋白色水花漣漪，皆經幾何驗證避開島嶼與木橋）
     [
-      { x: -9.8, z: -2.2, rotY: 0.6, phase: 0.2 },
-      { x: 7.4, z: -8.6, rotY: 2.3, phase: 2.1 },
-      { x: -1.8, z: 11.4, rotY: -1.2, phase: 4.3 }
+      { x: 0.2, z: -7.8, rotY: 0.6, phase: 0.2 },
+      { x: 6.5, z: -0.1, rotY: 2.3, phase: 2.1 },
+      { x: -4.7, z: 4.9, rotY: -1.2, phase: 4.3 }
     ].forEach(function (jf) {
       var jfGroup = new THREE.Group();
       jfGroup.position.set(jf.x, -0.22, jf.z);
@@ -3605,6 +3605,64 @@
       scene.add(jfGroup);
       jumpingFish.push({ group: jfGroup, fish: fish, ripple: ripple, rippleMat: rippleMat, phase: jf.phase });
     });
+
+    // ===== v9 江面波光粼粼、季節水面漂浮物（秋紅浮葉／冬日浮冰）=====
+    var waterGlints = [];
+    var glintMat = new THREE.MeshBasicMaterial({ color: 0xfff4d6, transparent: true, opacity: 0.45, depthWrite: false });
+    var glintCount = isMobile ? 24 : 44;
+    for (var gi = 0; gi < glintCount; gi++) {
+      var gAng = (gi / glintCount) * Math.PI * 2 + (gi % 5) * 0.13;
+      var gDist = 6.2 + (gi % 7) * 2.55;
+      var glint = new THREE.Mesh(boxGeo, glintMat);
+      var gw = 0.28 + (gi % 3) * 0.14;
+      glint.scale.set(gw, 0.015, 0.07);
+      glint.position.set(Math.cos(gAng) * gDist, -0.19, Math.sin(gAng) * gDist);
+      glint.rotation.y = gAng + Math.PI / 2;
+      scene.add(glint);
+      waterGlints.push({ mesh: glint, baseScaleX: gw, phase: gi * 0.73 });
+    }
+
+    var winterIceGroup = new THREE.Group();
+    winterIceGroup.visible = false;
+    var iceTopMat = new THREE.MeshStandardMaterial({ color: 0xf4fbff, roughness: 0.55, flatShading: true });
+    var iceSideMat = new THREE.MeshStandardMaterial({ color: 0xb9ddf0, roughness: 0.4, flatShading: true });
+    var winterIceFloes = [];
+    [
+      { x: -1.4, z: -10.5, s: 1.05, rot: 0.4 },
+      { x: 14.2, z: -2.1, s: 1.15, rot: 1.3 },
+      { x: 11.5, z: 9.8, s: 0.95, rot: 2.1 },
+      { x: -14.3, z: -4.2, s: 1.0, rot: 0.9 },
+      { x: 3.4, z: 5.5, s: 0.82, rot: 1.8 }
+    ].forEach(function (fl, fIdx) {
+      var fg = new THREE.Group();
+      fg.position.set(fl.x, -0.18, fl.z);
+      fg.rotation.y = fl.rot;
+      var base = new THREE.Mesh(new THREE.CylinderGeometry(0.75 * fl.s, 0.92 * fl.s, 0.16, 6), iceSideMat);
+      fg.add(base);
+      var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.68 * fl.s, 0.76 * fl.s, 0.07, 6), iceTopMat);
+      cap.position.y = 0.09;
+      fg.add(cap);
+      winterIceGroup.add(fg);
+      winterIceFloes.push({ group: fg, phase: fIdx * 1.3 });
+    });
+    scene.add(winterIceGroup);
+
+    var autumnLeavesGroup = new THREE.Group();
+    autumnLeavesGroup.visible = false;
+    var mapleLeafRed = new THREE.MeshBasicMaterial({ color: 0xd93c26, side: THREE.DoubleSide });
+    var mapleLeafGold = new THREE.MeshBasicMaterial({ color: 0xebb038, side: THREE.DoubleSide });
+    var autumnWaterLeaves = [];
+    for (var ali = 0; ali < 24; ali++) {
+      var alAng = (ali / 24) * Math.PI * 2 + 0.17;
+      var alR = 6.2 + (ali % 4) * 3.1;
+      var leaf = new THREE.Mesh(boxGeo, ali % 2 === 0 ? mapleLeafRed : mapleLeafGold);
+      leaf.scale.set(0.18, 0.015, 0.14);
+      leaf.position.set(Math.cos(alAng) * alR, -0.185, Math.sin(alAng) * alR);
+      leaf.rotation.y = ali * 0.9;
+      autumnLeavesGroup.add(leaf);
+      autumnWaterLeaves.push({ mesh: leaf, ang: alAng, r: alR, speed: 0.04 + (ali % 3) * 0.012, phase: ali * 0.8 });
+    }
+    scene.add(autumnLeavesGroup);
 
     // 山林祥瑞梅花鹿（主島與成語島樹下）
     var deerMat = new THREE.MeshStandardMaterial({ color: 0xc2864d, roughness: 0.8, flatShading: true });
@@ -3813,6 +3871,8 @@
     function setWeatherMode(mode) {
       var valid = mode === "rain" || mode === "sakura" || mode === "snow" ? mode : "clear";
       worldState.weatherMode = valid;
+      winterIceGroup.visible = valid === "snow";
+      autumnLeavesGroup.visible = valid === "sakura";
       if (valid === "clear") {
         weatherPoints.visible = false;
       } else if (valid === "rain") {
@@ -3941,7 +4001,7 @@
       if (ids.length === 2) {
         var pd = pinchDist();
         if (prevPinch > 0) {
-          cam.targetDistance = Math.min(36, Math.max(8.5, cam.targetDistance + (prevPinch - pd) * 0.05));
+          cam.targetDistance = Math.min(40, Math.max(8.5, cam.targetDistance + (prevPinch - pd) * 0.05));
         }
         prevPinch = pd;
         dragDist = 999;
@@ -3976,7 +4036,7 @@
         ev.preventDefault();
         skipIntroCinematic();
         worldState.userInteracted = true;
-        cam.targetDistance = Math.min(36, Math.max(8.5, cam.targetDistance + ev.deltaY * 0.015));
+        cam.targetDistance = Math.min(40, Math.max(8.5, cam.targetDistance + ev.deltaY * 0.015));
       },
       { passive: false }
     );
@@ -4252,6 +4312,27 @@
             jf.rippleMat.opacity = 0;
           }
         });
+
+        // 江面波光與季節水面漂浮物
+        glintMat.opacity = worldState.weatherMode === "rain" ? 0.12 : (0.28 + (1 - nf) * 0.24);
+        glintMat.color.setHex(nf > 0.6 ? 0xcce4ff : (worldState.timeMode === "dusk" ? 0xffcf82 : 0xfff8e6));
+        waterGlints.forEach(function (gl) {
+          var shimmer = 0.45 + Math.max(0, Math.sin(sec * 2.6 + gl.phase)) * 0.85;
+          gl.mesh.scale.x = gl.baseScaleX * shimmer;
+        });
+        if (winterIceGroup.visible) {
+          winterIceFloes.forEach(function (fl) {
+            fl.group.position.y = -0.18 + Math.sin(sec * 1.4 + fl.phase) * 0.035;
+            fl.group.rotation.y += dt * 0.05;
+          });
+        }
+        if (autumnLeavesGroup.visible) {
+          autumnWaterLeaves.forEach(function (al) {
+            var a = al.ang + sec * al.speed;
+            al.mesh.position.set(Math.cos(a) * al.r, -0.185 + Math.sin(sec * 1.8 + al.phase) * 0.02, Math.sin(a) * al.r);
+            al.mesh.rotation.y = a * 2.2;
+          });
+        }
 
         if (weatherPoints.visible) {
           var wp = weatherGeo.attributes.position.array;
