@@ -443,14 +443,148 @@
     oceanMesh.receiveShadow = true;
     scene.add(oceanMesh);
 
-    // 外海遠景青黛山林環圈
+    // ===== v5 三國演義青綠山水遠山、赤壁丹霞峭壁、關隘城樓與江岸瀑布 =====
+    var shanshuiMidMat = new THREE.MeshStandardMaterial({ color: 0x2a6158, roughness: 0.92, flatShading: true });
+    var shanshuiPeakMat = new THREE.MeshStandardMaterial({ color: 0x3b7665, roughness: 0.88, flatShading: true });
+    var shanshuiFarMat = new THREE.MeshStandardMaterial({ color: 0x1e4756, roughness: 0.95, flatShading: true });
+    var chibiCliffMat = new THREE.MeshStandardMaterial({ color: 0x8e3e2d, roughness: 0.9, flatShading: true });
+    var chibiRockMat = new THREE.MeshStandardMaterial({ color: 0x6b2f24, roughness: 0.92, flatShading: true });
+    var mistBandMat = new THREE.MeshBasicMaterial({ color: 0xeef5f7, transparent: true, opacity: 0.24, depthWrite: false });
+    var waterfallMat = new THREE.MeshBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.78 });
+
+    function addMountainCluster(x, z, scale, matMain, matSub, hasWaterfall, hasBeacon, hasPass) {
+      var mg = new THREE.Group();
+      mg.position.set(x, -0.35, z);
+      mg.lookAt(0, -0.35, 0);
+
+      // 主峰（層次青綠山水峰巒）
+      var mainH = 6.2 * scale;
+      var mainPeak = new THREE.Mesh(new THREE.ConeGeometry(4.2 * scale, mainH, 7), matMain);
+      mainPeak.position.set(0, mainH * 0.48, 0);
+      mainPeak.rotation.y = scale * 1.3;
+      mg.add(mainPeak);
+
+      // 左右雙側峰
+      var leftH = 4.4 * scale;
+      var leftPeak = new THREE.Mesh(new THREE.ConeGeometry(3.2 * scale, leftH, 6), matSub);
+      leftPeak.position.set(-2.9 * scale, leftH * 0.45, 0.5 * scale);
+      mg.add(leftPeak);
+
+      var rightH = 3.8 * scale;
+      var rightPeak = new THREE.Mesh(new THREE.ConeGeometry(2.9 * scale, rightH, 6), matSub);
+      rightPeak.position.set(2.8 * scale, rightH * 0.45, 0.4 * scale);
+      mg.add(rightPeak);
+
+      // 山腳礁岩基座與松林剪影
+      var baseRock = new THREE.Mesh(new THREE.CylinderGeometry(4.4 * scale, 5.2 * scale, 1.0 * scale, 8), shared.stoneDark);
+      baseRock.position.set(0, 0.25, 0.2);
+      mg.add(baseRock);
+
+      // 山腰飄渺雲霧帶
+      var mistBand = new THREE.Mesh(new THREE.CylinderGeometry(3.8 * scale, 4.3 * scale, 0.45, 10, 1, true), mistBandMat);
+      mistBand.position.set(0, 1.8 * scale, 0);
+      mg.add(mistBand);
+
+      // 崖上迎客松
+      [[-1.6, 2.2, 0.8], [1.7, 1.9, 0.7], [0.4, 3.0, 0.65]].forEach(function (tp) {
+        var pine = new THREE.Mesh(coneGeo, shared.leafDeep);
+        pine.scale.set(0.95 * tp[2] * scale, 1.45 * tp[2] * scale, 0.95 * tp[2] * scale);
+        pine.position.set(tp[0] * scale, tp[1] * scale, 1.3 * scale);
+        mg.add(pine);
+      });
+
+      if (hasWaterfall) {
+        // 懸崖飛瀑瀉入江面
+        var fall = new THREE.Mesh(boxGeo, waterfallMat);
+        fall.scale.set(0.55 * scale, 3.8 * scale, 0.14);
+        fall.position.set(0.1 * scale, 1.9 * scale, 2.25 * scale);
+        fall.rotation.x = -0.22;
+        mg.add(fall);
+        var splash = new THREE.Mesh(sphereGeo, shared.foam);
+        splash.scale.set(1.3 * scale, 0.42 * scale, 0.9 * scale);
+        splash.position.set(0.1 * scale, 0.22, 2.75 * scale);
+        mg.add(splash);
+        // 臨江飛簷小亭
+        var pavCol = new THREE.Mesh(cylGeo, shared.crimson);
+        pavCol.scale.set(0.55 * scale, 0.75 * scale, 0.55 * scale);
+        pavCol.position.set(-1.35 * scale, 2.55 * scale, 1.65 * scale);
+        mg.add(pavCol);
+        var pavRoof = new THREE.Mesh(coneGeo, shared.roofDark);
+        pavRoof.scale.set(1.25 * scale, 0.65 * scale, 1.25 * scale);
+        pavRoof.position.set(-1.35 * scale, 3.25 * scale, 1.65 * scale);
+        mg.add(pavRoof);
+      }
+
+      if (hasBeacon) {
+        // 赤壁崖頂烽火台＋跳動烈焰
+        var bTower = new THREE.Mesh(boxGeo, shared.stoneDark);
+        bTower.scale.set(0.95 * scale, 1.35 * scale, 0.95 * scale);
+        bTower.position.set(0, mainH * 0.94, 0.1);
+        mg.add(bTower);
+        var bFlame = new THREE.Mesh(coneGeo, shared.flame);
+        bFlame.scale.set(0.85 * scale, 1.25 * scale, 0.85 * scale);
+        bFlame.position.set(0, mainH * 0.94 + 1.15 * scale, 0.1);
+        mg.add(bFlame);
+        flameMeshes.push({ mesh: bFlame, baseScaleY: 1.25 * scale, phase: x * 0.2 });
+      }
+
+      if (hasPass) {
+        // 三國關隘城牆與城樓（虎牢關／劍門關意象）
+        var wallSeg = new THREE.Mesh(boxGeo, shared.stone);
+        wallSeg.scale.set(4.6 * scale, 1.15 * scale, 0.55 * scale);
+        wallSeg.position.set(0, 1.85 * scale, 2.15 * scale);
+        mg.add(wallSeg);
+        var gateHouse = new THREE.Mesh(boxGeo, shared.crimson);
+        gateHouse.scale.set(1.45 * scale, 0.95 * scale, 0.82 * scale);
+        gateHouse.position.set(0, 2.75 * scale, 2.15 * scale);
+        mg.add(gateHouse);
+        var gateRoof = new THREE.Mesh(coneGeo, shared.roofDark);
+        gateRoof.scale.set(2.3 * scale, 0.78 * scale, 1.45 * scale);
+        gateRoof.rotation.y = Math.PI / 4;
+        gateRoof.position.set(0, 3.55 * scale, 2.15 * scale);
+        mg.add(gateRoof);
+        // 城樓紅旗
+        var pFlag = new THREE.Mesh(boxGeo, shared.crimsonBright);
+        pFlag.scale.set(0.65 * scale, 0.36 * scale, 0.05);
+        pFlag.position.set(1.4 * scale, 2.95 * scale, 2.18 * scale);
+        mg.add(pFlag);
+        wavingFlags.push({ mesh: pFlag, baseRotY: 0, phase: z * 0.15 });
+      }
+
+      scene.add(mg);
+    }
+
+    // 內圈青綠山水與赤壁／關隘／瀑布（半徑 24–28，全景一眼可見三國河山）
+    var innerMountains = [
+      { ang: -2.45, dist: 24.5, scale: 1.05, chibi: false, pass: true, fall: false, beacon: false },
+      { ang: -1.75, dist: 25.5, scale: 1.2, chibi: true, pass: false, fall: false, beacon: true },
+      { ang: -1.05, dist: 24.8, scale: 1.08, chibi: true, pass: false, fall: true, beacon: false },
+      { ang: -0.35, dist: 26.2, scale: 1.0, chibi: false, pass: false, fall: false, beacon: false },
+      { ang: 0.42, dist: 25.8, scale: 1.12, chibi: false, pass: false, fall: true, beacon: false },
+      { ang: 1.18, dist: 26.5, scale: 0.98, chibi: false, pass: true, fall: false, beacon: false },
+      { ang: 2.02, dist: 25.2, scale: 1.1, chibi: false, pass: false, fall: false, beacon: true },
+      { ang: 2.75, dist: 25.8, scale: 1.04, chibi: false, pass: false, fall: false, beacon: false }
+    ];
+    innerMountains.forEach(function (m) {
+      addMountainCluster(
+        Math.cos(m.ang) * m.dist,
+        Math.sin(m.ang) * m.dist,
+        m.scale,
+        m.chibi ? chibiCliffMat : shanshuiMidMat,
+        m.chibi ? chibiRockMat : shanshuiPeakMat,
+        m.fall,
+        m.beacon,
+        m.pass
+      );
+    });
+
+    // 外圈遠黛重巒（半徑 35–42，營造水墨千里江山層次）
     for (var mi = 0; mi < 16; mi++) {
-      var mAng = (mi / 16) * Math.PI * 2 + 0.18;
-      var mDist = 37 + (mi % 3) * 3.5;
-      var mH = 4.5 + (mi % 4) * 1.9;
-      var mW = 5.5 + (mi % 3) * 1.8;
-      var mGeo = new THREE.ConeGeometry(mW, mH, 6);
-      var mMesh = new THREE.Mesh(mGeo, shared.farMtn);
+      var mAng = (mi / 16) * Math.PI * 2 + 0.22;
+      var mDist = 35.5 + (mi % 3) * 3.2;
+      var mH = 7.2 + (mi % 4) * 2.4;
+      var mW = 6.2 + (mi % 3) * 2.1;
+      var mMesh = new THREE.Mesh(new THREE.ConeGeometry(mW, mH, 7), shanshuiFarMat);
       mMesh.position.set(Math.cos(mAng) * mDist, mH * 0.42 - 0.5, Math.sin(mAng) * mDist);
       mMesh.rotation.y = mi * 0.7;
       scene.add(mMesh);
@@ -1831,24 +1965,59 @@
       });
     }
 
-    // 外海迷你礁石小嶼＋夜晚漂浮水燈
+    // 外海江心礁石、迎客古松、江防木樁水寨＋夜晚漂浮水燈與孔明燈
     var seaStacks = [
-      [-15.5, -7.2, 1.1],
-      [15.2, -3.5, 1.25],
-      [13.4, 9.8, 0.95],
-      [-13.8, 10.6, 1.15]
+      [-15.5, -7.2, 1.15],
+      [15.2, -3.5, 1.3],
+      [13.4, 9.8, 1.0],
+      [-13.8, 10.6, 1.18]
     ];
-    seaStacks.forEach(function (st) {
+    seaStacks.forEach(function (st, stIdx) {
       var sg = new THREE.Group();
-      sg.position.set(st[0], -0.15, st[1]);
-      var rock = new THREE.Mesh(coneGeo, shared.stoneDark);
-      rock.scale.set(st[2] * 1.4, st[2] * 1.2, st[2] * 1.3);
-      rock.position.y = st[2] * 0.45;
+      sg.position.set(st[0], -0.18, st[1]);
+      var rock = new THREE.Mesh(coneGeo, stIdx === 0 || stIdx === 1 ? chibiRockMat : shared.stoneDark);
+      rock.scale.set(st[2] * 1.5, st[2] * 1.35, st[2] * 1.35);
+      rock.position.y = st[2] * 0.5;
       sg.add(rock);
-      addPineTree(sg, 0.15, 0.1, 0.55 * st[2], shared.leafDeep);
+      var sideRock = new THREE.Mesh(coneGeo, shared.stoneDark);
+      sideRock.scale.set(st[2] * 0.9, st[2] * 0.7, st[2] * 0.85);
+      sideRock.position.set(-0.55 * st[2], st[2] * 0.25, 0.45 * st[2]);
+      sg.add(sideRock);
+      addPineTree(sg, 0.12, 0.08, 0.62 * st[2], shared.leafDeep);
+      // 礁石白浪底座
+      var foamBase = new THREE.Mesh(new THREE.RingGeometry(st[2] * 0.65, st[2] * 1.05, 10), shared.foam);
+      foamBase.rotation.x = -Math.PI / 2;
+      foamBase.position.y = 0.04;
+      sg.add(foamBase);
+      // 江防木樁水寨（兩根連繩尖樁）
+      [-0.95, -1.35].forEach(function (px) {
+        var stake = new THREE.Mesh(cylGeo, shared.woodDark);
+        stake.scale.set(0.08, 0.68, 0.08);
+        stake.position.set(px * st[2], 0.22, 0.25);
+        sg.add(stake);
+      });
       registerShadow(sg, true, true);
       scene.add(sg);
     });
+
+    // 夜晚緩緩升起的孔明燈（天燈）
+    var kongmingMat = new THREE.MeshStandardMaterial({
+      color: 0xffc86b,
+      emissive: 0xff8c24,
+      emissiveIntensity: 0.95,
+      transparent: true,
+      opacity: 0.85
+    });
+    for (var km = 0; km < 7; km++) {
+      var kAng = (km / 7) * Math.PI * 2 + 0.35;
+      var kDist = 14.5 + (km % 3) * 3.8;
+      var kmLantern = new THREE.Mesh(cylGeo, kongmingMat);
+      kmLantern.scale.set(0.24, 0.34, 0.24);
+      kmLantern.position.set(Math.cos(kAng) * kDist, 2.2 + (km % 3) * 1.5, Math.sin(kAng) * kDist);
+      scene.add(kmLantern);
+      nightBulbGlowList.push(kmLantern);
+      floatingProps.push({ mesh: kmLantern, baseY: 3.4 + (km % 3) * 1.4, amp: 0.85, speed: 0.45, phase: km * 1.1 });
+    }
 
     for (var wl = 0; wl < 8; wl++) {
       var wa = (wl / 8) * Math.PI * 2 + 0.4;
@@ -2200,42 +2369,199 @@
     spawnAnimal("butterfly", "STUDIO", 1.5, 0.9, 0.7);
     spawnAnimal("butterfly", "QA_SP", 1.4, 1.05, 2.2);
 
-    // 外海航行帆船（3 艘）
+    // ===== v5 三國長江戰艦艦隊（樓船旗艦、艨艟戰艦、草船借箭輕舟） =====
     var sailboats = [];
-    for (var sbi = 0; sbi < 3; sbi++) {
-      var sbGroup = new THREE.Group();
-      var hull = new THREE.Mesh(boxGeo, shared.wood);
-      hull.scale.set(0.55, 0.24, 1.15);
-      sbGroup.add(hull);
-      var mast = new THREE.Mesh(cylGeo, shared.woodDark);
-      mast.scale.set(0.06, 1.25, 0.06);
-      mast.position.y = 0.65;
-      sbGroup.add(mast);
-      var sail = new THREE.Mesh(coneGeo, sbi === 0 ? shared.crimsonBright : shared.paper);
-      sail.scale.set(0.75, 1.05, 0.14);
-      sail.position.set(0, 0.72, 0.08);
-      sbGroup.add(sail);
-      registerShadow(sbGroup, true, false);
-      scene.add(sbGroup);
-      sailboats.push({ mesh: sbGroup, radius: 17 + sbi * 2.5, speed: 0.14 + sbi * 0.03, phase: sbi * 2.1 });
+    var weiSailMat = new THREE.MeshStandardMaterial({ color: 0x264872, roughness: 0.65, flatShading: true });
+    var shuSailMat = new THREE.MeshStandardMaterial({ color: 0x2f754d, roughness: 0.65, flatShading: true });
+    var wuSailMat = new THREE.MeshStandardMaterial({ color: 0xb83025, roughness: 0.65, flatShading: true });
+    var strawMat = new THREE.MeshStandardMaterial({ color: 0xe6c15c, roughness: 0.9, flatShading: true });
+
+    function createChineseSail(width, height, mat) {
+      var sg = new THREE.Group();
+      var cloth = new THREE.Mesh(boxGeo, mat);
+      cloth.scale.set(width, height, 0.05);
+      sg.add(cloth);
+      // 橫向竹骨帆筋（中式硬帆特色）
+      for (var bi = -1; bi <= 1; bi++) {
+        var batten = new THREE.Mesh(cylGeo, shared.woodDark);
+        batten.rotation.z = Math.PI / 2;
+        batten.scale.set(0.03, width * 1.06, 0.03);
+        batten.position.y = bi * (height * 0.28);
+        sg.add(batten);
+      }
+      return sg;
     }
 
-    // 天空高處雲朵（位於半徑 18–29，不遮擋主鏡頭）
+    function createThreeKingdomsShip(type, sailMat) {
+      var ship = new THREE.Group();
+      if (type === "louchuan") {
+        // 雙層樓船旗艦：翹首翹尾深木船身＋龍首金飾＋兩側盾牌＋雙層紅樓＋前後中式硬帆＋燈籠
+        var hull = new THREE.Mesh(boxGeo, shared.woodDark);
+        hull.scale.set(0.95, 0.34, 2.35);
+        hull.position.y = 0.12;
+        ship.add(hull);
+        var prow = new THREE.Mesh(coneGeo, shared.wood);
+        prow.scale.set(0.86, 0.85, 0.86);
+        prow.rotation.x = Math.PI / 2;
+        prow.position.set(0, 0.22, 1.48);
+        ship.add(prow);
+        var dragonHead = new THREE.Mesh(sphereGeo, shared.gold);
+        dragonHead.scale.set(0.24, 0.28, 0.34);
+        dragonHead.position.set(0, 0.44, 1.72);
+        ship.add(dragonHead);
+        // 兩側朱紅金邊戰盾
+        [-0.5, 0.5].forEach(function (sx) {
+          for (var si = -2; si <= 2; si++) {
+            var shield = new THREE.Mesh(boxGeo, shared.crimson);
+            shield.scale.set(0.06, 0.22, 0.22);
+            shield.position.set(sx, 0.36, si * 0.36);
+            ship.add(shield);
+          }
+        });
+        // 雙層船樓＋飛簷瓦頂＋暖光艙窗
+        var deck1 = new THREE.Mesh(boxGeo, shared.crimson);
+        deck1.scale.set(0.76, 0.46, 1.25);
+        deck1.position.set(0, 0.5, -0.1);
+        ship.add(deck1);
+        var deckWin = new THREE.Mesh(boxGeo, shared.lampBulb);
+        deckWin.scale.set(0.8, 0.14, 0.86);
+        deckWin.position.set(0, 0.52, -0.1);
+        ship.add(deckWin);
+        nightBulbGlowList.push(deckWin);
+        var roof1 = new THREE.Mesh(boxGeo, shared.roofDark);
+        roof1.scale.set(0.98, 0.12, 1.45);
+        roof1.position.set(0, 0.78, -0.1);
+        ship.add(roof1);
+        var deck2 = new THREE.Mesh(boxGeo, shared.wood);
+        deck2.scale.set(0.54, 0.38, 0.78);
+        deck2.position.set(0, 1.02, -0.18);
+        ship.add(deck2);
+        var roof2 = new THREE.Mesh(coneGeo, shared.roofDark);
+        roof2.scale.set(1.08, 0.38, 1.25);
+        roof2.rotation.y = Math.PI / 4;
+        roof2.position.set(0, 1.38, -0.18);
+        ship.add(roof2);
+        // 主桅＋中式硬帆＋桅頂飄動長旌旗
+        var mast = new THREE.Mesh(cylGeo, shared.woodDark);
+        mast.scale.set(0.06, 2.25, 0.06);
+        mast.position.set(0, 1.25, 0.55);
+        ship.add(mast);
+        var mainSail = createChineseSail(1.18, 1.15, sailMat);
+        mainSail.position.set(0, 1.48, 0.58);
+        ship.add(mainSail);
+        var topFlag = new THREE.Mesh(boxGeo, shared.gold);
+        topFlag.scale.set(0.45, 0.2, 0.03);
+        topFlag.position.set(0.24, 2.28, 0.55);
+        ship.add(topFlag);
+        wavingFlags.push({ mesh: topFlag, baseRotY: 0, phase: 0.6 });
+        // 船首與船尾暖光航行燈籠
+        [1.35, -1.18].forEach(function (lz) {
+          var shipLant = new THREE.Mesh(sphereGeo, shared.lanternRed);
+          shipLant.scale.set(0.16, 0.2, 0.16);
+          shipLant.position.set(0, 0.52, lz);
+          ship.add(shipLant);
+          redLanternGlowList.push(shipLant);
+        });
+      } else if (type === "mengchong") {
+        // 艨艟快戰艦：窄長銳利船身＋遮箭斜棚＋兩側雙排划槳＋中式戰帆
+        var mHull = new THREE.Mesh(boxGeo, shared.wood);
+        mHull.scale.set(0.64, 0.26, 1.85);
+        mHull.position.y = 0.08;
+        ship.add(mHull);
+        var mCanopy = new THREE.Mesh(coneGeo, shared.woodDark);
+        mCanopy.scale.set(0.88, 0.45, 1.65);
+        mCanopy.position.set(0, 0.4, -0.05);
+        ship.add(mCanopy);
+        [-0.44, 0.44].forEach(function (ox) {
+          for (var oi = -1; oi <= 1; oi++) {
+            var oar = new THREE.Mesh(boxGeo, shared.wood);
+            oar.scale.set(0.42, 0.04, 0.06);
+            oar.rotation.z = ox < 0 ? 0.35 : -0.35;
+            oar.position.set(ox, 0.1, oi * 0.42);
+            ship.add(oar);
+          }
+        });
+        var mMast = new THREE.Mesh(cylGeo, shared.woodDark);
+        mMast.scale.set(0.05, 1.68, 0.05);
+        mMast.position.set(0, 0.95, 0.25);
+        ship.add(mMast);
+        var mSail = createChineseSail(0.88, 0.9, sailMat);
+        mSail.position.set(0, 1.15, 0.28);
+        ship.add(mSail);
+        var mLant = new THREE.Mesh(sphereGeo, shared.lampBulb);
+        mLant.scale.set(0.14, 0.16, 0.14);
+        mLant.position.set(0, 0.42, 0.92);
+        ship.add(mLant);
+        nightBulbGlowList.push(mLant);
+      } else {
+        // 草船借箭輕舟：烏篷木舟＋兩排金黃稻草束＋船頭漁火
+        var sHull = new THREE.Mesh(boxGeo, shared.wood);
+        sHull.scale.set(0.56, 0.22, 1.48);
+        sHull.position.y = 0.08;
+        ship.add(sHull);
+        [-0.18, 0.18].forEach(function (bx) {
+          for (var bi = -1; bi <= 1; bi++) {
+            var straw = new THREE.Mesh(cylGeo, strawMat);
+            straw.scale.set(0.16, 0.36, 0.16);
+            straw.position.set(bx, 0.34, bi * 0.34);
+            ship.add(straw);
+          }
+        });
+        var sMast = new THREE.Mesh(cylGeo, shared.woodDark);
+        sMast.scale.set(0.04, 1.22, 0.04);
+        sMast.position.set(0, 0.72, 0.12);
+        ship.add(sMast);
+        var sSail = createChineseSail(0.68, 0.68, sailMat);
+        sSail.position.set(0, 0.88, 0.14);
+        ship.add(sSail);
+        var sLant = new THREE.Mesh(sphereGeo, shared.lampBulb);
+        sLant.scale.set(0.15, 0.16, 0.15);
+        sLant.position.set(0, 0.38, 0.72);
+        ship.add(sLant);
+        nightBulbGlowList.push(sLant);
+      }
+
+      // 船尾白色 V 字尾波
+      var wake = new THREE.Mesh(coneGeo, shared.foam);
+      wake.scale.set(0.75, 1.15, 0.04);
+      wake.rotation.x = Math.PI / 2;
+      wake.position.set(0, 0.02, -1.55);
+      ship.add(wake);
+
+      registerShadow(ship, true, false);
+      return ship;
+    }
+
+    var fleetSpecs = [
+      { type: "louchuan", mat: wuSailMat, radius: 17.5, speed: 0.11, phase: 0.5 },
+      { type: "louchuan", mat: weiSailMat, radius: 19.6, speed: -0.095, phase: 3.4 },
+      { type: "mengchong", mat: shuSailMat, radius: 15.2, speed: 0.15, phase: 1.9 },
+      { type: "mengchong", mat: wuSailMat, radius: 16.4, speed: 0.14, phase: 4.8 },
+      { type: "strawboat", mat: shared.paper, radius: 14.2, speed: 0.125, phase: 2.6 },
+      { type: "strawboat", mat: shuSailMat, radius: 15.8, speed: -0.13, phase: 5.5 }
+    ];
+    fleetSpecs.forEach(function (fs) {
+      var shipMesh = createThreeKingdomsShip(fs.type, fs.mat);
+      scene.add(shipMesh);
+      sailboats.push({ mesh: shipMesh, radius: fs.radius, speed: fs.speed, phase: fs.phase });
+    });
+
+    // 天空高處雲朵（位於半徑 29–39、高度 14.5 以上，優雅漂浮於遠山之上不擋鏡頭）
     var clouds = [];
     for (var ci = 0; ci < 10; ci++) {
       var cGroup = new THREE.Group();
       for (var cp = 0; cp < 4; cp++) {
         var puff = new THREE.Mesh(sphereGeo, shared.cloud);
-        var ps = cp === 1 ? 1.45 : 1.05;
-        puff.scale.set(ps * 1.4, ps * 0.75, ps * 1.1);
-        puff.position.set((cp - 1.5) * 0.75, (cp % 2) * 0.22, ((cp * 3) % 2) * 0.28);
+        var ps = cp === 1 ? 1.05 : 0.78;
+        puff.scale.set(ps * 1.4, ps * 0.72, ps * 1.1);
+        puff.position.set((cp - 1.5) * 0.58, (cp % 2) * 0.18, ((cp * 3) % 2) * 0.22);
         cGroup.add(puff);
       }
       var cAngle = (ci / 10) * Math.PI * 2;
-      var cDist = 20 + (ci % 3) * 4.5;
-      cGroup.position.set(Math.cos(cAngle) * cDist, 9.5 + (ci % 3) * 1.8, Math.sin(cAngle) * cDist);
+      var cDist = 29 + (ci % 3) * 4.5;
+      cGroup.position.set(Math.cos(cAngle) * cDist, 14.5 + (ci % 3) * 2.2, Math.sin(cAngle) * cDist);
       scene.add(cGroup);
-      clouds.push({ mesh: cGroup, dist: cDist, angle: cAngle, y: cGroup.position.y, speed: 0.025 + (ci % 3) * 0.008 });
+      clouds.push({ mesh: cGroup, dist: cDist, angle: cAngle, y: cGroup.position.y, speed: 0.022 + (ci % 3) * 0.006 });
     }
 
     // 白天 V 字飛鳥群（夜晚自動隱藏）
@@ -2589,6 +2915,7 @@
         b.mat.opacity = nf * 0.34;
         if (!rm) b.pivot.rotation.y = sec * 1.15;
       });
+      kongmingMat.opacity = 0.16 + nf * 0.8;
       stageBeams.forEach(function (sbm) {
         sbm.opacity = 0.06 + nf * 0.24;
       });
@@ -2674,8 +3001,8 @@
         sailboats.forEach(function (sb) {
           var a = sec * sb.speed + sb.phase;
           sb.mesh.position.set(Math.cos(a) * sb.radius, -0.1 + Math.sin(sec * 2 + sb.phase) * 0.05, Math.sin(a) * sb.radius);
-          sb.mesh.rotation.y = -a;
-          sb.mesh.rotation.z = Math.sin(sec * 2.4 + sb.phase) * 0.07;
+          sb.mesh.rotation.y = sb.speed >= 0 ? -a : -a + Math.PI;
+          sb.mesh.rotation.z = Math.sin(sec * 2.4 + sb.phase) * 0.06;
         });
 
         clouds.forEach(function (cl) {
