@@ -902,3 +902,29 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## QA02 聽眾問答番外篇②
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「三國老百姓一天只吃兩餐，沒有辣椒番茄，還會用楊枝和鹽茶漱口潔牙」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=sanguo-food-brush
+🔍 「關羽拿八十二斤『青龍偃月刀』、呂布使雙耳『方天畫戟』上戰場」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=guanyu-qinglongdao
+📖 成語「羽扇綸巾」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=yushanguanjin
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「三國老百姓一天只吃兩餐，沒有辣椒番茄，還會用楊枝和鹽茶漱口潔牙」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=sanguo-food-brush
+🔍 「關羽拿八十二斤『青龍偃月刀』、呂布使雙耳『方天畫戟』上戰場」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=guanyu-qinglongdao
+📖 成語「羽扇綸巾」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=yushanguanjin
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+

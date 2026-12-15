@@ -30,6 +30,16 @@ const EPISODES = [
     related: { people: ["liubei", "zhugeliang"], idioms: [], stories: ["dingjunshan"] }
   },
   {
+    code: "QA02", type: "sp", label: "聽眾問答", status: "published", person: "",
+    title: "聽眾問答番外篇②",
+    question: "關羽其實不用青龍偃月刀？貂蟬正史不存在？三國聽眾最想問的 5 大真相！",
+    lesson: "歷史不只是課本上背起來的標準答案，當你敢多問一句『為什麼』、把正史跟故事攤開比一比，每一件生活小事都會變成打開世界的大鑰匙！",
+    desc: "QA02 聽眾問答第二集！小喬從官網點播台精選五道最高人氣問題一次問清楚：三國人每天吃幾餐、怎麼刷牙？關羽青龍偃月刀與呂布方天畫戟真的存在嗎？貂蟬正史有名字嗎？羽扇綸巾寫的是周瑜還是諸葛亮？赤壁之戰功勞算誰的？",
+    date: "2026-12-15", length: "22:16",
+    youtube: "4j2Xpl2GuOs", spotify: "5xOGDHy8z0JugZDgLO3V3z",
+    related: { people: ["guanyu", "lvbu", "zhouyu", "zhugeliang", "lusu", "xiaoqiao"], idioms: ["yushanguanjin"], stories: ["sanguo-food-brush", "guanyu-qinglongdao", "diaochan-zhenjia", "yushan-guanjin", "tongque-erqiao", "chibi"] }
+  },
+  {
     code: "TK01", type: "sp", status: "published", person: "",
     title: "三國黑科技①",
     question: "沒有電的年代竟然有全自動水車與連發弩？揭開《三國志》記載的四大古代黑科技！",
@@ -860,6 +870,13 @@ const IDIOMS = [
     story: "「阿斗」是劉禪的小名。後世常把他說成只會吃喝玩樂的亡國之君，但其實他 17 歲繼位後全心信任諸葛亮，諸葛亮過世後又獨自撐了 29 年，合計在位 41 年，是三國在位最久的皇帝，最後還在洛陽平安善終。",
     example: "別還沒試過就把人叫成「扶不起的阿斗」，每個人都有自己適合的節奏。",
     people: ["liushan", "zhugeliang"], episode: "EP13"
+  },
+  {
+    id: "yushanguanjin", word: "羽扇綸巾", sourceType: "other", source: "北宋蘇軾〈念奴嬌・赤壁懷古〉",
+    meaning: "手拿羽毛扇、頭戴青絲帶頭巾，形容從容瀟灑、胸有成竹的儒將風度。",
+    story: "很多人一看到羽毛扇就以為在寫諸葛亮，但蘇軾〈念奴嬌・赤壁懷古〉寫的是「遙想公瑾當年，小喬初嫁了，雄姿英發。羽扇綸巾，談笑間、檣櫓灰飛煙滅」，主詞從頭到尾都是赤壁主帥周瑜！後來戲曲把羽扇綸巾借成諸葛亮的招牌造型，才常讓人認錯。",
+    example: "面對突發狀況時，他依然像羽扇綸巾的軍師一樣冷靜，很快幫大家穩住陣腳。",
+    people: ["zhouyu", "zhugeliang"], episode: "QA02"
   }
 ];
 
@@ -1017,7 +1034,15 @@ const STORIES = [
   { id: "shuipai-hanji", title: "三國時代已經有水力驅動風箱的高效煉鐵法『水排』，效益增為三倍", verdict: "true", people: [], episode: "TK01", claimLabel: "正史記載",
     novel: "古人打鐵只能靠人工一推一拉打風箱，三國時代不可能已經大量使用水力工業機械。", history: "是真的！《後漢書・杜詩傳》記載東漢杜詩始創水排鼓風冶鐵，《三國志・魏書・韓暨傳》更記載曹魏韓暨改以水排冶鐵，使效率「三倍於前」；至於其內部具體的曲軸連桿機構設計，則為後世工程推測。" },
   { id: "kongmingdeng-zhenjia", title: "諸葛亮發明『孔明燈』用來傳遞戰場軍情，正史《三國志》有明確記載", verdict: "fiction", verdictText: "正史未載", people: ["zhugeliang"], episode: "TK01", claimLabel: "民間傳說",
-    novel: "大家都聽說諸葛亮（孔明）被困時製作熱氣球天燈「孔明燈」求援或傳遞軍事訊號。", history: "《三國志・諸葛亮傳》等正史完全沒有記載「孔明燈」，這屬於後世民間傳說附會；不過三國時期確實已使用蔡倫改良後的紙張，從長沙走馬樓吳簡與敦煌漢晉紙張實物可見當時正處於竹簡、木牘、絲帛與紙張並用的過渡時代。" }
+    novel: "大家都聽說諸葛亮（孔明）被困時製作熱氣球天燈「孔明燈」求援或傳遞軍事訊號。", history: "《三國志・諸葛亮傳》等正史完全沒有記載「孔明燈」，這屬於後世民間傳說附會；不過三國時期確實已使用蔡倫改良後的紙張，從長沙走馬樓吳簡與敦煌漢晉紙張實物可見當時正處於竹簡、木牘、絲帛與紙張並用的過渡時代。" },
+  { id: "sanguo-food-brush", title: "三國老百姓一天只吃兩餐，沒有辣椒番茄，還會用楊枝和鹽茶漱口潔牙", verdict: "true", people: [], episode: "QA02", claimLabel: "生活史實",
+    novel: "古裝劇裡三國英雄常常大口吃辣火鍋、番茄炒蛋，一天吃三餐，大家也好奇那時候沒有牙刷怎麼清潔牙齒。", history: "漢末三國百姓多是一日兩餐（上午「朝食」與下午「餔食」），主食為粟、麥餅、稻米與豆蔬魚肉；辣椒、番茄、馬鈴薯、地瓜、玉米、花生都要到明朝才從美洲傳入。潔牙方面，古禮記載「盥漱」，當時會用淡鹽水、溫茶湯漱口並以小楊枝剔牙（東吳古墓也出土過金牙籤）；把楊枝咬軟當牙刷的「楊枝揩齒法」則是唐朝以後才流行。" },
+  { id: "guanyu-qinglongdao", title: "關羽拿八十二斤『青龍偃月刀』、呂布使雙耳『方天畫戟』上戰場", verdict: "fiction", verdictText: "宋元明才定型", people: ["guanyu", "lvbu", "zhangfei"], episode: "QA02",
+    novel: "《三國演義》裡關羽揮舞八十二斤青龍偃月刀、呂布手持雙耳方天畫戟、張飛挺著丈八蛇矛，威風凜凜。", history: "正史《三國志・關羽傳》寫關羽白馬斬顏良是「策馬刺良於萬眾之中」，關鍵動詞是「刺」而非「劈」。漢末三國騎兵實戰主流兵器是長矛（矟）、戟、弓弩與筆直單刃的環首鐵刀；重柄青龍偃月刀與繁複的雙耳方天畫戟，都是宋元明以降兵器演變與小說戲曲融合後的藝術形象。" },
+  { id: "diaochan-zhenjia", title: "四大美女『貂蟬』在正史《三國志》裡其實沒有名字", verdict: "adapted", verdictText: "原型為無名侍婢，貂蟬原指帽飾", people: ["lvbu"], episode: "QA02", claimLabel: "常見說法",
+    novel: "司徒王允派義女「貂蟬」施展美人連環計，成功挑撥董卓與呂布反目成仇。", history: "《三國志・呂布傳》只記載呂布「與卓侍婢私通」，擔心被董卓發現而心生不安，全文沒有寫這位女子的姓名。「貂蟬」原本是漢代高官帽子上的貂尾與蟬形裝飾，後來才被戲曲與《三國演義》借來替這位侍婢取名並編出連環計。" },
+  { id: "yushan-guanjin", title: "蘇軾名句『羽扇綸巾』寫的是諸葛亮拿著羽毛扇指揮赤壁之戰", verdict: "fiction", verdictText: "主詞是周瑜喔", people: ["zhouyu", "zhugeliang", "xiaoqiao"], episode: "QA02", claimLabel: "課本常見誤會",
+    novel: "看到「羽扇綸巾，談笑間、檣櫓灰飛煙滅」，很多人因為戲劇印象，以為拿羽毛扇的一定是諸葛亮。", history: "蘇軾〈念奴嬌・赤壁懷古〉前一句寫的是「遙想公瑾當年，小喬初嫁了，雄姿英發。羽扇綸巾……」，主詞從頭到尾都是周瑜（字公瑾）！後世戲曲把羽扇綸巾變成諸葛亮的招牌造型，才常讓大家在考卷上把主角認錯。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -1053,12 +1078,12 @@ const TOPICS = [
   { id: "t-sb01", type: "故事", title: "孫子兵法 SB01：始計篇與作戰篇，開打前先學會按計算機", status: "aired", episode: "SB01" },
   { id: "t-qa01", type: "生活", title: "聽眾問答 QA01：軍營廁所、赤兔馬食量、盔甲多重", status: "aired", episode: "QA01" },
   { id: "t-caocao", type: "人物", title: "曹操坐上來賓椅：主持人反轉大審問", status: "aired", episode: "EP10" },
-  { id: "t-food", type: "生活", title: "三國人每天吃什麼？有沒有刷牙？", status: "collecting" },
-  { id: "t-diaochan", type: "故事", title: "貂蟬到底存不存在？", status: "collecting" },
-  { id: "t-chibi-who", type: "故事", title: "赤壁之戰到底誰的功勞最大？", status: "collecting" },
-  { id: "t-poem", type: "詩詞", title: "課本裡的三國詩詞：杜牧、蘇軾寫的是真的嗎？", status: "collecting" },
+  { id: "t-food", type: "生活", title: "三國人每天吃什麼？有沒有刷牙？", status: "aired", episode: "QA02" },
+  { id: "t-diaochan", type: "故事", title: "貂蟬到底存不存在？", status: "aired", episode: "QA02" },
+  { id: "t-chibi-who", type: "故事", title: "赤壁之戰到底誰的功勞最大？", status: "aired", episode: "QA02" },
+  { id: "t-poem", type: "詩詞", title: "課本裡的三國詩詞：杜牧、蘇軾寫的是真的嗎？", status: "aired", episode: "QA02" },
   { id: "t-idiom2", type: "成語", title: "成語第二彈：刮目相看、如魚得水、司馬昭之心", status: "collecting" },
-  { id: "t-weapon", type: "生活", title: "青龍偃月刀、方天畫戟，三國真的有這些兵器嗎？", status: "collecting" },
+  { id: "t-weapon", type: "生活", title: "青龍偃月刀、方天畫戟，三國真的有這些兵器嗎？", status: "aired", episode: "QA02" },
   { id: "t-kongcheng", type: "故事", title: "空城計到底有沒有發生？", status: "aired", episode: "EP08" },
   { id: "t-caochuan", type: "故事", title: "草船借箭是誰的點子？", status: "aired", episode: "EP03" },
   { id: "t-sp01", type: "成語", title: "望梅止渴、樂不思蜀背後的故事", status: "aired", episode: "SP01" },
