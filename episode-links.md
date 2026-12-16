@@ -928,3 +928,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## 「隆中慢時光」諸葛亮・黃月英 合唱曲 MV
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「諸葛亮手搖白羽扇，其實是妻子黃月英親手送的定情禮物」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=zhugeliang-yushan
+🔍 「黃承彥主動把『黃頭黑色，而才堪配』的女兒嫁給諸葛亮」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=huang-caikanpei
+📖 成語「三顧茅廬」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=sangu
+🏮 官網首頁 → https://sanguo-dont-act.pages.dev/?from=yt
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「諸葛亮手搖白羽扇，其實是妻子黃月英親手送的定情禮物」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=zhugeliang-yushan
+🔍 「黃承彥主動把『黃頭黑色，而才堪配』的女兒嫁給諸葛亮」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=huang-caikanpei
+📖 成語「三顧茅廬」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=sangu
+🏮 官網首頁 → https://sanguo-dont-act.pages.dev/?from=spotify
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+

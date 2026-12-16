@@ -30,6 +30,16 @@ const EPISODES = [
     related: { people: ["liubei", "zhugeliang"], idioms: [], stories: ["dingjunshan"] }
   },
   {
+    code: "MV06", type: "mv", label: "合唱曲 MV", status: "published", person: "huangyueying",
+    title: "「隆中慢時光」諸葛亮・黃月英 合唱曲 MV",
+    question: "不用什麼轟轟烈烈的舞台，只要兩個人並肩坐在這片竹海。",
+    lesson: "",
+    desc: "諸葛亮與黃月英合唱曲《隆中慢時光》！在《三顧茅廬》響起敲門聲之前，隆中竹林的清晨茶香、木牛流馬的靈感笑聲，以及那把親手送出的白羽扇，都是彼此最溫柔的日常。正史《三國志》記載黃承彥主動提親，所謂「阿醜」其實只是外人的嫉妒綽號——真正閃閃發光的頭腦與互相理解的真心，才是一輩子最可愛的默契！",
+    date: "2026-12-16", length: "4:08",
+    youtube: "hOnWL51i77k", spotify: "",
+    related: { people: ["zhugeliang", "huangyueying"], idioms: ["sangu"], stories: ["zhugeliang-yushan", "huang-caikanpei", "muniu-liuma", "huangyueying-name", "sangu"] }
+  },
+  {
     code: "QA02", type: "sp", label: "聽眾問答", status: "published", person: "",
     title: "聽眾問答番外篇②",
     question: "關羽其實不用青龍偃月刀？貂蟬正史不存在？三國聽眾最想問的 5 大真相！",
@@ -1042,7 +1052,9 @@ const STORIES = [
   { id: "diaochan-zhenjia", title: "四大美女『貂蟬』在正史《三國志》裡其實沒有名字", verdict: "adapted", verdictText: "原型為無名侍婢，貂蟬原指帽飾", people: ["lvbu"], episode: "QA02", claimLabel: "常見說法",
     novel: "司徒王允派義女「貂蟬」施展美人連環計，成功挑撥董卓與呂布反目成仇。", history: "《三國志・呂布傳》只記載呂布「與卓侍婢私通」，擔心被董卓發現而心生不安，全文沒有寫這位女子的姓名。「貂蟬」原本是漢代高官帽子上的貂尾與蟬形裝飾，後來才被戲曲與《三國演義》借來替這位侍婢取名並編出連環計。" },
   { id: "yushan-guanjin", title: "蘇軾名句『羽扇綸巾』寫的是諸葛亮拿著羽毛扇指揮赤壁之戰", verdict: "fiction", verdictText: "主詞是周瑜喔", people: ["zhouyu", "zhugeliang", "xiaoqiao"], episode: "QA02", claimLabel: "課本常見誤會",
-    novel: "看到「羽扇綸巾，談笑間、檣櫓灰飛煙滅」，很多人因為戲劇印象，以為拿羽毛扇的一定是諸葛亮。", history: "蘇軾〈念奴嬌・赤壁懷古〉前一句寫的是「遙想公瑾當年，小喬初嫁了，雄姿英發。羽扇綸巾……」，主詞從頭到尾都是周瑜（字公瑾）！後世戲曲把羽扇綸巾變成諸葛亮的招牌造型，才常讓大家在考卷上把主角認錯。" }
+    novel: "看到「羽扇綸巾，談笑間、檣櫓灰飛煙滅」，很多人因為戲劇印象，以為拿羽毛扇的一定是諸葛亮。", history: "蘇軾〈念奴嬌・赤壁懷古〉前一句寫的是「遙想公瑾當年，小喬初嫁了，雄姿英發。羽扇綸巾……」，主詞從頭到尾都是周瑜（字公瑾）！後世戲曲把羽扇綸巾變成諸葛亮的招牌造型，才常讓大家在考卷上把主角認錯。" },
+  { id: "zhugeliang-yushan", title: "諸葛亮手搖白羽扇，其實是妻子黃月英親手送的定情禮物", verdict: "adapted", verdictText: "羽扇見於《語林》，贈扇為民間傳說", people: ["zhugeliang", "huangyueying"], episode: "MV06", claimLabel: "民間傳說",
+    novel: "民間傳說黃月英嫁給諸葛亮時親手送他一把鵝毛白羽扇，讓他提醒自己冷靜思考、也藏著彼此的默契。", history: "黃月英贈扇屬於後世民間傳說；陳壽《三國志》正文並沒有提到諸葛亮拿羽扇。最早把諸葛亮和扇子寫在一起的文獻，是東晉裴啟筆記《語林》（見北宋《太平御覽》引），描寫他在渭濱對陣司馬懿時「素輿、葛巾、白毛扇」，展現魏晉名士從容不迫的風度。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
