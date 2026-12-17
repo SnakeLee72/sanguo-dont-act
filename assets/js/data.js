@@ -30,6 +30,20 @@ const EPISODES = [
     related: { people: ["liubei", "zhugeliang"], idioms: [], stories: ["dingjunshan"] }
   },
   {
+    code: "CY02", type: "sp", status: "published", person: "",
+    title: "三國成語大追緝②",
+    question: "「刮目相看」跟「如魚得水」竟是三國原廠成語？小心考卷這兩句冒牌貨！",
+    lesson: "成語不是硬背下來的四個字，每個故事都在提醒我們：永遠保有進步的勇氣、找對並肩的夥伴、也做一個表裡如一的真誠高手！",
+    desc: "《三國成語大追緝》第二集一次追緝五個國小考卷與作文超高頻成語：「吳下阿蒙・刮目相看」「如魚得水」「司馬昭之心，路人皆知」原來都是《三國志》正史原廠出品！最後現場捉拿兩個常被誤植成三國的「前朝大前輩」——戰國趙括的「紙上談兵」與春秋曹劌的「一鼓作氣」！",
+    date: "2026-12-17", length: "19:47",
+    youtube: "oV_JXsrBn0Y", spotify: "4gFG4paeKMx4pSQCvqbKdq",
+    related: {
+      people: ["sunquan", "lusu", "liubei", "zhugeliang", "guanyu", "zhangfei"],
+      idioms: ["simazhaozhixin", "zhishangtanbing", "yiguzuoqi", "guamu", "yushui"],
+      stories: ["guamu-original", "zhishang-yigu-era", "yushui-original", "simazhao-original"]
+    }
+  },
+  {
     code: "MV06", type: "mv", label: "合唱曲 MV", status: "published", person: "huangyueying",
     title: "「隆中慢時光」諸葛亮・黃月英 合唱曲 MV",
     question: "不用什麼轟轟烈烈的舞台，只要兩個人並肩坐在這片竹海。",
@@ -887,6 +901,27 @@ const IDIOMS = [
     story: "很多人一看到羽毛扇就以為在寫諸葛亮，但蘇軾〈念奴嬌・赤壁懷古〉寫的是「遙想公瑾當年，小喬初嫁了，雄姿英發。羽扇綸巾，談笑間、檣櫓灰飛煙滅」，主詞從頭到尾都是赤壁主帥周瑜！後來戲曲把羽扇綸巾借成諸葛亮的招牌造型，才常讓人認錯。",
     example: "面對突發狀況時，他依然像羽扇綸巾的軍師一樣冷靜，很快幫大家穩住陣腳。",
     people: ["zhouyu", "zhugeliang"], episode: "QA02"
+  },
+  {
+    id: "simazhaozhixin", word: "司馬昭之心，路人皆知", sourceType: "history", source: "《三國志・魏書・高貴鄉公紀》裴注引《漢晉春秋》",
+    meaning: "比喻某人的野心或壞主意已經非常明顯，連路上的行人都看得一清二楚。",
+    story: "西元 260 年，曹魏年僅二十歲的皇帝曹髦不甘被司馬昭架空大權，拔劍衝出皇宮前喊出：「司馬昭之心，路人所知也！」後來流傳成「司馬昭之心，路人皆知」，確確實實是三國末期正史記載的名句。",
+    example: "他嘴上說不想搶主角，卻天天把台詞背得滾瓜爛熟，簡直是司馬昭之心，路人皆知。",
+    people: [], episode: "CY02"
+  },
+  {
+    id: "zhishangtanbing", word: "紙上談兵", sourceType: "other", source: "《史記・廉頗藺相如列傳》",
+    meaning: "只會在紙面或口頭上空談理論，卻沒有實際解決問題的能力（這是戰國成語，不是三國成語）。",
+    story: "戰國長平之戰時，趙國年輕將領趙括從小熟讀兵書，講起兵法連爸爸趙奢都辯不過他；但他只會照本宣科、不懂得看戰場真實變化，最後中了秦軍計謀慘敗。這個典故發生在戰國時代，比三國早了好幾百年，寫考卷千萬別誤植成三國喔！",
+    example: "光背下游泳口訣卻從來不下水練習，就只是紙上談兵而已。",
+    people: [], episode: "CY02"
+  },
+  {
+    id: "yiguzuoqi", word: "一鼓作氣", sourceType: "other", source: "《左傳・莊公十年》",
+    meaning: "趁著剛開始鼓足幹勁、士氣最旺的時候一口氣完成事情（這是春秋成語，不是三國成語）。",
+    story: "春秋時代魯國與齊國發生「長勺之戰」，魯國謀士曹劌請魯莊公先不急著擊鼓衝鋒，等齊軍擊了三次戰鼓、士氣疲軟時才下令反攻大勝。戰後他解釋：「夫戰，勇氣也。一鼓作氣，再而衰，三而竭。」這出自春秋《左傳》，比三國早了數百年喔！",
+    example: "趁現在剛複習完精神最好，我們一鼓作氣把這張數學練習卷寫完！",
+    people: [], episode: "CY02"
   }
 ];
 
@@ -1054,7 +1089,15 @@ const STORIES = [
   { id: "yushan-guanjin", title: "蘇軾名句『羽扇綸巾』寫的是諸葛亮拿著羽毛扇指揮赤壁之戰", verdict: "fiction", verdictText: "主詞是周瑜喔", people: ["zhouyu", "zhugeliang", "xiaoqiao"], episode: "QA02", claimLabel: "課本常見誤會",
     novel: "看到「羽扇綸巾，談笑間、檣櫓灰飛煙滅」，很多人因為戲劇印象，以為拿羽毛扇的一定是諸葛亮。", history: "蘇軾〈念奴嬌・赤壁懷古〉前一句寫的是「遙想公瑾當年，小喬初嫁了，雄姿英發。羽扇綸巾……」，主詞從頭到尾都是周瑜（字公瑾）！後世戲曲把羽扇綸巾變成諸葛亮的招牌造型，才常讓大家在考卷上把主角認錯。" },
   { id: "zhugeliang-yushan", title: "諸葛亮手搖白羽扇，其實是妻子黃月英親手送的定情禮物", verdict: "adapted", verdictText: "羽扇見於《語林》，贈扇為民間傳說", people: ["zhugeliang", "huangyueying"], episode: "MV06", claimLabel: "民間傳說",
-    novel: "民間傳說黃月英嫁給諸葛亮時親手送他一把鵝毛白羽扇，讓他提醒自己冷靜思考、也藏著彼此的默契。", history: "黃月英贈扇屬於後世民間傳說；陳壽《三國志》正文並沒有提到諸葛亮拿羽扇。最早把諸葛亮和扇子寫在一起的文獻，是東晉裴啟筆記《語林》（見北宋《太平御覽》引），描寫他在渭濱對陣司馬懿時「素輿、葛巾、白毛扇」，展現魏晉名士從容不迫的風度。" }
+    novel: "民間傳說黃月英嫁給諸葛亮時親手送他一把鵝毛白羽扇，讓他提醒自己冷靜思考、也藏著彼此的默契。", history: "黃月英贈扇屬於後世民間傳說；陳壽《三國志》正文並沒有提到諸葛亮拿羽扇。最早把諸葛亮和扇子寫在一起的文獻，是東晉裴啟筆記《語林》（見北宋《太平御覽》引），描寫他在渭濱對陣司馬懿時「素輿、葛巾、白毛扇」，展現魏晉名士從容不迫的風度。" },
+  { id: "guamu-original", title: "『吳下阿蒙』與『刮目相看』是《三國志》正史記載，還是孫權勸學促成的", verdict: "true", people: ["sunquan", "lusu"], episode: "CY02", claimLabel: "成語出處",
+    novel: "有人以為「吳下阿蒙」和「士別三日，刮目相看」只是後人編出來的讀書勵志故事。", history: "是真的！出自《三國志・吳書・呂蒙傳》裴松之注引《江表傳》：孫權勸呂蒙多讀書後，魯肅前去拜訪，驚嘆呂蒙學識大進、不再是昔日的「吳下阿蒙」，呂蒙回說：「士別三日，即更刮目相待！」這是真實正史對話。" },
+  { id: "yushui-original", title: "『如魚得水』原本是劉備用來安撫關羽、張飛吃醋的三國正史名句", verdict: "true", people: ["liubei", "zhugeliang", "guanyu", "zhangfei"], episode: "CY02", claimLabel: "成語出處",
+    novel: "「如魚得水」聽起來像一般的自然比喻，有人不知道它其實和劉備、諸葛亮、關羽、張飛有關。", history: "是真的！出自《三國志・蜀書・諸葛亮傳》：劉備和諸葛亮感情越來越融洽，關羽、張飛心裡不太高興，劉備便向兩人解釋「孤之有孔明，猶魚之有水也」，請他們別再多說，成為「如魚得水」的正史出處。" },
+  { id: "simazhao-original", title: "『司馬昭之心，路人皆知』真的是三國末期曹魏皇帝曹髦說過的話", verdict: "true", people: [], episode: "CY02", claimLabel: "成語出處",
+    novel: "這句成語太像現代人罵人的話了，讓人好奇三國時代真的有人當眾這樣點破司馬昭嗎？", history: "確係三國末期正史！出自《三國志・魏書・高貴鄉公紀》裴松之注引《漢晉春秋》：西元 260 年，年僅二十歲的魏帝曹髦拔劍衝出皇宮前喊出「司馬昭之心，路人所知也」，後來流傳成「司馬昭之心，路人皆知」。" },
+  { id: "zhishang-yigu-era", title: "『紙上談兵』跟『一鼓作氣』也是三國時代打仗留下來的成語", verdict: "fiction", verdictText: "早了數百年，不是三國", people: [], episode: "CY02", claimLabel: "常見誤會",
+    novel: "考卷常考三國成語，「紙上談兵」聽起來很像諸葛亮或馬謖，「一鼓作氣」也很像三國打仗的口號。", history: "都不是三國成語！《史記・廉頗藺相如列傳》記載「紙上談兵」是戰國長平之戰趙括的典故；《左傳・莊公十年》記載「一鼓作氣」是春秋長勺之戰曹劌的典故，兩者都比三國早了數百年，寫考卷千萬別誤植成三國喔！" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -1094,7 +1137,7 @@ const TOPICS = [
   { id: "t-diaochan", type: "故事", title: "貂蟬到底存不存在？", status: "aired", episode: "QA02" },
   { id: "t-chibi-who", type: "故事", title: "赤壁之戰到底誰的功勞最大？", status: "aired", episode: "QA02" },
   { id: "t-poem", type: "詩詞", title: "課本裡的三國詩詞：杜牧、蘇軾寫的是真的嗎？", status: "aired", episode: "QA02" },
-  { id: "t-idiom2", type: "成語", title: "成語第二彈：刮目相看、如魚得水、司馬昭之心", status: "collecting" },
+  { id: "t-idiom2", type: "成語", title: "成語第二彈：刮目相看、如魚得水、司馬昭之心", status: "aired", episode: "CY02" },
   { id: "t-weapon", type: "生活", title: "青龍偃月刀、方天畫戟，三國真的有這些兵器嗎？", status: "aired", episode: "QA02" },
   { id: "t-kongcheng", type: "故事", title: "空城計到底有沒有發生？", status: "aired", episode: "EP08" },
   { id: "t-caochuan", type: "故事", title: "草船借箭是誰的點子？", status: "aired", episode: "EP03" },

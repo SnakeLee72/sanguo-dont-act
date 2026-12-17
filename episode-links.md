@@ -956,3 +956,33 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## CY02 三國成語大追緝②
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「『吳下阿蒙』與『刮目相看』是《三國志》正史記載，還是孫權勸學促成的」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=guamu-original
+🔍 「『紙上談兵』跟『一鼓作氣』也是三國時代打仗留下來的成語」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=zhishang-yigu-era
+📖 名句「司馬昭之心，路人皆知」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=simazhaozhixin
+📖 成語「紙上談兵」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=zhishangtanbing
+📖 成語「一鼓作氣」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=yiguzuoqi
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「『吳下阿蒙』與『刮目相看』是《三國志》正史記載，還是孫權勸學促成的」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=guamu-original
+🔍 「『紙上談兵』跟『一鼓作氣』也是三國時代打仗留下來的成語」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=zhishang-yigu-era
+📖 名句「司馬昭之心，路人皆知」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=simazhaozhixin
+📖 成語「紙上談兵」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=zhishangtanbing
+📖 成語「一鼓作氣」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=yiguzuoqi
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
