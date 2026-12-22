@@ -1040,3 +1040,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## SP05 2026 誰最像三國人物？
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「赤壁之戰曹操帶了『水軍八十萬眾』南下，和孫劉聯軍決戰」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=chibi-800k
+🔍 「官渡之戰袁紹出動七十萬大軍、曹操只有七萬，差了整整十倍」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=guandu-700k
+📖 成語「隆中對」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=longzhongdui
+📖 成語「單刀赴會」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=dandaofuhui
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「赤壁之戰曹操帶了『水軍八十萬眾』南下，和孫劉聯軍決戰」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=chibi-800k
+🔍 「官渡之戰袁紹出動七十萬大軍、曹操只有七萬，差了整整十倍」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=guandu-700k
+📖 成語「隆中對」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=longzhongdui
+📖 成語「單刀赴會」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=dandaofuhui
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
