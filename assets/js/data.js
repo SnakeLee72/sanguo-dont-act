@@ -21,13 +21,41 @@ const HOSTS = [
 /* ---------------- 📻 節目單集 ---------------- */
 const EPISODES = [
   {
-    code: "EP14", type: "ep", status: "upcoming", person: "",
-    title: "黃忠來作客",
-    question: "當別人覺得你『年紀太大、已經過氣』時，怎麼用一次漂亮出手讓全場沸騰？",
+    code: "EP15", type: "ep", status: "upcoming", person: "",
+    title: "郭嘉來作客",
+    question: "當你看問題比別人快一步、甚至指出老闆沒想到的盲點時，怎麼說真話、又不怕被討厭？",
     lesson: "",
-    desc: "第 14 集預告！定軍山一戰親手斬下曹魏名將夏侯淵的老將黃忠要來作客！當別人覺得你年紀太大、已經過氣時，怎麼用一次漂亮出手讓全場沸騰？",
+    desc: "第 15 集預告！曹操最信任的天才軍師郭嘉要來作客！當你看問題比別人快一步、甚至指出老闆沒想到的盲點時，怎麼說真話、又不怕被討厭？",
     date: "", length: "", youtube: "", spotify: "",
-    related: { people: ["liubei", "zhugeliang"], idioms: [], stories: ["dingjunshan"] }
+    related: { people: ["caocao"], idioms: [], stories: ["bailangshan-yiyu"] }
+  },
+  {
+    code: "TK02", type: "sp", status: "published", person: "",
+    title: "三國黑科技②",
+    question: "1800 年前就有全身麻醉開刀？揭開《三國志》記載的四項古代醫學黑科技！",
+    lesson: "真正能救人的醫術不是靠神秘神話或仙丹偏方，而是仔細觀察每個人的真實症狀、敢於動手解決痛點，並對安全與事實永遠保持一顆清醒懷疑的心！",
+    desc: "《三國黑科技》第二集由諸葛亮與黃月英開箱三國古代醫學！從神醫華佗「麻沸散」全身麻醉腹部手術與五禽戲、醫聖張仲景《傷寒雜病論》辨證論治、戰場急診室「刮骨去毒」與陳登寄生蟲急診，到魏晉流行卻讓人發熱中毒的「五石散」翻車警告區！",
+    date: "2026-12-21", length: "18:52",
+    youtube: "GntYkoyRAAw", spotify: "5NaZl5LiDqzsOtxI67STRX",
+    related: {
+      people: ["zhugeliang", "huangyueying", "guanyu", "caocao"],
+      idioms: ["wuqinxi"],
+      stories: ["huatuo-mafeisan", "zhangzhongjing-shanghan", "guagu", "wushisan-poison"]
+    }
+  },
+  {
+    code: "EP14", type: "ep", status: "published", person: "huangzhong",
+    title: "黃忠來作客",
+    question: "「定軍山一刀斬掉夏侯淵！」傳奇老將黃忠真的跟關羽搶功勞、還百步穿楊？",
+    lesson: "年齡與資歷從來不會幫你決定勝負；只要基本功沒放下，關鍵時刻一出手，全場都會記住你。",
+    desc: "被全天下笑「老兵」的黃忠來作客！長沙城外跟關羽打三天、百步穿楊射盔纓，哪幾段是正史、哪幾段是小說特效？從「勇毅冠三軍」、法正一句「可擊矣」定軍山斬夏侯淵，到關羽當眾喊「大丈夫終不與老兵同列」，一起聽傳奇老將黃忠親自說真話！",
+    date: "2026-12-18", length: "23:31",
+    youtube: "jCygNkJLWwQ", spotify: "4oIIPUH8OwQgQxOYJCfy7u",
+    related: {
+      people: ["huangzhong", "guanyu", "liubei", "zhugeliang"],
+      idioms: ["baibuchuanyang", "laodangyizhuang"],
+      stories: ["huangzhong-changsha", "dingjunshan", "guanyu-laobing", "huangzhong-age"]
+    }
   },
   {
     code: "CY02", type: "sp", status: "published", person: "",
@@ -582,6 +610,22 @@ const PEOPLE = [
     quizBlurb: "你不愛跟人硬搶風頭，但比誰都看清自己的節奏；懂得信任可靠的夥伴，關鍵時刻也能用低調與冷靜保住重要的人。"
   },
   {
+    id: "huangzhong", name: "黃忠", zi: "漢升", faction: "shu", life: "？－220", role: "guest", episode: "EP14",
+    tags: ["定軍山", "勇毅冠三軍", "剛侯"],
+    oneLine: "蜀漢傳奇老將，在定軍山一戰親手斬下曹魏名將夏侯淵，從不讓年齡限制自己。",
+    history: [
+      "《三國志・黃忠傳》記載，原本韓玄舉郡歸降後黃忠隨劉備入蜀，「忠常先登陷陣，勇毅冠三軍」。",
+      "建安二十四年（219 年）正月定軍山之戰，法正見夏侯淵分兵修鹿角喊「可擊矣」，黃忠「推鋒必進，勸率士卒，金鼓振天，歡聲動谷，一戰斬淵」（夏侯淵官職為征西將軍，非大都督）。",
+      "劉備封關羽為前將軍、黃忠為後將軍時，關羽曾說「大丈夫終不與老兵同列」，經費詩勸說後才接受（《三國志・費詩傳》）。",
+      "正史並未記載黃忠確切出生年與「七十歲」；西元 220 年病逝，追諡剛侯。"
+    ],
+    myths: [
+      { novel: "長沙城外與關羽大戰三天不分勝負、弓箭「百步穿楊」只射落關羽盔纓，魏延還殺了韓玄。", truth: "正史《三國志・黃忠傳》完全沒有長沙戰關羽、射盔纓或魏延殺韓玄的記載；「百步穿楊」典出春秋神箭手養由基，比三國早七百多年。" },
+      { novel: "黃忠常自稱「老當益壯」或被寫成七十歲老將軍。", truth: "正史沒寫黃忠確切幾歲；「老當益壯」出自東漢馬援（《後漢書・馬援傳》），不是黃忠的原話。" }
+    ],
+    quizBlurb: "你不靠虛名或嘴上功夫搶鋒頭，而是默默把基本功練到最好；只要關鍵時刻到來，一出手就能讓全場驚嘆！"
+  },
+  {
     id: "caocao", name: "曹操", zi: "孟德", faction: "wei", life: "155－220", role: "host", episode: "EP10",
     tags: ["主持人", "唯才是舉", "詩人"],
     oneLine: "節目主持人之一。統一北方的政治家、軍事家，也是傑出的詩人。",
@@ -922,6 +966,27 @@ const IDIOMS = [
     story: "春秋時代魯國與齊國發生「長勺之戰」，魯國謀士曹劌請魯莊公先不急著擊鼓衝鋒，等齊軍擊了三次戰鼓、士氣疲軟時才下令反攻大勝。戰後他解釋：「夫戰，勇氣也。一鼓作氣，再而衰，三而竭。」這出自春秋《左傳》，比三國早了數百年喔！",
     example: "趁現在剛複習完精神最好，我們一鼓作氣把這張數學練習卷寫完！",
     people: [], episode: "CY02"
+  },
+  {
+    id: "baibuchuanyang", word: "百步穿楊", sourceType: "other", source: "《戰國策・西周策》《史記・周本紀》",
+    meaning: "在很遠的地方就能精準射中目標，形容射箭技術或專業本領極為高超（主角是春秋養由基，不是黃忠喔）。",
+    story: "春秋時期楚國神箭手養由基，站在距離楊柳樹一百步遠的地方射箭，每一箭都能射穿指定的那一片葉子！這比三國時代早了七百多年；後世小說借來形容黃忠在長沙城外一箭射中關羽頭盔紅纓，但正史《三國志》完全沒有這段記載。",
+    example: "射箭隊學長每天苦練基本動作，才能在比賽時展現百步穿楊的準度。",
+    people: ["huangzhong"], episode: "EP14"
+  },
+  {
+    id: "laodangyizhuang", word: "老當益壯", sourceType: "history", source: "《後漢書・馬援傳》",
+    meaning: "年紀雖然大了，但志氣與行動力卻更加旺盛堅定（典出東漢馬援，並非黃忠原話）。",
+    story: "東漢名將馬援年紀很大時仍主動請纓帶兵出征，豪邁說出「丈夫為志，窮當益堅，老當益壯」。後人常拿這句成語形容在定軍山建功的蜀漢老將黃忠；不過正史《三國志》沒有寫黃忠幾歲，這句名言其實是比黃忠更早一百多年的馬援說的。",
+    example: "爺爺每天清晨去公園打太極拳、還學會用平板視訊，真是老當益壯！",
+    people: ["huangzhong"], episode: "EP14"
+  },
+  {
+    id: "wuqinxi", word: "五禽戲", sourceType: "history", source: "《三國志・魏書・華佗傳》",
+    meaning: "東漢神醫華佗模仿虎、鹿、熊、猿、鳥（鴟）五種動物動作所編創的養生健身操。",
+    story: "《三國志・華佗傳》記載，華佗告訴弟子吳普：「人體欲得勞動，但不當使極耳。」適度活動能促進氣血流通、預防生病，於是他編出模仿虎、鹿、熊、猿、鳥五種動物伸展跳躍的「五禽之戲」；吳普照著天天練習，活到九十多歲依然耳聰目明、牙齒堅固。",
+    example: "寫功課坐久了站起來做五分鐘體操伸展，就像古代華佗教的五禽戲一樣能幫身體充電！",
+    people: [], episode: "TK02"
   }
 ];
 
@@ -1097,12 +1162,23 @@ const STORIES = [
   { id: "simazhao-original", title: "『司馬昭之心，路人皆知』真的是三國末期曹魏皇帝曹髦說過的話", verdict: "true", people: [], episode: "CY02", claimLabel: "成語出處",
     novel: "這句成語太像現代人罵人的話了，讓人好奇三國時代真的有人當眾這樣點破司馬昭嗎？", history: "確係三國末期正史！出自《三國志・魏書・高貴鄉公紀》裴松之注引《漢晉春秋》：西元 260 年，年僅二十歲的魏帝曹髦拔劍衝出皇宮前喊出「司馬昭之心，路人所知也」，後來流傳成「司馬昭之心，路人皆知」。" },
   { id: "zhishang-yigu-era", title: "『紙上談兵』跟『一鼓作氣』也是三國時代打仗留下來的成語", verdict: "fiction", verdictText: "早了數百年，不是三國", people: [], episode: "CY02", claimLabel: "常見誤會",
-    novel: "考卷常考三國成語，「紙上談兵」聽起來很像諸葛亮或馬謖，「一鼓作氣」也很像三國打仗的口號。", history: "都不是三國成語！《史記・廉頗藺相如列傳》記載「紙上談兵」是戰國長平之戰趙括的典故；《左傳・莊公十年》記載「一鼓作氣」是春秋長勺之戰曹劌的典故，兩者都比三國早了數百年，寫考卷千萬別誤植成三國喔！" }
+    novel: "考卷常考三國成語，「紙上談兵」聽起來很像諸葛亮或馬謖，「一鼓作氣」也很像三國打仗的口號。", history: "都不是三國成語！《史記・廉頗藺相如列傳》記載「紙上談兵」是戰國長平之戰趙括的典故；《左傳・莊公十年》記載「一鼓作氣」是春秋長勺之戰曹劌的典故，兩者都比三國早了數百年，寫考卷千萬別誤植成三國喔！" },
+  { id: "huangzhong-changsha", title: "黃忠在長沙城外和關羽大戰三天，還一箭射掉關羽頭盔上的紅纓", verdict: "fiction", verdictText: "正史未載", people: ["huangzhong", "guanyu"], episode: "EP14",
+    novel: "《三國演義》寫黃忠與關羽在長沙交戰三天，兩人惺惺相惜，黃忠「百步穿楊」只射中關羽盔纓報答不殺之恩，魏延隨後斬殺韓玄獻城。", history: "正史完全沒有這些情節！《三國志・黃忠傳》只寫劉備攻佔長沙時，太守韓玄舉郡歸降，黃忠便「委質」跟隨劉備入蜀；「百步穿楊」的主角則是春秋神箭手養由基，比三國早七百多年。" },
+  { id: "guanyu-laobing", title: "關羽聽說黃忠一起封將時，當眾說出『大丈夫終不與老兵同列』", verdict: "true", people: ["huangzhong", "guanyu"], episode: "EP14", claimLabel: "正史記載",
+    novel: "劉備稱漢中王後封關羽為前將軍、黃忠為後將軍，關羽氣得不肯接受印綬，當場罵黃忠是老兵。", history: "這是正史記載！《三國志・蜀書・費詩傳》明載關羽聽聞黃忠為後將軍時怒說「大丈夫終不與老兵同列」，不肯拜受；直到前部司馬費詩提醒他蕭何、曹參也不會跟韓信爭位次，關羽才感悟受印。" },
+  { id: "huangzhong-age", title: "黃忠在定軍山斬夏侯淵那年已經整整七十歲，正史有寫出他的年齡", verdict: "adapted", verdictText: "年長為真，但沒寫七十歲", people: ["huangzhong"], episode: "EP14", claimLabel: "常見說法",
+    novel: "戲曲與《三國演義》總說黃忠七十歲還老當益壯，定軍山一戰斬殺「曹魏大都督」夏侯淵。", history: "半真半假！黃忠確實是當時蜀漢最年長的將領，並在建安二十四年（219 年）於定軍山聽從法正「可擊矣」一戰斬殺夏侯淵（見《三國志・先主傳》《法正傳》《黃忠傳》）；但正史沒有記載黃忠確切出生年與「七十歲」，「老當益壯」出自東漢馬援，夏侯淵的官職則是征西將軍而非大都督。" },
+  { id: "huatuo-mafeisan", title: "神醫華佗用『麻沸散』幫病人全身麻醉開刀，還差點拿斧頭劈開曹操腦袋治頭痛", verdict: "adapted", verdictText: "麻沸散開腹為真，斧頭開腦是小說", people: ["caocao"], episode: "TK02", claimLabel: "常見說法",
+    novel: "曹操犯頭風病時找華佗來看診，華佗說要喝麻沸散後拿利斧劈開腦殼取出風涎，曹操懷疑他想謀害自己而下令處死。", history: "半真半假！《三國志・魏書・華佗傳》確實記載華佗讓病人以酒服「麻沸散」（《後漢書》補充以酒服），麻醉無痛後剖腹割除病灶、洗滌腸胃並縫合敷藥，一個月即康復，只是藥方未見諸史書；但正史華佗只用針灸替曹操緩解頭風，後來因請假回家照顧妻子卻逾期不歸、數次推託才惹怒曹操遇害，「斧頭開腦」是《三國演義》戲劇化情節。" },
+  { id: "zhangzhongjing-shanghan", title: "張仲景寫出《傷寒雜病論》確立『辨證論治』，桂枝湯、麻黃湯很多藥方沿用至今", verdict: "true", people: [], episode: "TK02", claimLabel: "正史醫書",
+    novel: "東漢末年大瘟疫讓無數家庭失去親人，有位叫張仲景的醫生整理出六經辨證規則，寫成沿用一千八百年的經典藥方書。", history: "是真的！東漢末年建安大瘟疫期間，張機（字仲景）親歷宗族不到十年死去三分之二，潛心收集醫案寫成《傷寒雜病論》（後世分傳為《傷寒論》與《金匱要略》），確立中醫「辨證論治」系統與桂枝湯、麻黃湯、小柴胡湯等經典方劑；至於「醫聖」尊稱與當長沙太守「坐堂行醫」則是後世尊崇與民間故事。" },
+  { id: "wushisan-poison", title: "魏晉名士愛穿寬大衣服到處散步，其實很多是吃了會中毒發熱的『五石散』", verdict: "true", people: [], episode: "TK02", claimLabel: "史書記載",
+    novel: "古裝畫裡的魏晉名士常常穿得寬寬鬆鬆、甚至大冷天光腳散步，大家以為那只是追求瀟灑時尚。", history: "是真的！曹魏末年何晏等人推崇服用鐘乳石、紫石英、白石英、石硫磺、赤石脂五種礦物研粉的「五石散（寒食散）」，服後體內燥熱、皮膚敏感發燙，只能吃冷食、穿寬大舊衣在屋外急走散熱（「行散」），不散熱甚至會皮膚潰爛中毒喪命，確見於史書與《世說新語》記載。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
 const CANDIDATES = [
-  { id: "huangzhong", name: "黃忠", faction: "shu", teaser: "七十歲還能定軍山斬夏侯淵？老當益壯的秘訣！" },
   { id: "machao", name: "馬超", faction: "shu", teaser: "錦馬超真的把曹操追到割鬚棄袍嗎？" },
   { id: "dianwei", name: "典韋", faction: "wei", teaser: "用生命守護曹操的貼身保鑣。" },
   { id: "huatuo", name: "華佗", faction: "qun", teaser: "神醫真的想幫曹操開腦嗎？" },
@@ -1117,8 +1193,10 @@ const CANDIDATES = [
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
+  { id: "t-guojia", type: "人物", title: "郭嘉來作客：看問題比別人快一步時，怎麼說真話又不怕被討厭？", status: "recording", episode: "EP15" },
+  { id: "t-tk02", type: "故事", title: "三國黑科技 TK02：華佗麻沸散、張仲景《傷寒雜病論》、刮骨去毒與五石散", status: "aired", episode: "TK02" },
   { id: "t-tk01", type: "故事", title: "三國黑科技 TK01：馬鈞翻車、損益連弩、水排與蔡侯紙", status: "aired", episode: "TK01" },
-  { id: "t-huangzhong", type: "人物", title: "黃忠來作客：七十歲照樣在定軍山斬夏侯淵的老當益壯傳奇", status: "recording", episode: "EP14" },
+  { id: "t-huangzhong", type: "人物", title: "黃忠來作客：七十歲照樣在定軍山斬夏侯淵的老當益壯傳奇", status: "aired", episode: "EP14" },
   { id: "t-sb06", type: "故事", title: "孫子兵法 SB06：火攻篇與用間篇，最終回看懂風向科學與情報哲學", status: "aired", episode: "SB06" },
   { id: "t-liushan", type: "人物", title: "劉禪來作客：被叫「扶不起」的阿斗，其實當了 41 年皇帝", status: "aired", episode: "EP13" },
   { id: "t-sp04", type: "故事", title: "時事特輯 SP04：三國版 AI 假新聞與釣魚訊息，抹書間韓遂與假訊息防詐", status: "aired", episode: "SP04" },
@@ -1149,14 +1227,14 @@ const TOPICS = [
 const PERSONA_QUIZ = [
   { q: "分組報告，大家都不想當組長，你會……", options: [
     { t: "我來！先幫大家分工。", p: ["sunquan", "liubei", "lusu"] },
-    { t: "我負責最難的部分，交給我。", p: ["zhaoyun", "guanyu", "huangyueying"] },
+    { t: "我負責最難的部分，交給我。", p: ["zhaoyun", "guanyu", "huangyueying", "huangzhong"] },
     { t: "先觀察一下，等最好的時機再出手。", p: ["simayi", "luxun", "liushan"] },
     { t: "誰的組最強，我就去哪一組！", p: ["lvbu"] } ] },
   { q: "朋友考得比你好，你心裡想……", options: [
     { t: "好厲害！我要問他怎麼讀的。", p: ["zhouyu", "liubei"] },
     { t: "哼，下次我一定贏回來！", p: ["lvbu", "zhangfei"] },
     { t: "沒關係，我照自己的步調慢慢來。", p: ["simayi", "liushan"] },
-    { t: "我會默默努力，讓大家刮目相看。", p: ["luxun", "sunquan", "huangyueying"] } ] },
+    { t: "我會默默努力，讓大家刮目相看。", p: ["luxun", "sunquan", "huangyueying", "huangzhong"] } ] },
   { q: "被別人誤會的時候，你通常……", options: [
     { t: "當場大聲說清楚！", p: ["zhangfei", "guanyu"] },
     { t: "先冷靜，用行動證明自己。", p: ["luxun", "zhaoyun", "huangyueying"] },
@@ -1174,7 +1252,7 @@ const PERSONA_QUIZ = [
     { t: "先不說，看看他什麼時候想起來。", p: ["simayi", "liushan"] },
     { t: "想一個不傷感情的方法提醒他。", p: ["zhouyu", "luxun", "sunquan", "lusu"] } ] },
   { q: "如果你有一個超能力，你想要……", options: [
-    { t: "永遠不會害怕。", p: ["zhaoyun"] },
+    { t: "永遠不會害怕。", p: ["zhaoyun", "huangzhong"] },
     { t: "天下無敵的力量。", p: ["lvbu", "guanyu"] },
     { t: "看穿每個人在想什麼。", p: ["simayi", "zhouyu"] },
     { t: "讓大家都願意跟我一起努力。", p: ["liubei", "sunquan", "lusu", "liushan"] },
@@ -1184,7 +1262,7 @@ const PERSONA_QUIZ = [
     { t: "「你說到做到，超有信用！」", p: ["guanyu"] },
     { t: "「你好有耐心，好沉得住氣。」", p: ["simayi", "luxun"] },
     { t: "「你好有才華，又很大方！」", p: ["zhouyu", "huangyueying", "lusu"] },
-    { t: "「你超勇敢、超講義氣！」", p: ["zhangfei", "lvbu", "sunquan"] } ] }
+    { t: "「你超勇敢、超講義氣！」", p: ["zhangfei", "lvbu", "sunquan", "huangzhong"] } ] }
 ];
 
 /* ---------------- ⚔️ 你來當軍師（戰役抉擇） ----------------

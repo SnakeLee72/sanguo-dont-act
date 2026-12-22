@@ -360,8 +360,8 @@ python -m http.server 8765
 - 市集攤位的貨物偏小（攤位頂棚會擋住），站長說要的話可以把頂棚架高或把貨放大。
 - 遊戲中心「你是誰」卡片的頭像離「進入」有點近；手機上投壺的人物偏小、「最佳」紀錄會換行。
 - 建議過但還沒做的遊戲：**史官快問快答**（限時判斷真假，題目可直接用 `STORIES`）。
-- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05、SP04、MV05、SB06、EP13、TK01、QA02、MV06、CY02 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
-- EP14（黃忠來作客）是 `upcoming`，上架時照 §4 處理（EP14 上架記得從 `CANDIDATES` 移除 `huangzhong`、新增 `PEOPLE` 條目 `huangzhong`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
+- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05、SP04、MV05、SB06、EP13、TK01、QA02、MV06、CY02、EP14、TK02 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
+- EP15（郭嘉來作客）是 `upcoming`，上架時照 §4 處理（EP15 上架記得從 `CANDIDATES` 移除 `guojia`、新增 `PEOPLE` 條目 `guojia`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
 
 ## 13. 更新紀錄
 
@@ -419,5 +419,6 @@ python -m http.server 8765
 | 2026-12-15 | QA02 聽眾問答番外篇②上架（`4j2Xpl2GuOs`／Spotify `5xOGDHy8z0JugZDgLO3V3z`）：新增 `QA02` 集數、1 則成語（羽扇綸巾）、4 則史實查核（三國飲食潔牙、青龍偃月刀與方天畫戟、貂蟬正史有無其名、羽扇綸巾主詞為周瑜）、將點播台 5 筆對應 `TOPICS` 更新為已播出（`aired`）並同步 `episode-links.md` |
 | 2026-12-16 | 新增諸葛亮・黃月英合唱曲「隆中慢時光」MV（MV06，`hOnWL51i77k`）、1 則史實查核（諸葛亮白羽扇與黃月英贈扇傳說）並同步 `episode-links.md` |
 | 2026-12-17 | CY02 三國成語大追緝②上架（`oV_JXsrBn0Y`／Spotify `4gFG4paeKMx4pSQCvqbKdq`）：新增 `CY02` 集數、3 則成語（司馬昭之心，路人皆知、紙上談兵、一鼓作氣）、4 則史實查核、更新點播台 `t-idiom2` 為已播出（`aired`）並同步 `episode-links.md` |
+| 2026-12-22 | EP14 黃忠來作客（12/18，`jCygNkJLWwQ`／Spotify `4oIIPUH8OwQgQxOYJCfy7u`）與 TK02 三國黑科技②（12/21，`GntYkoyRAAw`／Spotify `5NaZl5LiDqzsOtxI67STRX`）上架：新增 `PEOPLE` 黃忠與武將卡圖 `huangzhong.webp`、3 則成語（百步穿楊、老當益壯、五禽戲）、6 則史實查核、移除候選人 `huangzhong`、補 `PERSONA_QUIZ` 選項、新增 `EP15` 郭嘉預告與點播台條目，並更新 `sitemap.xml` 與 `episode-links.md` |
 
 > 每次完成一批更新，請在上表新增一行（日期用 YYYY-MM-DD）。

@@ -986,3 +986,57 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## EP14 黃忠來作客
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 黃忠人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=yt#p=huangzhong
+🔍 「黃忠在長沙城外和關羽大戰三天，還一箭射掉關羽頭盔上的紅纓」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=huangzhong-changsha
+🔍 「定軍山之戰黃忠居高臨下大破夏侯淵」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=dingjunshan
+📖 成語「百步穿楊」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=baibuchuanyang
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 黃忠人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=spotify#p=huangzhong
+🔍 「黃忠在長沙城外和關羽大戰三天，還一箭射掉關羽頭盔上的紅纓」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=huangzhong-changsha
+🔍 「定軍山之戰黃忠居高臨下大破夏侯淵」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=dingjunshan
+📖 成語「百步穿楊」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=baibuchuanyang
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
+---
+
+## TK02 三國黑科技②
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「神醫華佗用『麻沸散』幫病人全身麻醉開刀，還差點拿斧頭劈開曹操腦袋治頭痛」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=huatuo-mafeisan
+🔍 「張仲景寫出《傷寒雜病論》確立『辨證論治』，桂枝湯、麻黃湯很多藥方沿用至今」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=zhangzhongjing-shanghan
+📖 成語「五禽戲」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=wuqinxi
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「神醫華佗用『麻沸散』幫病人全身麻醉開刀，還差點拿斧頭劈開曹操腦袋治頭痛」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=huatuo-mafeisan
+🔍 「張仲景寫出《傷寒雜病論》確立『辨證論治』，桂枝湯、麻黃湯很多藥方沿用至今」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=zhangzhongjing-shanghan
+📖 成語「五禽戲」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=wuqinxi
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
