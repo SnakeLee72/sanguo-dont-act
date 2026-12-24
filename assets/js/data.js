@@ -30,6 +30,34 @@ const EPISODES = [
     related: { people: ["caocao"], idioms: [], stories: ["bailangshan-yiyu"] }
   },
   {
+    code: "QA03", type: "sp", label: "聽眾問答", status: "published", person: "",
+    title: "聽眾問答番外篇③",
+    question: "戰場真的有單挑 50 回合？「八十萬大軍」灌水了多少？關羽刮骨療毒不是華佗？",
+    lesson: "真正的厲害，不是嘴上喊出嚇人的大數字或孤身硬撐單挑，而是看穿虛張聲勢、守住團隊暗號，在最困難的時刻依然咬牙冷靜把傷痛扛過去！",
+    desc: "QA03 聽眾問答第三集！點播台被「戰場軍事好奇寶寶」攻佔，五道看三國電影與遊戲前必讀的戰場問題一次問清楚：雲梯、霹靂車與守城真的會倒熱油嗎？三國人口戶籍與赤壁「八十萬大軍」灌水了多少？正史真的有大將騎馬單挑五十回合嗎？古代夜襲怎麼分辨敵我？關羽刮骨療毒真的是一邊下棋、由華佗動刀嗎？",
+    date: "2026-12-24", length: "19:17",
+    youtube: "ObswJRoiiUA", spotify: "4igheBBGhGnQ841iuTlFwT",
+    related: {
+      people: ["guanyu", "caocao", "zhouyu", "sunquan", "lvbu", "zhugeliang"],
+      idioms: ["guaguliaodu", "xianmeijizou"],
+      stories: ["piliche-hot-oil", "sanguo-population-army", "guagu-huatuo-timeline", "battlefield-duel-50", "night-raid-signals", "chibi-800k", "guagu"]
+    }
+  },
+  {
+    code: "MV07", type: "mv", label: "劉備主題曲", status: "published", person: "liubei",
+    title: "「三顧茅廬」劉備主題曲（聖誕爵士版）MV",
+    question: "別急、翼德，我們再等一等吧！大雪紛飛，吹不冷這份真誠的心呀！",
+    lesson: "",
+    desc: "劉備主題曲《三顧茅廬（聖誕爵士版）》！在充滿節慶鐘聲與冬日暖光的季節，跟著劉備、關羽、張飛一起踏雪走進隆中山林——從三弟氣得直跺腳、史官考據《三國志》「凡三往，乃見」其實沒有寫大雪，到竹林爐火旁的如魚得水。真正的專家與好夥伴，靠的從來不是命令或金銀，而是真心相待的誠意！",
+    date: "2026-12-23", length: "3:15",
+    youtube: "MKJewD3chdk", spotify: "",
+    related: {
+      people: ["liubei", "zhugeliang", "guanyu", "zhangfei", "xiaoqiao"],
+      idioms: ["sangu", "yushui", "longzhongdui"],
+      stories: ["sangu", "yushui-original", "longzhongdui-27"]
+    }
+  },
+  {
     code: "SP05", type: "sp", status: "published", person: "",
     title: "2026 誰最像三國人物？",
     question: "WBC 逆轉勝、徒手攀 101、台股雲霄飛車的年終盤點！",
@@ -1008,6 +1036,20 @@ const IDIOMS = [
     story: "建安十二年（207 年），劉備三顧茅廬拜訪隱居在鄧縣隆中的諸葛亮。當時諸葛亮依生卒年推算正值虛歲 27 歲，冷靜指出曹操已擁百萬之眾不可與爭鋒、孫權據有江東已歷三世可與為援，建議劉備先奪取荊、益二州建立根據地，再等待時機兩路北伐，成為流傳千古的戰略名篇。",
     example: "辦園遊會前我們先一起討論出分工與攤位策略，就像諸葛亮和劉備的隆中對一樣先把大方向看清楚！",
     people: ["zhugeliang", "liubei", "sunquan", "caocao"], episode: "SP05"
+  },
+  {
+    id: "guaguliaodu", word: "刮骨療毒", sourceType: "history", source: "《三國志・蜀書・關羽傳》",
+    meaning: "把深入骨頭的毒傷刮除醫治，比喻從根本上徹底消除隱患，或讚嘆忍受劇痛時依然沉著冷靜的勇氣。",
+    story: "《三國志・關羽傳》記載，關羽曾被毒箭射中貫穿左臂，每逢陰雨骨頭就隱隱作痛；軍醫說毒已入骨，必須劃開手臂刮骨去毒。關羽立刻伸出手臂讓軍醫動刀，當時他正和將領們「割炙引酒」（吃烤肉喝酒），鮮血直流滿盤器卻照樣言笑自若！但正史沒有寫動刀醫生是誰，並不是已於 208 年過世的華佗，關羽也沒有一邊下圍棋。",
+    example: "面對球隊長期配合不良的舊毛病，教練決定徹底調整訓練方式，就像刮骨療毒一樣一次解決根本問題。",
+    people: ["guanyu"], episode: "QA03"
+  },
+  {
+    id: "xianmeijizou", word: "銜枚疾走", sourceType: "other", source: "《周禮・夏官・大司馬》等古代兵制",
+    meaning: "士兵口裡銜著木片不發出聲音快速行軍，形容軍隊紀律嚴明、行動秘密迅速。",
+    story: "古代夜襲沒有無線電或夜視鏡，最怕隊伍講話暴露行蹤！《周禮》等古籍記載古代軍隊夜行突襲會下令「銜枚」——讓士兵嘴裡咬著兩端綁繩繞過腦後的木片（「枚」），再用布包住馬蹄防聲響，搭配約定好的暗號口令、臂標旗幟與熟路嚮導，才能在黑夜裡靜悄悄摸進敵營。",
+    example: "半夜大家都睡著時，我們躡手躡腳去廚房倒水，簡直就像古代夜襲士兵銜枚疾走一樣安靜！",
+    people: ["caocao"], episode: "QA03"
   }
 ];
 
@@ -1201,7 +1243,17 @@ const STORIES = [
   { id: "guandu-700k", title: "官渡之戰袁紹出動七十萬大軍、曹操只有七萬，差了整整十倍", verdict: "adapted", verdictText: "正史為十萬對『兵不滿萬』", people: ["caocao"], episode: "SP05", claimLabel: "常見說法",
     novel: "《三國演義》寫官渡之戰袁紹率領七十萬大軍南下，曹操只靠七萬兵力硬撐。", history: "《三國志・武帝紀》記載袁紹挑選精兵十萬、騎兵一萬，而曹操前線則記載「兵不滿萬」（裴松之注認為曹軍實際總兵力應不只一萬，但確實遠少於袁軍）；「七十萬對七萬」是《三國演義》誇大後的數字。" },
   { id: "longzhongdui-27", title: "諸葛亮二十七歲在草廬提出『隆中對』，為劉備畫出三分天下藍圖", verdict: "true", people: ["zhugeliang", "liubei"], episode: "SP05", claimLabel: "正史記載",
-    novel: "二十七歲的年輕軍師諸葛亮還沒出門打過一場仗，就在草廬裡替劉備算好北拒曹操、東和孫權的天下大計。", history: "是真的！《三國志・蜀書・諸葛亮傳》完整記載了建安十二年（207 年）劉備「凡三往，乃見」後諸葛亮發表的〈隆中對〉；依史書所記西元 234 年「年五十四」推算，諸葛亮當時正值虛歲 27 歲。" }
+    novel: "二十七歲的年輕軍師諸葛亮還沒出門打過一場仗，就在草廬裡替劉備算好北拒曹操、東和孫權的天下大計。", history: "是真的！《三國志・蜀書・諸葛亮傳》完整記載了建安十二年（207 年）劉備「凡三往，乃見」後諸葛亮發表的〈隆中對〉；依史書所記西元 234 年「年五十四」推算，諸葛亮當時正值虛歲 27 歲。" },
+  { id: "piliche-hot-oil", title: "三國攻城會用『霹靂車』發石機，守城時也會往下倒滾燙的熱油", verdict: "adapted", verdictText: "霹靂車為真，守城極少倒熱油", people: ["caocao", "zhugeliang"], episode: "QA03", claimLabel: "常見說法",
+    novel: "電影與遊戲裡的攻城戰總有好幾層樓高的雲梯、大型拋石車，守城士兵還會抱起大鍋往城下倒滾燙熱油。", history: "半真半假！《三國志・袁紹傳》與〈明帝紀〉裴注引《魏略》確實記載官渡之戰曹操採納劉曄建議造發石車（聲如雷、袁軍號「霹靂車」），以及陳倉之戰蜀軍動用雲梯、衝車、井闌與地道；但古代油脂昂貴珍稀，守城禦敵多用火箭燒雲梯、檑木、滾石與沸湯，極少浪費大量熱油傾潑。" },
+  { id: "sanguo-population-army", title: "三國後期魏蜀吳總人口各僅數百萬，『八十萬大軍』根本湊不出來", verdict: "true", people: ["caocao", "zhouyu", "sunquan", "liushan"], episode: "QA03", claimLabel: "正史戶籍",
+    novel: "歷史故事動輒寫「起兵十萬」「曹操八十萬大軍」，讓人以為三國時代每次打仗隨便都有幾十萬人在場。", history: "拿戶籍帳冊一算就知道灌水多少！東漢末大亂前全國約五千六百餘萬人，到三國後期蜀漢亡時（263 年）僅約九十四萬人、兵十萬二千（《三國志・後主傳》注引《蜀記》），東吳亡時（280 年）約兩百三十萬人、兵二十三萬（《孫皓傳》注引《晉陽秋》），曹魏亦僅四百四十餘萬人；《周瑜傳》拆解赤壁曹軍實約二十餘萬眾，糧草後勤才是兵力真正上限。" },
+  { id: "battlefield-duel-50", title: "三國兩軍開打前，雙方大將都會騎馬到場中央報全名單挑五十回合", verdict: "fiction", verdictText: "說書與演義創作", people: ["guanyu", "lvbu"], episode: "QA03",
+    novel: "兩軍陣前戰鼓一響，兩邊大將單騎出陣大喊姓名，大戰五十、三百回合不分勝負，明天再戰。", history: "這是後世說書與《三國演義》的戲劇設計！正史戰場靠團體陣型、長矛牆、弓弩齊射與騎兵包抄；翻遍《三國志》，極少數近身交鋒（如關羽白馬「策馬刺良於萬眾之中」、孫策神亭嶺遇太史慈互奪手戟與頭盔、呂布長安城外與郭汜獨戰）全是高速突襲或遭遇戰，幾秒內分勝負。" },
+  { id: "night-raid-signals", title: "古代夜襲沒有對講機，士兵要咬木片『銜枚禁聲』、用暗號與偽裝旗幟辨敵我", verdict: "true", people: ["caocao"], episode: "QA03", claimLabel: "戰場史實",
+    novel: "黑漆漆的半夜沒有通訊設備與夜視鏡，軍隊偷襲時不怕隊友走散或誤傷自己人嗎？", history: "是真的！古人夜襲靠三關紀律：銜枚禁聲（口咬木片、馬蹄包布）、事先約定暗號口令與臂標燈火訊號，以及熟路嚮導；建安五年（200 年）曹操奇襲烏巢時由許攸帶路，全軍更「皆用袁軍旗幟」偽裝（《武帝紀》注引《曹瞞傳》），遇盤問便稱是袁公派來增援。" },
+  { id: "guagu-huatuo-timeline", title: "關羽刮骨療毒約在 219 年，而華佗早在 208 年就已過世，不可能穿越去動刀", verdict: "true", people: ["guanyu"], episode: "QA03", claimLabel: "史實時間線",
+    novel: "大家都看過華佗幫關羽刮骨療毒，關羽還一邊和馬良下圍棋轉移注意力。", history: "時間線一對就穿幫！《三國志・關羽傳》確有軍醫為關羽「破臂刮骨去毒」，當時他正「割炙引酒，言笑自若」（吃烤肉喝酒），並沒有下圍棋；且華佗約於建安十三年（208 年）遭曹操處死，關羽樊城中矢刮骨約在 219 年前後，相差十一年以上，動刀軍醫並非華佗。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -1221,6 +1273,7 @@ const CANDIDATES = [
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
   { id: "t-guojia", type: "人物", title: "郭嘉來作客：看問題比別人快一步時，怎麼說真話又不怕被討厭？", status: "recording", episode: "EP15" },
+  { id: "t-qa03", type: "生活", title: "聽眾問答 QA03：雲梯霹靂車與倒熱油、八十萬大軍灌水、單挑 50 回合、夜襲暗號與關羽刮骨時間線", status: "aired", episode: "QA03" },
   { id: "t-sp05", type: "故事", title: "年終特輯 SP05：2026 誰最像三國人物？WBC 逆轉勝、徒手攀 101、台股雲霄飛車與 AI 軍師", status: "aired", episode: "SP05" },
   { id: "t-tk02", type: "故事", title: "三國黑科技 TK02：華佗麻沸散、張仲景《傷寒雜病論》、刮骨去毒與五石散", status: "aired", episode: "TK02" },
   { id: "t-tk01", type: "故事", title: "三國黑科技 TK01：馬鈞翻車、損益連弩、水排與蔡侯紙", status: "aired", episode: "TK01" },

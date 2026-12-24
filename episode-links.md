@@ -1068,3 +1068,59 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## 「三顧茅廬」劉備主題曲（聖誕爵士版）MV
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「劉備三顧茅廬」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=sangu
+🔍 「『如魚得水』原本是劉備用來安撫關羽、張飛吃醋的三國正史名句」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=yushui-original
+📖 成語「三顧茅廬」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=sangu
+🏮 官網首頁 → https://sanguo-dont-act.pages.dev/?from=yt
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「劉備三顧茅廬」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=sangu
+🔍 「『如魚得水』原本是劉備用來安撫關羽、張飛吃醋的三國正史名句」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=yushui-original
+📖 成語「三顧茅廬」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=sangu
+🏮 官網首頁 → https://sanguo-dont-act.pages.dev/?from=spotify
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
+---
+
+## QA03 聽眾問答番外篇③
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「三國攻城會用『霹靂車』發石機，守城時也會往下倒滾燙的熱油」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=piliche-hot-oil
+🔍 「三國後期魏蜀吳總人口各僅數百萬，『八十萬大軍』根本湊不出來」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=sanguo-population-army
+📖 成語「刮骨療毒」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=guaguliaodu
+📖 成語「銜枚疾走」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=xianmeijizou
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「三國攻城會用『霹靂車』發石機，守城時也會往下倒滾燙的熱油」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=piliche-hot-oil
+🔍 「三國後期魏蜀吳總人口各僅數百萬，『八十萬大軍』根本湊不出來」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=sanguo-population-army
+📖 成語「刮骨療毒」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=guaguliaodu
+📖 成語「銜枚疾走」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=xianmeijizou
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
