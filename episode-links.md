@@ -1124,3 +1124,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## EP15 郭嘉來作客
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 郭嘉人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=yt#p=guojia
+🔍 「郭嘉死前留下神秘錦囊『遺計定遼東』，讓曹操不戰收服公孫康、拿下袁尚袁熙」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=guojia-yiji-liaodong
+🔍 「郭嘉在官渡之戰前才臨時獻上『十勝十敗論』，把袁紹的十個弱點分析給曹操」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=guojia-shisheng
+📖 成語「兵貴神速」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=bingguishensu
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 郭嘉人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=spotify#p=guojia
+🔍 「郭嘉死前留下神秘錦囊『遺計定遼東』，讓曹操不戰收服公孫康、拿下袁尚袁熙」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=guojia-yiji-liaodong
+🔍 「郭嘉在官渡之戰前才臨時獻上『十勝十敗論』，把袁紹的十個弱點分析給曹操」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=guojia-shisheng
+📖 成語「兵貴神速」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=bingguishensu
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+

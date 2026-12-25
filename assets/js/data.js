@@ -21,13 +21,27 @@ const HOSTS = [
 /* ---------------- 📻 節目單集 ---------------- */
 const EPISODES = [
   {
-    code: "EP15", type: "ep", status: "upcoming", person: "",
-    title: "郭嘉來作客",
-    question: "當你看問題比別人快一步、甚至指出老闆沒想到的盲點時，怎麼說真話、又不怕被討厭？",
+    code: "EP16", type: "ep", status: "upcoming", person: "",
+    title: "孫策來作客",
+    question: "當你衝得比誰都快、卻因為太過自信與脾氣暴躁而埋下危機時，怎麼學會停下來保護自己？",
     lesson: "",
-    desc: "第 15 集預告！曹操最信任的天才軍師郭嘉要來作客！當你看問題比別人快一步、甚至指出老闆沒想到的盲點時，怎麼說真話、又不怕被討厭？",
+    desc: "第 16 集預告！江東小霸王孫策要來作客！當你衝得比誰都快、卻因為太過自信與脾氣暴躁而埋下危機時，怎麼學會停下來保護自己？",
     date: "", length: "", youtube: "", spotify: "",
-    related: { people: ["caocao"], idioms: [], stories: ["bailangshan-yiyu"] }
+    related: { people: ["zhouyu", "sunquan", "xiaoqiao"], idioms: [], stories: [] }
+  },
+  {
+    code: "EP15", type: "ep", status: "published", person: "guojia",
+    title: "郭嘉來作客",
+    question: "「他在，曹操就不會輸掉赤壁？」讓曹操懷念一輩子的 38 歲天才軍師郭嘉！",
+    lesson: "看事情比大家快一步、看出對手盲點時，怎麼把難聽的真話講到老闆與團隊心坎裡。",
+    desc: "三十八歲就病逝的天才軍師郭嘉來作客！從早年北見袁紹看出其「好謀無決」轉投曹操、建安二年提出「十勝十敗論」、遠征烏桓主張「留輜重、兵貴神速」奇襲柳城，到「遺計定遼東」是不是演義神秘錦囊與赤壁若郭嘉在曹操會不會輸，一起聽天才軍師郭嘉親自說真話！",
+    date: "2026-12-25", length: "20:24",
+    youtube: "ghxq47HLSN0", spotify: "0fXg4fWonyrg5nJ5QAc5dV",
+    related: {
+      people: ["guojia", "caocao"],
+      idioms: ["bingguishensu", "haomouwujue"],
+      stories: ["guojia-yiji-liaodong", "guojia-shisheng", "guojia-wuhuan", "guojia-chenqun", "bailangshan-yiyu"]
+    }
   },
   {
     code: "QA03", type: "sp", label: "聽眾問答", status: "published", person: "",
@@ -668,6 +682,22 @@ const PEOPLE = [
     quizBlurb: "你不靠虛名或嘴上功夫搶鋒頭，而是默默把基本功練到最好；只要關鍵時刻到來，一出手就能讓全場驚嘆！"
   },
   {
+    id: "guojia", name: "郭嘉", zi: "奉孝", faction: "wei", life: "170－207", role: "guest", episode: "EP15",
+    tags: ["軍祭酒", "十勝十敗", "兵貴神速"],
+    oneLine: "曹操最信任的天才軍師，官至軍祭酒、受封洧陽亭侯，主張「兵貴神速」奇襲烏桓，可惜 38 歲英年早逝。",
+    history: [
+      "早年北見袁紹，看出其「好謀無決」而離開；後經荀彧舉薦入仕曹操，官至軍祭酒，受封洧陽亭侯（《三國志・郭嘉傳》）。",
+      "建安二年（197 年）提出「十勝十敗」說分析曹袁優劣，比官渡之戰早了三年（《三國志・郭嘉傳》裴松之注引《傅子》）。",
+      "建安十二年（207 年）遠征烏桓時，斷言劉表不敢讓劉備襲許都，並主張「留輜重、兵貴神速」奇襲柳城，在嚮導田疇帶領下鑿山開路（《三國志・郭嘉傳》）。",
+      "陳群曾「數廷訴嘉」（出自《郭嘉傳》，非《陳群傳》），曹操卻依然賞識他；郭嘉建安十二年還師途中病逝，年三十八歲（《三國志・郭嘉傳》）。"
+    ],
+    myths: [
+      { novel: "郭嘉病逝前留下神秘錦囊「遺計定遼東」，讓公孫康自動斬下袁尚、袁熙首級。", truth: "遼東沒有「遺計」！「緩之使自相圖」是曹操自己的判斷——「吾方使康斬送尚、熙首，不煩兵矣」，九月引兵自柳城還，當月公孫康就斬尚、熙送首（《三國志・郭嘉傳》《武帝紀》）。" },
+      { novel: "官渡之戰前夕才提出「十勝十敗論」，且遠征烏桓時一路都缺水忍飢。", truth: "「十勝十敗」說見於《郭嘉傳》裴注引《傅子》，實際提出於建安二年（197 年），比官渡之戰早了三年；「沙地缺水忍飢」則是遠征烏桓還師途中的事。" }
+    ],
+    quizBlurb: "你看事情總是比大家快一步，總能在關鍵時刻指出團隊沒注意到的盲點；你不拘小節卻洞察人心，總能把直率的建議說進別人心坎裡！"
+  },
+  {
     id: "caocao", name: "曹操", zi: "孟德", faction: "wei", life: "155－220", role: "host", episode: "EP10",
     tags: ["主持人", "唯才是舉", "詩人"],
     oneLine: "節目主持人之一。統一北方的政治家、軍事家，也是傑出的詩人。",
@@ -1050,6 +1080,20 @@ const IDIOMS = [
     story: "古代夜襲沒有無線電或夜視鏡，最怕隊伍講話暴露行蹤！《周禮》等古籍記載古代軍隊夜行突襲會下令「銜枚」——讓士兵嘴裡咬著兩端綁繩繞過腦後的木片（「枚」），再用布包住馬蹄防聲響，搭配約定好的暗號口令、臂標旗幟與熟路嚮導，才能在黑夜裡靜悄悄摸進敵營。",
     example: "半夜大家都睡著時，我們躡手躡腳去廚房倒水，簡直就像古代夜襲士兵銜枚疾走一樣安靜！",
     people: ["caocao"], episode: "QA03"
+  },
+  {
+    id: "bingguishensu", word: "兵貴神速", sourceType: "history", source: "《三國志・魏書・郭嘉傳》",
+    meaning: "用兵貴在行動迅速、搶在對手還沒準備好之前出擊（原文作「兵貴神速」）。",
+    story: "建安十二年（207 年）曹操準備遠征北方烏桓，不少將領擔心後方劉表、劉備偷襲許都；郭嘉精準判斷劉表不敢重用劉備，並主張「兵貴神速」，建議留下笨重的糧草輜重、輕裝急行掩其不意，成功奇襲柳城。",
+    example: "收到校外教學臨時改期通知後，班長兵貴神速地重新通知每位同學，半小時就完成確認。",
+    people: ["guojia", "caocao"], episode: "EP15"
+  },
+  {
+    id: "haomouwujue", word: "好謀無決", sourceType: "history", source: "《三國志・魏書・郭嘉傳》裴注引《傅子》",
+    meaning: "很喜歡思考各種計畫與方案，但真正該做決定時卻猶豫不決、錯失良機。",
+    story: "郭嘉二十多歲曾北上拜見當時勢力最龐大的袁紹，觀察數十天後，他看出袁紹雖然表面禮賢下士，實際上卻「多端寡要，好謀無決」，很難成就大事，於是果斷離開，後來經荀彧推薦成為曹操最信任的軍師。",
+    example: "討論園遊會攤位時如果只是好謀無決、遲遲不拍板定案，等到活動快開始就會來不及準備。",
+    people: ["guojia"], episode: "EP15"
   }
 ];
 
@@ -1253,7 +1297,15 @@ const STORIES = [
   { id: "night-raid-signals", title: "古代夜襲沒有對講機，士兵要咬木片『銜枚禁聲』、用暗號與偽裝旗幟辨敵我", verdict: "true", people: ["caocao"], episode: "QA03", claimLabel: "戰場史實",
     novel: "黑漆漆的半夜沒有通訊設備與夜視鏡，軍隊偷襲時不怕隊友走散或誤傷自己人嗎？", history: "是真的！古人夜襲靠三關紀律：銜枚禁聲（口咬木片、馬蹄包布）、事先約定暗號口令與臂標燈火訊號，以及熟路嚮導；建安五年（200 年）曹操奇襲烏巢時由許攸帶路，全軍更「皆用袁軍旗幟」偽裝（《武帝紀》注引《曹瞞傳》），遇盤問便稱是袁公派來增援。" },
   { id: "guagu-huatuo-timeline", title: "關羽刮骨療毒約在 219 年，而華佗早在 208 年就已過世，不可能穿越去動刀", verdict: "true", people: ["guanyu"], episode: "QA03", claimLabel: "史實時間線",
-    novel: "大家都看過華佗幫關羽刮骨療毒，關羽還一邊和馬良下圍棋轉移注意力。", history: "時間線一對就穿幫！《三國志・關羽傳》確有軍醫為關羽「破臂刮骨去毒」，當時他正「割炙引酒，言笑自若」（吃烤肉喝酒），並沒有下圍棋；且華佗約於建安十三年（208 年）遭曹操處死，關羽樊城中矢刮骨約在 219 年前後，相差十一年以上，動刀軍醫並非華佗。" }
+    novel: "大家都看過華佗幫關羽刮骨療毒，關羽還一邊和馬良下圍棋轉移注意力。", history: "時間線一對就穿幫！《三國志・關羽傳》確有軍醫為關羽「破臂刮骨去毒」，當時他正「割炙引酒，言笑自若」（吃烤肉喝酒），並沒有下圍棋；且華佗約於建安十三年（208 年）遭曹操處死，關羽樊城中矢刮骨約在 219 年前後，相差十一年以上，動刀軍醫並非華佗。" },
+  { id: "guojia-yiji-liaodong", title: "郭嘉死前留下神秘錦囊『遺計定遼東』，讓曹操不戰收服公孫康、拿下袁尚袁熙", verdict: "fiction", verdictText: "正史沒有遺計", people: ["guojia", "caocao"], episode: "EP15",
+    novel: "《三國演義》寫郭嘉病逝前交給曹操一封錦囊遺計，預言只要按兵不動，遼東公孫康就會斬殺袁尚、袁熙獻上首級。", history: "遼東沒有「遺計」！《三國志・郭嘉傳》與〈武帝紀〉記載，郭嘉在建安十二年（207 年）遠征烏桓還師途中病逝、年三十八歲；「緩之使自相圖」是曹操自己的判斷——曹操說「吾方使康斬送尚、熙首，不煩兵矣」，九月引兵自柳城還，當月公孫康果然斬下袁尚、袁熙首級送來。" },
+  { id: "guojia-shisheng", title: "郭嘉在官渡之戰前才臨時獻上『十勝十敗論』，把袁紹的十個弱點分析給曹操", verdict: "adapted", verdictText: "確有此說，但早了三年", people: ["guojia", "caocao"], episode: "EP15", claimLabel: "常見說法",
+    novel: "官渡之戰開打前夕，郭嘉拿著「十勝十敗論」把袁紹的十個弱點一條條算給曹操聽，替曹軍注入強心針。", history: "《三國志・郭嘉傳》裴松之注引《傅子》確實記載郭嘉提出「十勝十敗」說，但時間點其實在建安二年（197 年）討伐呂布前不久，比建安五年（200 年）的官渡之戰足足早了三年！" },
+  { id: "guojia-wuhuan", title: "遠征烏桓時，郭嘉斷言劉表不敢襲許都並主張『留輜重、兵貴神速』奇襲柳城", verdict: "true", people: ["guojia", "caocao"], episode: "EP15", claimLabel: "正史記載",
+    novel: "遠征烏桓路途遙遠，郭嘉說服曹操不必擔心後方，丟下笨重糧車輕裝狂衝奇襲柳城，沿途還忍飢挨餓。", history: "《三國志・郭嘉傳》明確記載郭嘉斷言劉表不敢讓劉備襲擊許都，並主張「留輜重、兵貴神速」奇襲柳城，原文「輕任之則備不為用」與「掩其不意」都是正史原文；當時盧龍古道是在嚮導田疇帶領下鑿山開路，而「沙地缺水忍飢」則是還師途中的事。" },
+  { id: "guojia-chenqun", title: "陳群屢次當廷檢舉郭嘉『數廷訴嘉』，這段史料其實出自《郭嘉傳》而非《陳群傳》", verdict: "true", people: ["guojia", "caocao"], episode: "EP15", claimLabel: "史料出處",
+    novel: "常聽說以剛正出名的陳群屢次檢舉郭嘉行為不檢點，很多人以為這段一定寫在陳群自己的傳記裡。", history: "陳群「數廷訴嘉」確有其事，但這段記載其實出自《三國志・郭嘉傳》，而不是《陳群傳》！面對陳群一再彈劾，郭嘉坦然自若，曹操不但沒有疏遠郭嘉，反而更加看重他不拘小節的遠見與才能，同時也敬重陳群堅守法紀的態度。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -1266,13 +1318,14 @@ const CANDIDATES = [
   { id: "lvmeng", name: "呂蒙", faction: "wu", teaser: "從不讀書到讓人刮目相看，白衣渡江的主角。" },
   { id: "jiangwei", name: "姜維", faction: "shu", teaser: "諸葛亮的接班人，一個人扛起北伐。" },
   { id: "dongzhuo", name: "董卓", faction: "qun", teaser: "大反派也有話要說？" },
-  { id: "guojia", name: "郭嘉", faction: "wei", teaser: "曹操最信任的天才軍師。" },
+  { id: "xunyu", name: "荀彧", faction: "wei", teaser: "被曹操稱為「吾之子房」的王佐之才，為什麼最後卻分道揚鑣？" },
   { id: "zhangliao", name: "張遼", faction: "wei", teaser: "逍遙津八百破十萬，連孫權都差點被他抓走！" }
 ];
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
-  { id: "t-guojia", type: "人物", title: "郭嘉來作客：看問題比別人快一步時，怎麼說真話又不怕被討厭？", status: "recording", episode: "EP15" },
+  { id: "t-sunce", type: "人物", title: "孫策來作客：衝得比誰都快、卻因太過自信與脾氣暴躁埋下危機時，怎麼保護自己？", status: "recording", episode: "EP16" },
+  { id: "t-guojia", type: "人物", title: "郭嘉來作客：看問題比別人快一步時，怎麼說真話又不怕被討厭？", status: "aired", episode: "EP15" },
   { id: "t-qa03", type: "生活", title: "聽眾問答 QA03：雲梯霹靂車與倒熱油、八十萬大軍灌水、單挑 50 回合、夜襲暗號與關羽刮骨時間線", status: "aired", episode: "QA03" },
   { id: "t-sp05", type: "故事", title: "年終特輯 SP05：2026 誰最像三國人物？WBC 逆轉勝、徒手攀 101、台股雲霄飛車與 AI 軍師", status: "aired", episode: "SP05" },
   { id: "t-tk02", type: "故事", title: "三國黑科技 TK02：華佗麻沸散、張仲景《傷寒雜病論》、刮骨去毒與五石散", status: "aired", episode: "TK02" },
@@ -1309,7 +1362,7 @@ const PERSONA_QUIZ = [
   { q: "分組報告，大家都不想當組長，你會……", options: [
     { t: "我來！先幫大家分工。", p: ["sunquan", "liubei", "lusu"] },
     { t: "我負責最難的部分，交給我。", p: ["zhaoyun", "guanyu", "huangyueying", "huangzhong"] },
-    { t: "先觀察一下，等最好的時機再出手。", p: ["simayi", "luxun", "liushan"] },
+    { t: "先觀察一下，等最好的時機再出手。", p: ["simayi", "luxun", "liushan", "guojia"] },
     { t: "誰的組最強，我就去哪一組！", p: ["lvbu"] } ] },
   { q: "朋友考得比你好，你心裡想……", options: [
     { t: "好厲害！我要問他怎麼讀的。", p: ["zhouyu", "liubei"] },
@@ -1318,13 +1371,13 @@ const PERSONA_QUIZ = [
     { t: "我會默默努力，讓大家刮目相看。", p: ["luxun", "sunquan", "huangyueying", "huangzhong"] } ] },
   { q: "被別人誤會的時候，你通常……", options: [
     { t: "當場大聲說清楚！", p: ["zhangfei", "guanyu"] },
-    { t: "先冷靜，用行動證明自己。", p: ["luxun", "zhaoyun", "huangyueying"] },
+    { t: "先冷靜，用行動證明自己。", p: ["luxun", "zhaoyun", "huangyueying", "guojia"] },
     { t: "笑笑不生氣，時間會證明一切。", p: ["simayi", "zhouyu", "liushan"] },
     { t: "找大家一起聊聊，把話講開。", p: ["liubei", "sunquan", "lusu"] } ] },
   { q: "你最喜歡的下課活動是……", options: [
     { t: "打球、跑步，動起來最開心！", p: ["zhangfei", "lvbu"] },
     { t: "彈琴、畫畫，做點有美感的事。", p: ["zhouyu"] },
-    { t: "下棋、玩策略遊戲。", p: ["simayi", "luxun", "huangyueying"] },
+    { t: "下棋、玩策略遊戲。", p: ["simayi", "luxun", "huangyueying", "guojia"] },
     { t: "和一大群朋友聊天。", p: ["liubei", "sunquan"] },
     { t: "幫老師或同學的忙。", p: ["zhaoyun", "guanyu"] } ] },
   { q: "朋友跟你借了東西一直沒還，你會……", options: [
@@ -1335,11 +1388,11 @@ const PERSONA_QUIZ = [
   { q: "如果你有一個超能力，你想要……", options: [
     { t: "永遠不會害怕。", p: ["zhaoyun", "huangzhong"] },
     { t: "天下無敵的力量。", p: ["lvbu", "guanyu"] },
-    { t: "看穿每個人在想什麼。", p: ["simayi", "zhouyu"] },
+    { t: "看穿每個人在想什麼。", p: ["simayi", "zhouyu", "guojia"] },
     { t: "讓大家都願意跟我一起努力。", p: ["liubei", "sunquan", "lusu", "liushan"] },
     { t: "生氣時能瞬間冷靜。", p: ["zhangfei", "luxun"] } ] },
   { q: "你最想聽到別人怎麼稱讚你？", options: [
-    { t: "「有你在，我就放心了。」", p: ["zhaoyun", "liubei"] },
+    { t: "「有你在，我就放心了。」", p: ["zhaoyun", "liubei", "guojia"] },
     { t: "「你說到做到，超有信用！」", p: ["guanyu"] },
     { t: "「你好有耐心，好沉得住氣。」", p: ["simayi", "luxun"] },
     { t: "「你好有才華，又很大方！」", p: ["zhouyu", "huangyueying", "lusu"] },
@@ -1726,7 +1779,7 @@ const TIMELINE = [
     capitals: ["xu", "ye"],
     battle: "guandu",
     marks: [],
-    guests: ["caocao", "guanyu", "liubei", "sunquan"]
+    guests: ["caocao", "guojia", "guanyu", "liubei", "sunquan"]
   },
   {
     year: 208, era: "建安十三年（東漢）", title: "赤壁之戰",

@@ -360,8 +360,8 @@ python -m http.server 8765
 - 市集攤位的貨物偏小（攤位頂棚會擋住），站長說要的話可以把頂棚架高或把貨放大。
 - 遊戲中心「你是誰」卡片的頭像離「進入」有點近；手機上投壺的人物偏小、「最佳」紀錄會換行。
 - 建議過但還沒做的遊戲：**史官快問快答**（限時判斷真假，題目可直接用 `STORIES`）。
-- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05、SP04、MV05、SB06、EP13、TK01、QA02、MV06、CY02、EP14、TK02、SP05、MV07、QA03 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
-- EP15（郭嘉來作客）是 `upcoming`，上架時照 §4 處理（EP15 上架記得從 `CANDIDATES` 移除 `guojia`、新增 `PEOPLE` 條目 `guojia`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
+- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05、SP04、MV05、SB06、EP13、TK01、QA02、MV06、CY02、EP14、TK02、SP05、MV07、QA03、EP15 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
+- EP16（孫策來作客）是 `upcoming`，上架時照 §4 處理（EP16 上架記得從 `CANDIDATES` 移除 `sunce`、新增 `PEOPLE` 條目 `sunce`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
 
 ## 13. 更新紀錄
 
@@ -422,5 +422,6 @@ python -m http.server 8765
 | 2026-12-22 | EP14 黃忠來作客（12/18，`jCygNkJLWwQ`／Spotify `4oIIPUH8OwQgQxOYJCfy7u`）與 TK02 三國黑科技②（12/21，`GntYkoyRAAw`／Spotify `5NaZl5LiDqzsOtxI67STRX`）上架：新增 `PEOPLE` 黃忠與武將卡圖 `huangzhong.webp`、3 則成語（百步穿楊、老當益壯、五禽戲）、6 則史實查核、移除候選人 `huangzhong`、補 `PERSONA_QUIZ` 選項、新增 `EP15` 郭嘉預告與點播台條目，並更新 `sitemap.xml` 與 `episode-links.md` |
 | 2026-12-22 | SP05 2026 年終盤點特別企劃上架（`qgKv2IJUcUk`／Spotify `0TM9zwnf5IApvT7hOeUgYC`）：新增 `SP05` 集數、1 則名句典故（隆中對）、3 則史實查核（赤壁水軍八十萬眾、官渡七十萬對七萬、諸葛亮二十七歲隆中對）、點播台 `t-sp05` 條目並同步 `episode-links.md` |
 | 2026-12-24 | 劉備主題曲（聖誕爵士版）《三顧茅廬》MV（`MV07`，12/23，`MKJewD3chdk`）與 QA03 聽眾問答番外篇③（12/24，`ObswJRoiiUA`／Spotify `4igheBBGhGnQ841iuTlFwT`）上架：新增 `MV07` 與 `QA03` 集數、2 則成語（刮骨療毒、銜枚疾走）、5 則史實查核（霹靂車與守城熱油、三國人口戶籍與八十萬大軍、大將單挑五十回合、夜襲銜枚暗號與烏巢偽裝旗幟、關羽刮骨與華佗時間線）、點播台 `t-qa03` 條目，並更新 `sitemap.xml` 與 `episode-links.md` |
+| 2026-12-25 | EP15 郭嘉來作客上架（`ghxq47HLSN0`／Spotify `0fXg4fWonyrg5nJ5QAc5dV`）：新增 `PEOPLE` 郭嘉與武將卡圖 `guojia.webp`、2 則成語（兵貴神速、好謀無決）、4 則史實查核（遺計定遼東、十勝十敗論、遠征烏桓兵貴神速、陳群數廷訴嘉出處）、移除候選人 `guojia` 並補上 `xunyu`、更新 `t-guojia` 為 `aired`、新增 `EP16` 孫策預告與 `t-sunce`、補 `PERSONA_QUIZ` 選項與官渡之戰時間軸來賓，並更新 `sitemap.xml` 與 `episode-links.md` |
 
 > 每次完成一批更新，請在上表新增一行（日期用 YYYY-MM-DD）。
