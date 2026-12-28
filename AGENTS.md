@@ -357,7 +357,7 @@ python -m http.server 8765
 - 吃子棋：規則在 `tryPlay()`／`legal()`（提子、禁著點、打劫），電腦是簡單的啟發式。
 
 ### 12.6 待辦與已知小問題（可以優先處理）
-- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05、SP04、MV05、SB06、EP13、TK01、QA02、MV06、CY02、EP14、TK02、SP05、MV07、QA03、EP15 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
+- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05、SP04、MV05、SB06、EP13、TK01、QA02、MV06、CY02、EP14、TK02、SP05、MV07、QA03、EP15、TK03 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
 - EP16（孫策來作客）是 `upcoming`，上架時照 §4 處理（EP16 上架記得從 `CANDIDATES` 移除 `sunce`、新增 `PEOPLE` 條目 `sunce`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
 
 ## 13. 更新紀錄
@@ -422,5 +422,6 @@ python -m http.server 8765
 | 2026-12-24 | 劉備主題曲（聖誕爵士版）《三顧茅廬》MV（`MV07`，12/23，`MKJewD3chdk`）與 QA03 聽眾問答番外篇③（12/24，`ObswJRoiiUA`／Spotify `4igheBBGhGnQ841iuTlFwT`）上架：新增 `MV07` 與 `QA03` 集數、2 則成語（刮骨療毒、銜枚疾走）、5 則史實查核（霹靂車與守城熱油、三國人口戶籍與八十萬大軍、大將單挑五十回合、夜襲銜枚暗號與烏巢偽裝旗幟、關羽刮骨與華佗時間線）、點播台 `t-qa03` 條目，並更新 `sitemap.xml` 與 `episode-links.md` |
 | 2026-12-25 | EP15 郭嘉來作客上架（`ghxq47HLSN0`／Spotify `0fXg4fWonyrg5nJ5QAc5dV`）：新增 `PEOPLE` 郭嘉與武將卡圖 `guojia.webp`、2 則成語（兵貴神速、好謀無決）、4 則史實查核（遺計定遼東、十勝十敗論、遠征烏桓兵貴神速、陳群數廷訴嘉出處）、移除候選人 `guojia` 並補上 `xunyu`、更新 `t-guojia` 為 `aired`、新增 `EP16` 孫策預告與 `t-sunce`、補 `PERSONA_QUIZ` 選項與官渡之戰時間軸來賓，並更新 `sitemap.xml` 與 `episode-links.md` |
 | 2026-12-28 | 全站內容與導覽深度優化：點播台 `TOPICS` 新增 6 筆「募集中」題目並新增「已播出」摺疊／展開鈕（預設顯示最新 6 筆）、更新過時黃忠候選提示文案；地圖時間軸（`TIMELINE`／`map.js`）西元 219 年串聯「定軍山之戰」雙向入口並補齊赤壁／五丈原／魏滅蜀來賓；三國城池 11 處 `CITY_SPOTS` 全面補齊延伸收聽與查核連結；人物測驗平衡黃忠題項權重；首頁小百科升級為對稱六宮格（新增人物關係圖、地圖時間軸、東漢城池入口），戲台燈籠點擊升級為「🏮 戲台燈籠成語籤」對話框（含考卷防雷提醒與單集直連）；`episodes.html` 新增四大「🎯 主題聽單推薦」（新手入坑、考卷防雷、赤壁全視角、科學與軍師腦力，支援 `#list=` 網址） |
+| 2026-12-28 | TK03 三國黑科技③上架（`p688QcAMepw`／Spotify `51LcAUOBxTEQ6bsqVTrN8P`）：新增 `TK03` 集數、1 則成語（鐵鎖橫江）、4 則史實查核（黃蓋赤壁戰船兩條史料、王濬連舫跑馬與燒斷鐵鎖、水密隔艙雛形與宋代成熟、衛溫諸葛直無羅盤遠航夷洲）、更新點播台 `t-tk03` 為已播出（`aired`）並補上 `t-tk04` 募集題目，更新 `sitemap.xml` 與 `episode-links.md` |
 
 > 每次完成一批更新，請在上表新增一行（日期用 YYYY-MM-DD）。

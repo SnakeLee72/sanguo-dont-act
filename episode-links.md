@@ -1152,3 +1152,29 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## TK03 三國黑科技③
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「黃蓋火燒赤壁到底用幾艘戰船？『數十艘蒙衝鬥艦』與『輕利艦十舫』不能混在一起」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=chibi-mengchong
+🔍 「晉將王濬用草人木筏拔鐵錐、麻油巨炬燒斷長江鐵鎖，連舫巨艦上還能跑馬」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=wangjun-tiesuo
+📖 成語「鐵鎖橫江」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=tiesuohengjiang
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「黃蓋火燒赤壁到底用幾艘戰船？『數十艘蒙衝鬥艦』與『輕利艦十舫』不能混在一起」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=chibi-mengchong
+🔍 「晉將王濬用草人木筏拔鐵錐、麻油巨炬燒斷長江鐵鎖，連舫巨艦上還能跑馬」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=wangjun-tiesuo
+📖 成語「鐵鎖橫江」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=tiesuohengjiang
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
