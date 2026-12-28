@@ -39,8 +39,13 @@
   .g-wrap > * { min-width: 0; }
   .g-stage { border-radius: 18px; overflow: hidden; border: 3px solid var(--gold); box-shadow: var(--shadow); background: var(--curtain-deep); }
   .g-stage canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
-  .hud { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 14px; background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; }
+  .hud { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 14px; background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; }
+  .hud span { white-space: nowrap; }
   .hud b { color: var(--curtain); font-size: 17px; }
+  @media (max-width: 520px) {
+    .hud { gap: 6px 10px; font-size: 12.5px; padding: 8px 10px; }
+    .hud b { font-size: 15px; }
+  }
   .g-tip { font-size: 14px; color: var(--muted); padding: 8px 14px 12px; background: var(--paper); }
   .g-side .card { padding: 18px; }
   .g-side h3 { font-size: 19px; margin-bottom: 8px; }

@@ -81,6 +81,25 @@
   .guess button:hover { border-color: var(--curtain); }
   .reveal { border-radius: 12px; background: var(--paper-2); padding: 12px 14px; }
   .progress { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+  .trap-note { font-size: 13px; color: #8B2214; background: #FFF0EC; border: 1px solid #F2B5A7; border-radius: 8px; padding: 4px 10px; font-weight: 700; }
+  .rel-wrap { display: grid; gap: 16px; }
+  .rel-board { padding: 12px; overflow: hidden; background: linear-gradient(180deg, #FBF4E4, #F1E3C6); border: 2px solid var(--gold); }
+  .rel-board svg { display: block; width: 100%; height: auto; }
+  .rel-line { stroke-width: 2.6; fill: none; transition: opacity .18s, stroke-width .18s; }
+  .rel-line.k-lord { stroke: #8A2323; }
+  .rel-line.k-ally { stroke: #2E7D5B; stroke-dasharray: 6 4; }
+  .rel-line.k-family { stroke: #C95B7A; }
+  .rel-line.k-rival { stroke: #4B5563; stroke-dasharray: 3 3; }
+  .rel-node { cursor: pointer; transition: opacity .18s; }
+  .rel-node text { font-family: var(--head); font-size: 14px; font-weight: 700; fill: #2A1F1A; pointer-events: none; }
+  .rel-lbl { font-size: 11px; fill: #4E3B2B; font-weight: 700; pointer-events: none; }
+  .rel-dim { opacity: .16; }
+  .rel-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); padding: 4px 6px 0; }
+  .rel-legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid #8A2323; vertical-align: middle; margin-right: 5px; }
+  .rel-legend i.ally { border-color: #2E7D5B; border-top-style: dashed; }
+  .rel-legend i.family { border-color: #C95B7A; }
+  .rel-legend i.rival { border-color: #4B5563; border-top-style: dotted; }
+  .rel-card { padding: 14px 16px; display: grid; gap: 6px; border-left: 4px solid var(--gold); }
 </style>
 </head>
 <body data-page="wiki">
@@ -97,6 +116,7 @@
     <div class="wrap">
       <nav class="tabs" role="tablist" aria-label="小百科分類">
         <a href="#people" data-tab="people" role="tab">👤 人物</a>
+        <a href="#relations" data-tab="relations" role="tab">🕸️ 人物關係圖</a>
         <a href="#idioms" data-tab="idioms" role="tab">📖 成語</a>
         <a href="#stories" data-tab="stories" role="tab">🔍 史實查核</a>
       </nav>

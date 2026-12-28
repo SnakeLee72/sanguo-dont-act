@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>史官快問快答｜三國別演了</title>
+<meta name="description" content="限時 60 秒或 10 題認證考！用《三國別演了》上百則史實查核題庫，快判哪些是正史有載、史實改編、還是小說虛構。" />
+<!-- meta:start -->
+<link rel="canonical" href="https://sanguo-dont-act.pages.dev/flash" />
+<link rel="icon" href="assets/img/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta name="theme-color" content="#4D1414" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="三國別演了" />
+<meta property="og:locale" content="zh_TW" />
+<meta property="og:title" content="史官快問快答｜三國別演了" />
+<meta property="og:description" content="限時 60 秒極速打假！用《三國別演了》史實查核題庫，測測你是陳壽親傳大史官，還是被演義帶風向？" />
+<meta property="og:url" content="https://sanguo-dont-act.pages.dev/flash" />
+<meta property="og:image" content="https://sanguo-dont-act.pages.dev/assets/img/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="史官快問快答｜三國別演了" />
+<meta name="twitter:description" content="限時 60 秒極速打假！快判正史有載、史實改編還是小說虛構。" />
+<meta name="twitter:image" content="https://sanguo-dont-act.pages.dev/assets/img/og-image.png" />
+<link rel="preconnect" href="https://script.google.com" crossorigin />
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
+<link rel="preconnect" href="https://i.ytimg.com" />
+<!-- meta:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/site.css" />
+<style>
+  .fl-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
+  .fl-modes { display: grid; gap: 14px; }
+  @media (min-width: 640px) { .fl-modes { grid-template-columns: 1fr 1fr; } }
+  .fl-mode { text-align: left; padding: 22px; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 8px; transition: transform .18s, border-color .18s; }
+  .fl-mode:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .fl-mode .m-ico { font-size: 30px; }
+  .fl-mode h2 { font-size: 24px; color: var(--curtain-dark); }
+  .fl-mode .m-best { margin-top: auto; font-size: 13px; color: var(--curtain); font-weight: 700; padding-top: 6px; }
+  .fl-hud { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 16px; background: var(--curtain-deep); color: #FFF4DE; font-weight: 700; font-size: 14px; }
+  .fl-hud .h-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .fl-hud b { color: var(--lantern); font-size: 19px; }
+  .fl-timer-bar { height: 8px; border-radius: 999px; background: rgba(77,20,20,.14); overflow: hidden; }
+  .fl-timer-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--bad), var(--gold), var(--ok)); transition: width .2s linear; }
+  .fl-card { padding: 22px; display: grid; gap: 14px; border: 2px solid var(--gold); }
+  .fl-q { font-family: var(--head); font-size: clamp(22px, 4vw, 30px); line-height: 1.35; color: var(--curtain-dark); }
+  .fl-claim { background: #FFF5EE; border-left: 4px solid var(--curtain); padding: 12px 14px; border-radius: 0 12px 12px 0; font-size: 15.5px; line-height: 1.65; }
+  .fl-btns { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 560px) { .fl-btns { grid-template-columns: repeat(3, 1fr); } }
+  .fl-btn { min-height: 58px; padding: 12px 10px; border-radius: 14px; border: 2px solid var(--line); background: #fff; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform .12s, border-color .12s, background .12s; }
+  .fl-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--curtain); background: var(--paper-2); }
+  .fl-btn:disabled { cursor: default; opacity: .7; }
+  .fl-btn.pick-ok { background: #E3F5EA; border-color: var(--ok); color: #165B38; opacity: 1; }
+  .fl-btn.pick-bad { background: #FFE6E1; border-color: var(--bad); color: #8B2214; opacity: 1; }
+  .fl-btn kbd { display: none; font-size: 11px; padding: 1px 5px; border-radius: 4px; background: var(--paper-2); border: 1px solid var(--line); color: var(--muted); }
+  @media (hover: hover) { .fl-btn kbd { display: inline-block; } }
+  .fl-feedback { padding: 14px 16px; border-radius: 14px; display: grid; gap: 8px; }
+  .fl-feedback.ok { background: #E6F6EC; border: 1.5px solid #96CFAF; }
+  .fl-feedback.bad { background: #FFF0EC; border: 1.5px solid #F0B4A6; }
+  .fl-say { display: flex; gap: 10px; align-items: center; font-size: 14.5px; background: rgba(255,255,255,.72); padding: 8px 12px; border-radius: 12px; }
+  .fl-res { padding: 24px; display: grid; gap: 14px; text-align: center; border: 2px solid var(--gold); }
+  .fl-res h2 { font-size: clamp(28px, 5vw, 38px); color: var(--curtain); }
+  .fl-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .fl-stats > div { background: var(--paper-2); border-radius: 14px; padding: 12px 8px; }
+  .fl-stats b { display: block; font-family: var(--head); font-size: 26px; color: var(--curtain); }
+  .fl-stats span { font-size: 12.5px; color: var(--muted); }
+  .fl-review { text-align: left; display: grid; gap: 10px; margin-top: 4px; }
+  .fl-rev-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 6px; font-size: 14px; }
+  .fl-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+</style>
+</head>
+<body data-page="flash">
+<main>
+  <section class="page-hero">
+    <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span><span class="lantern"></span></div>
+    <div class="wrap">
+      <h1>⚡ 史官快問快答</h1>
+      <p id="flSub">直連《三國別演了》史實查核題庫！別被《三國演義》演到了，快判哪些才是正史真相。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="fl-wrap" id="flBox"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/flash.js"></script>
+</body>
+</html>

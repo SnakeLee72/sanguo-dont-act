@@ -334,9 +334,9 @@ a.tile:hover { transform: translateY(-3px); border-color: var(--gold); }
 .tile .t-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
 .tile h3 { font-size: 20px; line-height: 1.25; }
 .tile p { font-size: 14px; color: var(--muted); }
-.tile .t-go { margin-top: auto; color: var(--curtain); font-weight: 700; font-size: 14px; padding-top: 4px; }
-.tile .t-faces { display: flex; padding-left: 6px; }
+.tile .t-faces { display: flex; padding-left: 6px; margin: 6px 0 10px; }
 .tile .t-faces .avatar { margin-left: -6px; }
+.tile .t-go { margin-top: auto; color: var(--curtain); font-weight: 700; font-size: 14px; padding-top: 6px; }
 .tile .t-bar { height: 8px; border-radius: 4px; background: var(--paper-2); overflow: hidden; }
 .tile .t-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--curtain), var(--gold)); border-radius: 4px; }
 .tile-feature { background: radial-gradient(ellipse at 85% 0%, #B53A2A, var(--curtain-dark) 55%, var(--curtain-deep)); color: #FFF4DE; border: 0; padding: 24px; gap: 10px; }
@@ -383,4 +383,21 @@ a.tile:hover { transform: translateY(-3px); border-color: var(--gold); }
   .bento-mini .tile-row h3 { font-size: 19px; }
   .bento-mini .t-tag { margin: 0; padding: 1px 6px; }
 }
+.bento-mini-4 { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .bento-mini-4 { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .bento-mini-4 { grid-template-columns: repeat(4, 1fr); } }
+/* 遊戲中心：三國冒險護照 */
+.passport { padding: 18px 20px; margin-bottom: 18px; background: linear-gradient(135deg, #FFFBF2 0%, #F5E8CE 100%); border: 2px solid var(--gold); }
+.pp-head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.pp-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pp-title h2 { font-size: 22px; margin: 0; color: var(--curtain-dark); }
+.pp-rank { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--curtain); color: var(--lantern); font-size: 12.5px; font-weight: 700; }
+.pp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 720px) { .pp-grid { grid-template-columns: repeat(5, 1fr); } }
+.pp-stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; text-align: center; }
+.pp-stat .k { display: block; font-size: 12px; color: var(--muted); font-weight: 700; }
+.pp-stat .v { display: block; font-family: var(--head); font-size: 22px; color: var(--curtain); font-weight: 700; margin-top: 2px; }
+.pp-bar { height: 8px; border-radius: 999px; background: rgba(77,20,20,.1); overflow: hidden; margin-top: 12px; }
+.pp-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--curtain), var(--gold), #2E9E73); transition: width .35s ease; }
 @media (max-width: 420px) { .bento-side { gap: 10px; } .bento-side .tile { padding: 14px; } .bento-side .tile h3 { font-size: 17px; } .bento-side .tile p { font-size: 13px; } }

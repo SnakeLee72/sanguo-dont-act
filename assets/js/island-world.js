@@ -1106,7 +1106,7 @@
           islandName: "錄音室主島",
           lines: [
             "孤先問動機：讀歷史不能只看《三國演義》的劇本，你猜得出外海那艘草船跟銅雀台背後的正史真相嗎？",
-            "點左上角「三國尋寶」看看線索，把 10 個正史彩蛋全找齊，孤就為你放一場慶典煙火！"
+            "點左上角「三國尋寶」看看線索，把 11 個正史彩蛋全找齊，孤就為你放一場慶典煙火！"
           ]
         });
         addLoreHotspot(surfaceGroup, 0.0, 0.35, 0.34, 0.42, 1.15, null, {
@@ -1523,32 +1523,159 @@
         addDock(surfaceGroup, 0.1, island.radius);
         registerShadow(surfaceGroup, true, true);
       } else if (island.id === "TK") {
-        // 黑科技島（霧島剪影）：木牛流馬、連弩、翻車水輪、水排工坊、雙層樓船
-        var ox = new THREE.Mesh(boxGeo, shared.fogSilhouette);
-        ox.scale.set(0.85, 0.55, 0.45);
-        ox.position.set(-0.95, 0.32, 0.65);
-        surfaceGroup.add(ox);
+        // 黑科技島：已上架時全面散霧為上色動態工坊；無集數時維持霧島剪影
+        var tkFog = island.status === "fog";
+        if (tkFog) {
+          var ox = new THREE.Mesh(boxGeo, shared.fogSilhouette);
+          ox.scale.set(0.85, 0.55, 0.45);
+          ox.position.set(-0.95, 0.32, 0.65);
+          surfaceGroup.add(ox);
 
-        var crossbow = new THREE.Mesh(boxGeo, shared.fogSilhouette);
-        crossbow.scale.set(0.92, 0.2, 0.65);
-        crossbow.position.set(0.85, 0.36, 0.72);
-        surfaceGroup.add(crossbow);
+          var crossbow = new THREE.Mesh(boxGeo, shared.fogSilhouette);
+          crossbow.scale.set(0.92, 0.2, 0.65);
+          crossbow.position.set(0.85, 0.36, 0.72);
+          surfaceGroup.add(crossbow);
 
-        var wheel = new THREE.Mesh(cylGeo, shared.fogSilhouette);
-        wheel.scale.set(0.85, 0.2, 0.85);
-        wheel.rotation.z = Math.PI / 2;
-        wheel.position.set(-0.85, 0.55, -0.82);
-        surfaceGroup.add(wheel);
+          var wheel = new THREE.Mesh(cylGeo, shared.fogSilhouette);
+          wheel.scale.set(0.85, 0.2, 0.85);
+          wheel.rotation.z = Math.PI / 2;
+          wheel.position.set(-0.85, 0.55, -0.82);
+          surfaceGroup.add(wheel);
 
-        var bellows = new THREE.Mesh(boxGeo, shared.fogSilhouette);
-        bellows.scale.set(0.82, 0.72, 0.78);
-        bellows.position.set(0.1, 0.36, -1.1);
-        surfaceGroup.add(bellows);
+          var bellows = new THREE.Mesh(boxGeo, shared.fogSilhouette);
+          bellows.scale.set(0.82, 0.72, 0.78);
+          bellows.position.set(0.1, 0.36, -1.1);
+          surfaceGroup.add(bellows);
 
-        var ship = new THREE.Mesh(boxGeo, shared.fogSilhouette);
-        ship.scale.set(1.1, 0.95, 0.62);
-        ship.position.set(1.05, 0.48, -0.55);
-        surfaceGroup.add(ship);
+          var ship = new THREE.Mesh(boxGeo, shared.fogSilhouette);
+          ship.scale.set(1.1, 0.95, 0.62);
+          ship.position.set(1.05, 0.48, -0.55);
+          surfaceGroup.add(ship);
+        } else {
+          // 1. 木牛流馬原型台（暖木車身＋金色齒輪＋牛首四足）
+          var oxGroup = new THREE.Group();
+          oxGroup.position.set(-0.95, 0, 0.65);
+          oxGroup.rotation.y = 0.55;
+          var oxPed = new THREE.Mesh(boxGeo, shared.stone);
+          oxPed.scale.set(0.95, 0.12, 0.66);
+          oxPed.position.y = 0.06;
+          oxGroup.add(oxPed);
+          var oxBody = new THREE.Mesh(boxGeo, shared.wood);
+          oxBody.scale.set(0.58, 0.26, 0.36);
+          oxBody.position.set(0, 0.34, 0);
+          oxGroup.add(oxBody);
+          var oxHd = new THREE.Mesh(boxGeo, shared.woodDark);
+          oxHd.scale.set(0.22, 0.2, 0.22);
+          oxHd.position.set(-0.36, 0.42, 0);
+          oxGroup.add(oxHd);
+          [[-0.2, -0.13], [-0.2, 0.13], [0.2, -0.13], [0.2, 0.13]].forEach(function (lg) {
+            var leg = new THREE.Mesh(cylGeo, shared.woodDark);
+            leg.scale.set(0.06, 0.22, 0.06);
+            leg.position.set(lg[0], 0.19, lg[1]);
+            oxGroup.add(leg);
+          });
+          var oxGear = new THREE.Mesh(cylGeo, shared.gold);
+          oxGear.scale.set(0.24, 0.06, 0.24);
+          oxGear.rotation.x = Math.PI / 2;
+          oxGear.position.set(0.04, 0.34, 0.21);
+          oxGroup.add(oxGear);
+          rotatingProps.push({ mesh: oxGear, axis: "y", speed: 1.1 });
+          surfaceGroup.add(oxGroup);
+
+          // 2. 損益連弩實驗架（深木底座＋精鋼弓臂＋金箭匣）
+          var cbGroup = new THREE.Group();
+          cbGroup.position.set(0.95, 0, 0.72);
+          cbGroup.rotation.y = -0.45;
+          var cbStand = new THREE.Mesh(boxGeo, shared.woodDark);
+          cbStand.scale.set(0.32, 0.36, 0.32);
+          cbStand.position.y = 0.18;
+          cbGroup.add(cbStand);
+          var cbStock = new THREE.Mesh(boxGeo, shared.wood);
+          cbStock.scale.set(0.86, 0.1, 0.2);
+          cbStock.position.set(0, 0.42, 0);
+          cbGroup.add(cbStock);
+          var cbBow = new THREE.Mesh(boxGeo, shared.steel);
+          cbBow.scale.set(0.1, 0.08, 0.92);
+          cbBow.position.set(0.26, 0.44, 0);
+          cbGroup.add(cbBow);
+          var cbMag = new THREE.Mesh(boxGeo, shared.gold);
+          cbMag.scale.set(0.38, 0.16, 0.14);
+          cbMag.position.set(-0.08, 0.54, 0);
+          cbGroup.add(cbMag);
+          surfaceGroup.add(cbGroup);
+
+          // 3. 青銅翻車水輪（水池＋暖木水輪框）
+          var pool = new THREE.Mesh(cylGeo, shared.waterBlue);
+          pool.scale.set(1.05, 0.08, 0.88);
+          pool.position.set(-0.9, 0.04, -0.82);
+          surfaceGroup.add(pool);
+          var wRing = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 6, 12), shared.wood);
+          wRing.rotation.y = Math.PI / 2;
+          wRing.position.set(-0.9, 0.52, -0.82);
+          surfaceGroup.add(wRing);
+          rotatingProps.push({ mesh: wRing, axis: "x", speed: 0.9 });
+          [-0.22, 0.22].forEach(function (wz) {
+            var wp = new THREE.Mesh(cylGeo, shared.woodDark);
+            wp.scale.set(0.06, 0.62, 0.06);
+            wp.position.set(-0.9 + wz, 0.31, -0.82);
+            surfaceGroup.add(wp);
+          });
+
+          // 4. 水排煉鐵工坊（石牆＋飛簷頂＋發光爐口＋升空火星）
+          var forgeBody = new THREE.Mesh(boxGeo, shared.stone);
+          forgeBody.scale.set(0.92, 0.72, 0.84);
+          forgeBody.position.set(0.12, 0.36, -1.12);
+          surfaceGroup.add(forgeBody);
+          var forgeRoof = new THREE.Mesh(coneGeo, shared.roofDark);
+          forgeRoof.scale.set(1.42, 0.52, 1.32);
+          forgeRoof.rotation.y = Math.PI / 4;
+          forgeRoof.position.set(0.12, 0.94, -1.12);
+          surfaceGroup.add(forgeRoof);
+          var forgeFire = new THREE.Mesh(boxGeo, shared.flame);
+          forgeFire.scale.set(0.32, 0.28, 0.08);
+          forgeFire.position.set(0.12, 0.22, -0.68);
+          surfaceGroup.add(forgeFire);
+          flameMeshes.push({ mesh: forgeFire, baseScaleY: 0.28, phase: 1.7 });
+          nightBulbGlowList.push(forgeFire);
+          var chimney = new THREE.Mesh(cylGeo, shared.stoneDark);
+          chimney.scale.set(0.22, 0.45, 0.22);
+          chimney.position.set(0.38, 1.05, -1.28);
+          surfaceGroup.add(chimney);
+          for (var spk = 0; spk < 3; spk++) {
+            var ember = new THREE.Mesh(sphereGeo, shared.flameCore);
+            ember.scale.set(0.1, 0.1, 0.1);
+            ember.position.set(0.38, 1.35, -1.28);
+            surfaceGroup.add(ember);
+            risingProps.push({ mesh: ember, baseX: 0.38 + (spk - 1) * 0.08, baseY: 1.3, speed: 0.55 + spk * 0.12, phase: spk * 0.33 });
+          }
+
+          // 5. 華佗草藥陶爐與雙層樓船模型（呼應 TK02 醫學黑科技）
+          var herbTable = new THREE.Mesh(boxGeo, shared.crimson);
+          herbTable.scale.set(0.76, 0.3, 0.52);
+          herbTable.position.set(1.08, 0.15, -0.48);
+          surfaceGroup.add(herbTable);
+          var herbPot = new THREE.Mesh(cylGeo, shared.woodDark);
+          herbPot.scale.set(0.24, 0.22, 0.24);
+          herbPot.position.set(0.92, 0.41, -0.48);
+          surfaceGroup.add(herbPot);
+          var herbLeaf = new THREE.Mesh(sphereGeo, shared.leafLight);
+          herbLeaf.scale.set(0.24, 0.22, 0.24);
+          herbLeaf.position.set(1.22, 0.38, -0.46);
+          surfaceGroup.add(herbLeaf);
+          var tkLant = new THREE.Mesh(sphereGeo, shared.lanternRed);
+          tkLant.scale.set(0.18, 0.22, 0.18);
+          tkLant.position.set(1.08, 0.62, -0.2);
+          surfaceGroup.add(tkLant);
+          redLanternGlowList.push(tkLant);
+          var tkShipHull = new THREE.Mesh(boxGeo, shared.wood);
+          tkShipHull.scale.set(0.86, 0.22, 0.46);
+          tkShipHull.position.set(1.42, 0.11, -1.18);
+          surfaceGroup.add(tkShipHull);
+
+          // 季節松樹與圓樹
+          addPineTree(surfaceGroup, -1.68, -0.15, 0.78, shared.leafDeep);
+          addRoundTree(surfaceGroup, 1.55, 0.15, 0.72, shared.leafLight);
+        }
       } else if (island.id === "SS") {
         // 世說新語島（霧島剪影）：八卦涼亭、梅子樹、雞肋餐桌、郭嘉常駐剪影
         var pavBase = new THREE.Mesh(cylGeo, shared.fogSilhouette);
@@ -1713,21 +1840,35 @@
         g.add(carpetTrim);
         addStringLights(g, [-1.5, 0.92, 2.0], [1.5, 0.92, 2.0], 12, 0.26);
       } else if (island.id === "EP") {
-        // 來賓名人堂：依 data.js 已上架人物集數，自動排成環形貼紙立牌
+        // 來賓名人堂：依 data.js 已上架人物集數，超過 10 位自動排成雙層交錯同心環避免重疊
+        var guests = (island.episodes || []).filter(function (e) { return e.avatar; });
+        var twoRings = guests.length > 10;
         var plaza = new THREE.Mesh(cylGeo, shared.stone);
-        plaza.scale.set(2.3, 0.04, 2.3);
+        plaza.scale.set(twoRings ? 2.55 : 2.3, 0.04, twoRings ? 2.55 : 2.3);
         plaza.position.set(0, 0.02, -0.35);
         g.add(plaza);
         var plazaRing = new THREE.Mesh(cylGeo, shared.gold);
-        plazaRing.scale.set(2.42, 0.025, 2.42);
+        plazaRing.scale.set(twoRings ? 2.68 : 2.42, 0.025, twoRings ? 2.68 : 2.42);
         plazaRing.position.set(0, 0.012, -0.35);
         g.add(plazaRing);
-        var guests = (island.episodes || []).filter(function (e) { return e.avatar; });
-        var ringR = 0.92;
-        guests.forEach(function (ep, idx) {
-          var a = (idx / guests.length) * Math.PI * 2;
-          addStickStandee(g, Math.sin(a) * ringR, -0.35 + Math.cos(a) * ringR, a, 0.44, ep.avatar, "#F3E8D5");
-        });
+        if (twoRings) {
+          var outerCount = Math.ceil(guests.length * 0.62);
+          var innerCount = guests.length - outerCount;
+          guests.forEach(function (ep, idx) {
+            var isOuter = idx < outerCount;
+            var ringR = isOuter ? 1.08 : 0.56;
+            var a = isOuter
+              ? (idx / outerCount) * Math.PI * 2
+              : ((idx - outerCount + 0.5) / innerCount) * Math.PI * 2;
+            addStickStandee(g, Math.sin(a) * ringR, -0.35 + Math.cos(a) * ringR, a, 0.38, ep.avatar, "#F3E8D5");
+          });
+        } else {
+          var ringR = 0.92;
+          guests.forEach(function (ep, idx) {
+            var a = (idx / guests.length) * Math.PI * 2;
+            addStickStandee(g, Math.sin(a) * ringR, -0.35 + Math.cos(a) * ringR, a, 0.44, ep.avatar, "#F3E8D5");
+          });
+        }
       } else if (island.id === "SB") {
         // 後方尖木柵欄、戰鼓、箭樓紅旗
         for (var k = 0; k < 16; k++) {
@@ -2167,24 +2308,28 @@
         lhRail.position.set(-1.65, 1.62, -0.45);
         g.add(lhRail);
       } else if (island.id === "TK") {
-        // 霧中旋轉水輪輻條與樓船桅杆帆影
+        // 旋轉水輪輻條與樓船桅杆帆影（散霧後改用木／金／布實色）
+        var isTkFog = island.status === "fog";
+        var tkSpokeMat = isTkFog ? shared.fogSilhouette : shared.woodDark;
+        var tkMastMat = isTkFog ? shared.fogSilhouette : shared.woodDark;
+        var tkSailMat = isTkFog ? shared.fogSilhouette : shared.paper;
         var spoke = new THREE.Group();
-        spoke.position.set(-0.85, 0.55, -0.82);
+        spoke.position.set(-0.9, 0.52, -0.82);
         for (var sk = 0; sk < 4; sk++) {
-          var bar = new THREE.Mesh(boxGeo, shared.fogSilhouette);
-          bar.scale.set(0.06, 0.9, 0.06);
+          var bar = new THREE.Mesh(boxGeo, tkSpokeMat);
+          bar.scale.set(0.055, 0.84, 0.055);
           bar.rotation.x = (sk * Math.PI) / 4;
           spoke.add(bar);
         }
         g.add(spoke);
-        rotatingProps.push({ mesh: spoke, axis: "x", speed: 0.7 });
-        var shipMast = new THREE.Mesh(cylGeo, shared.fogSilhouette);
-        shipMast.scale.set(0.06, 1.35, 0.06);
-        shipMast.position.set(1.05, 1.18, -0.55);
+        rotatingProps.push({ mesh: spoke, axis: "x", speed: 0.9 });
+        var shipMast = new THREE.Mesh(cylGeo, tkMastMat);
+        shipMast.scale.set(0.045, 0.92, 0.045);
+        shipMast.position.set(1.42, 0.62, -1.18);
         g.add(shipMast);
-        var shipSail = new THREE.Mesh(boxGeo, shared.fogSilhouette);
-        shipSail.scale.set(0.65, 0.58, 0.06);
-        shipSail.position.set(1.05, 1.45, -0.5);
+        var shipSail = new THREE.Mesh(boxGeo, tkSailMat);
+        shipSail.scale.set(0.5, 0.42, 0.04);
+        shipSail.position.set(1.42, 0.78, -1.15);
         g.add(shipSail);
       } else if (island.id === "SS") {
         // 霧中八卦涼亭立柱與梅花微光點綴
@@ -3054,29 +3199,45 @@
         lhHutRoof.position.set(-1.72, 0.65, 0.28);
         g.add(lhHutRoof);
       } else if (island.id === "TK") {
-        // ===== 第 7 座島深度精雕：黑科技島（TK 霧島剪影升級，不露未公開集名與日期） =====
-        // 木牛流馬四足＋車把剪影
-        [[-1.18, 0.52], [-1.18, 0.78], [-0.72, 0.52], [-0.72, 0.78]].forEach(function (lg) {
-          var leg = new THREE.Mesh(cylGeo, shared.fogSilhouette);
-          leg.scale.set(0.08, 0.3, 0.08);
-          leg.position.set(lg[0], 0.15, lg[1]);
-          g.add(leg);
-        });
-        var oxHead = new THREE.Mesh(boxGeo, shared.fogSilhouette);
-        oxHead.scale.set(0.28, 0.26, 0.24);
-        oxHead.position.set(-1.45, 0.48, 0.65);
-        g.add(oxHead);
-        // 連弩橫弓剪影
-        var bowArc = new THREE.Mesh(boxGeo, shared.fogSilhouette);
-        bowArc.scale.set(0.14, 0.12, 1.12);
-        bowArc.position.set(1.22, 0.42, 0.72);
-        g.add(bowArc);
-        // 水排工坊屋頂旋轉霧中齒輪剪影
-        var mistGear = new THREE.Mesh(cylGeo, shared.fogSilhouette);
-        mistGear.scale.set(0.55, 0.12, 0.55);
-        mistGear.position.set(0.1, 0.82, -1.1);
-        g.add(mistGear);
-        rotatingProps.push({ mesh: mistGear, axis: "y", speed: 0.65 });
+        // ===== 第 7 座島：黑科技島（散霧後加金色齒輪與正史黑科技彩蛋） =====
+        if (island.status === "fog") {
+          [[-1.18, 0.52], [-1.18, 0.78], [-0.72, 0.52], [-0.72, 0.78]].forEach(function (lg) {
+            var leg = new THREE.Mesh(cylGeo, shared.fogSilhouette);
+            leg.scale.set(0.08, 0.3, 0.08);
+            leg.position.set(lg[0], 0.15, lg[1]);
+            g.add(leg);
+          });
+          var oxHead = new THREE.Mesh(boxGeo, shared.fogSilhouette);
+          oxHead.scale.set(0.28, 0.26, 0.24);
+          oxHead.position.set(-1.45, 0.48, 0.65);
+          g.add(oxHead);
+          var bowArc = new THREE.Mesh(boxGeo, shared.fogSilhouette);
+          bowArc.scale.set(0.14, 0.12, 1.12);
+          bowArc.position.set(1.22, 0.42, 0.72);
+          g.add(bowArc);
+          var mistGear = new THREE.Mesh(cylGeo, shared.fogSilhouette);
+          mistGear.scale.set(0.55, 0.12, 0.55);
+          mistGear.position.set(0.1, 0.82, -1.1);
+          g.add(mistGear);
+          rotatingProps.push({ mesh: mistGear, axis: "y", speed: 0.65 });
+        } else {
+          var goldGear = new THREE.Mesh(cylGeo, shared.gold);
+          goldGear.scale.set(0.38, 0.09, 0.38);
+          goldGear.position.set(0.12, 1.24, -1.12);
+          g.add(goldGear);
+          rotatingProps.push({ mesh: goldGear, axis: "y", speed: 0.9 });
+          addLoreHotspot(g, 0.12, 0.2, -1.1, 0.85, 1.3, 1.85, {
+            kind: "lore",
+            loreId: "heikeji",
+            name: "馬鈞翻車與華佗麻沸散",
+            role: "三國黑科技正史",
+            islandName: "黑科技島",
+            lines: [
+              "《三國志》真的記載了曹魏巧匠馬鈞改良的腳踏「翻車」灌溉水車、水力鼓風煉鐵的「水排」，以及一弩十矢的「損益連弩」！",
+              "醫學上更有華佗「麻沸散」全身麻醉手術與張仲景《傷寒雜病論》辨證論治——但魏晉流行的「五石散」其實是會中毒的危險偏方喔！"
+            ]
+          });
+        }
       } else if (island.id === "SS") {
         // ===== 第 8 座島深度精雕：世說新語島（SS 霧島剪影升級，不露未公開集名與日期） =====
         // 八卦涼亭上層重簷剪影＋亭內石桌

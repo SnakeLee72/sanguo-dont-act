@@ -171,10 +171,11 @@
     }
   }
   const T = () => performance.now() / 1000;
-  function figure(x, y, robe, hat, opts = {}) { // 跪坐的人物（側面、Q 版）
+  function figure(x, y, robe, hat, opts = {}) { // 跪坐的人物（側面、Q 版，略放大 1.16 倍讓手機更清楚）
+    const sc = opts.scale || 1.16;
     const bob = opts.cheer ? Math.abs(Math.sin(T() * 9)) * -5 * Math.min(1, opts.cheer) : 0;
-    ctx.save(); ctx.translate(x, y + bob);
-    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(0, 4 - bob, 26, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(x, y + bob); ctx.scale(sc, sc);
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(0, 4 - bob / sc, 26, 6, 0, 0, Math.PI * 2); ctx.fill();
     // 袍子
     const g = ctx.createLinearGradient(-22, -50, 22, 0); g.addColorStop(0, robe[0]); g.addColorStop(1, robe[1]);
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-24, 2); ctx.quadraticCurveTo(-26, -34, -12, -48); ctx.lineTo(12, -48); ctx.quadraticCurveTo(26, -30, 24, 2); ctx.closePath(); ctx.fill();
@@ -208,7 +209,11 @@
     ctx.fillStyle = "#2A1F1A"; ctx.beginPath(); ctx.arc(opts.face || 5, -60, 1.8, 0, Math.PI * 2); ctx.fill();
     if (opts.cheer > .1) { ctx.strokeStyle = "#2A1F1A"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(opts.face || 5, -55, 3.5, .1 * Math.PI, .9 * Math.PI); ctx.stroke(); }
     // 手臂
-    if (opts.arm) { ctx.strokeStyle = robe[0]; ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(6, -40); ctx.lineTo(opts.arm[0] - x, opts.arm[1] - y - bob); ctx.stroke(); ctx.fillStyle = "#F1D3B0"; ctx.beginPath(); ctx.arc(opts.arm[0] - x, opts.arm[1] - y - bob, 5, 0, Math.PI * 2); ctx.fill(); }
+    if (opts.arm) {
+      const ax = (opts.arm[0] - x) / sc, ay = (opts.arm[1] - y - bob) / sc;
+      ctx.strokeStyle = robe[0]; ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(6, -40); ctx.lineTo(ax, ay); ctx.stroke();
+      ctx.fillStyle = "#F1D3B0"; ctx.beginPath(); ctx.arc(ax, ay, 5, 0, Math.PI * 2); ctx.fill();
+    }
     else if (opts.cheer > .1) { ctx.strokeStyle = robe[0]; ctx.lineWidth = 8; ctx.lineCap = "round"; [-1, 1].forEach(sx => { ctx.beginPath(); ctx.moveTo(sx * 10, -42); ctx.lineTo(sx * 20, -66 + Math.sin(T() * 12) * 3); ctx.stroke(); }); }
     ctx.restore();
   }
@@ -270,9 +275,9 @@
     mat(14, 150);
     // 觀眾：主持人坐在屏風前看
     const ch = st.cheer > 0 ? st.cheer : 0;
-    figure(278, FLOOR, ["#3A3A48", "#1E1E28"], null, { cheer: ch, face: 6, kind: "cao", skin: "#D9A77E" });
-    figure(338, FLOOR, ["#5A7A9A", "#2A3E58"], null, { cheer: ch, face: 6, kind: "zhuge" });
-    figure(398, FLOOR, ["#F2B8C6", "#C9708A"], null, { cheer: ch, face: 6, kind: "qiao" });
+    figure(278, FLOOR, ["#3A3A48", "#1E1E28"], null, { cheer: ch, face: 6, kind: "cao", skin: "#D9A77E", scale: 1.08 });
+    figure(338, FLOOR, ["#5A7A9A", "#2A3E58"], null, { cheer: ch, face: 6, kind: "zhuge", scale: 1.08 });
+    figure(398, FLOOR, ["#F2B8C6", "#C9708A"], null, { cheer: ch, face: 6, kind: "qiao", scale: 1.08 });
     // 案几與酒杯
     ctx.fillStyle = "#5E3A1E"; ctx.fillRect(184, FLOOR - 22, 56, 6); ctx.fillRect(188, FLOOR - 16, 4, 16); ctx.fillRect(232, FLOOR - 16, 4, 16);
     ctx.fillStyle = "#B8432F"; [200, 222].forEach(x => { ctx.beginPath(); ctx.ellipse(x, FLOOR - 25, 7, 3, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#8A2323"; ctx.fillRect(x - 5, FLOOR - 25, 10, 3); ctx.fillStyle = "#B8432F"; });

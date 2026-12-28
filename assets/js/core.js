@@ -103,6 +103,14 @@
   function openPlayer(code, mode) {
     const ep = epByCode[code]; if (!ep) return;
     Cards.mark("listen:" + code);
+    try {
+      const sRaw = localStorage.getItem("sgby_island_stamps_v1");
+      const sArr = sRaw ? JSON.parse(sRaw) : [];
+      if (Array.isArray(sArr) && !sArr.includes(code)) {
+        sArr.push(code);
+        localStorage.setItem("sgby_island_stamps_v1", JSON.stringify(sArr));
+      }
+    } catch (_) {}
     $$(`[data-thumb-ep="${code}"]`).forEach(th => {
       if (!th.querySelector(".ep-heard")) {
         const b = document.createElement("span");
@@ -410,14 +418,18 @@
     const battles = (typeof BATTLES === "undefined" ? [] : BATTLES).filter(b => b.status === "published");
     const cc = Cards.count();
     const guests = PEOPLE.filter(p => p.role === "guest");
-    let islandStamps = 0;
+    let islandStamps = 0, islandLore = 0;
     try { islandStamps = JSON.parse(localStorage.getItem("sgby_island_stamps_v1") || "[]").length; } catch (e) {}
+    try { islandLore = JSON.parse(localStorage.getItem("sgby_island_lore_v1") || "[]").length; } catch (e) {}
+    const islandExtra = (islandStamps || islandLore)
+      ? `（已集章 ${islandStamps} 枚・尋寶 ${islandLore}/11）`
+      : "";
     const tile = (href, ico, title, text, extra = "") => `<a class="tile" href="${href}"><span class="t-ico" aria-hidden="true">${ico}</span><h3>${title}</h3><p>${text}</p>${extra}<span class="t-go">進入 →</span></a>`;
     return `<a class="tile tile-island" href="island.html">
         <div class="ti-copy">
-          <span class="kick">🏝️ 3D 互動群島（新上線）</span>
+          <span class="kick">🏝️ 3D 互動群島（黑科技島新解鎖）</span>
           <h3>登上《三國別演了》群島</h3>
-          <p>划進錄音室主島、人物島、兵法島與音樂島，點地標聽節目、跟島民小動物聊天、收集聽眾集章${islandStamps ? `（已收集 ${islandStamps} 枚）` : ""}！</p>
+          <p>划進錄音室主島、人物島、兵法島、黑科技島與音樂島，點地標聽節目、尋寶集章${islandExtra}！</p>
         </div>
         <span class="ti-cta">登島探索 →</span>
       </a>
@@ -436,7 +448,8 @@
         ${tile("quiz.html", "🎭", "你是哪位來賓？", "7 題心理測驗，測完直接聽那一集。", `<span class="t-faces">${guests.slice(0, 4).map(p => avatar(p, 26)).join("")}</span>`)}
         ${tile("cards.html", "🃏", "武將收集卡", `已收集 <b>${cc.got}</b> / ${cc.total} 張${cc.gold ? `，金卡 ${cc.gold} 張` : ""}`, `<span class="t-bar"><i style="width:${cc.got / cc.total * 100}%"></i></span>`)}
       </div>
-      <div class="bento-mini">
+      <div class="bento-mini bento-mini-4">
+        <a class="tile tile-row" href="flash.html"><span class="t-ico" aria-hidden="true">⚡</span><div><span class="t-tag">新遊戲・103 題庫</span><h3>史官快問快答</h3><p>60 秒極速辨真偽！是正史、改編還是小說演的？</p></div><span class="t-go">玩 →</span></a>
         <a class="tile tile-row" href="touhu.html"><span class="t-ico" aria-hidden="true">🏺</span><div><span class="t-tag">三國宴會遊戲</span><h3>投壺</h3><p>拉弓瞄準，把箭投進壺裡，穿過壺耳還有加分！</p></div><span class="t-go">玩 →</span></a>
         <a class="tile tile-row" href="danqi.html"><span class="t-ico" aria-hidden="true">🎯</span><div><span class="t-tag">曹丕最拿手</span><h3>彈棋</h3><p>把棋子彈出去，撞掉對手的棋子。可以對電腦！</p></div><span class="t-go">玩 →</span></a>
         <a class="tile tile-row" href="weiqi.html"><span class="t-ico" aria-hidden="true">⚫</span><div><span class="t-tag">圍棋入門</span><h3>吃子棋</h3><p>曹操、王粲都愛下圍棋！先吃到對手的棋子就贏。</p></div><span class="t-go">玩 →</span></a>
@@ -449,12 +462,12 @@
     { key: "home", href: "index.html", label: "首頁", ico: "🏮", group: ["home"] },
     { key: "episodes", href: "episodes.html", label: "節目", ico: "🎧", group: ["episodes"] },
     { key: "wiki", href: "wiki.html", label: "小百科", ico: "📜", group: ["wiki", "map", "city"] },
-    { key: "play", href: "play.html", label: "遊戲", ico: "🎮", group: ["play", "island", "battle", "touhu", "danqi", "weiqi", "quiz", "cards"] },
+    { key: "play", href: "play.html", label: "遊戲", ico: "🎮", group: ["play", "island", "battle", "flash", "touhu", "danqi", "weiqi", "quiz", "cards"] },
     { key: "request", href: "request.html", label: "點播台", ico: "🙋", group: ["request"] }
   ];
   const SUBNAV = {
     wiki: [["wiki", "wiki.html", "📜", "人物・成語・查核"], ["map", "map.html", "🗺️", "地圖時間軸"], ["city", "city.html", "🏯", "三國城池"]],
-    play: [["play", "play.html", "🎮", "遊戲中心"], ["island", "island.html", "🏝️", "互動群島"], ["battle", "battle.html", "⚔️", "你來當軍師"], ["touhu", "touhu.html", "🏺", "投壺"], ["danqi", "danqi.html", "🎯", "彈棋"], ["weiqi", "weiqi.html", "⚫", "吃子棋"], ["quiz", "quiz.html", "🎭", "你是誰"], ["cards", "cards.html", "🃏", "武將卡冊"]]
+    play: [["play", "play.html", "🎮", "遊戲中心"], ["island", "island.html", "🏝️", "互動群島"], ["battle", "battle.html", "⚔️", "你來當軍師"], ["flash", "flash.html", "⚡", "史官快問快答"], ["touhu", "touhu.html", "🏺", "投壺"], ["danqi", "danqi.html", "🎯", "彈棋"], ["weiqi", "weiqi.html", "⚫", "吃子棋"], ["quiz", "quiz.html", "🎭", "你是誰"], ["cards", "cards.html", "🃏", "武將卡冊"]]
   };
   function layout() {
     const cur = document.body.dataset.page;

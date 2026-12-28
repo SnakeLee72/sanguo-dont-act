@@ -12,6 +12,7 @@
 
   var STAMP_STORAGE_KEY = "sgby_island_stamps_v1";
   var LORE_STORAGE_KEY = "sgby_island_lore_v1";
+  var CARDS_STORAGE_KEY = "sgby_cards_v1";
 
   var LORE_CATALOG = [
     {
@@ -103,6 +104,15 @@
       episodeCode: "SB03",
       clue: "線索：遠方青綠山腰間築有石城垛、雙簷紅城樓與紅旗的三國雄關。",
       fact: "「三英戰呂布」是演義杜撰，正史擊退呂布的是孫堅；蜀漢天險劍門關則因鄧艾偷渡陰平而遭繞後。"
+    },
+    {
+      id: "heikeji",
+      title: "馬鈞翻車與華佗麻沸散",
+      place: "黑科技島",
+      islandId: "TK",
+      episodeCode: "TK01",
+      clue: "線索：散霧解鎖的黑科技島上，有座屋頂轉著金色齒輪、煙囪冒火星的煉鐵工坊。",
+      fact: "《三國志》記載馬鈞改良腳踏翻車、水排鼓風煉鐵、連弩，還有華佗麻沸散與張仲景《傷寒雜病論》！"
     }
   ];
 
@@ -216,6 +226,7 @@
 
   function loadStamps() {
     var set = {};
+    var changed = false;
     try {
       var raw = window.localStorage.getItem(STAMP_STORAGE_KEY);
       if (raw) {
@@ -228,8 +239,45 @@
           });
         }
       }
+      // 雙向同步：把官網已收聽（sgby_cards_v1 的 listen:CODE）一併合併為群島集章
+      var rawCards = window.localStorage.getItem(CARDS_STORAGE_KEY);
+      if (rawCards) {
+        var cardObj = JSON.parse(rawCards);
+        var done = cardObj && cardObj.done;
+        if (done && typeof done === "object") {
+          Object.keys(done).forEach(function (k) {
+            if (k.indexOf("listen:") === 0 && done[k]) {
+              var code = k.slice(7);
+              if (episodeToIsland[code] && !set[code]) {
+                set[code] = true;
+                changed = true;
+              }
+            }
+          });
+        }
+      }
+      if (changed) {
+        window.localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(Object.keys(set)));
+      }
     } catch (e) {}
     return set;
+  }
+
+  function syncCardListenFlag(code, isStamped) {
+    try {
+      var raw = window.localStorage.getItem(CARDS_STORAGE_KEY);
+      var obj = raw ? JSON.parse(raw) : { done: {}, seen: {} };
+      if (!obj || typeof obj !== "object") obj = { done: {}, seen: {} };
+      if (!obj.done || typeof obj.done !== "object") obj.done = {};
+      if (!obj.seen || typeof obj.seen !== "object") obj.seen = {};
+      var key = "listen:" + code;
+      if (isStamped) {
+        if (!obj.done[key]) obj.done[key] = Date.now();
+      } else {
+        delete obj.done[key];
+      }
+      window.localStorage.setItem(CARDS_STORAGE_KEY, JSON.stringify(obj));
+    } catch (e) {}
   }
 
   function saveStamps() {
@@ -301,7 +349,7 @@
     els.panelTitle.textContent = "三國史料尋寶圖鑑";
 
     var parts = [
-      '<p class="panel-desc">群島上漂浮的「金色菱標」、外海三線戰艦、赤壁烽火台與山脊雄關，共藏了 10 個《三國志》正史查核彩蛋！收集完成後，金色菱標會亮成翡翠綠並解鎖慶典煙火。</p>',
+      '<p class="panel-desc">群島上漂浮的「金色菱標」、外海三線戰艦、赤壁烽火台與山脊雄關，共藏了 ' + total + ' 個《三國志》正史查核彩蛋！收集完成後，金色菱標會亮成翡翠綠並解鎖慶典煙火。</p>',
       '<div class="lore-progress-wrap">' +
         '<div class="lore-progress-head"><span>尋寶進度</span><span>已尋獲 ' + count + "／" + total + "（" + pct + "%）</span></div>" +
         '<div class="lore-progress-track"><div class="lore-progress-fill" style="width:' + pct + '%"></div></div>' +
@@ -366,6 +414,7 @@
     if (!state.stamps[code]) {
       state.stamps[code] = true;
       saveStamps();
+      syncCardListenFlag(code, true);
       syncAllViewsAfterStamp();
     }
   }
@@ -374,8 +423,10 @@
     if (!code || !episodeToIsland[code]) return;
     if (state.stamps[code]) {
       delete state.stamps[code];
+      syncCardListenFlag(code, false);
     } else {
       state.stamps[code] = true;
+      syncCardListenFlag(code, true);
     }
     saveStamps();
     syncAllViewsAfterStamp();
@@ -907,9 +958,11 @@
     els.btnBgm.addEventListener("click", function () {
       if (state.bgmPlaying) {
         els.bgmAudio.pause();
+        try { window.localStorage.setItem("sgby_bgm", "off"); } catch (e) {}
         updateBgmUI(false);
       } else {
         var playPromise = els.bgmAudio.play();
+        try { window.localStorage.setItem("sgby_bgm", "on"); } catch (e) {}
         if (playPromise && typeof playPromise.then === "function") {
           playPromise
             .then(function () {

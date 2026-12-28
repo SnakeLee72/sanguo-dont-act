@@ -293,7 +293,9 @@
   add(24, mk);
   const awn = [C.red, C.gold, C.green, C.blue];
   [[12.8, 12.8], [14.3, 12.8], [16.6, 12.8], [12.8, 14.2], [16.8, 14.2], [12.8, 16.6], [14.4, 16.9], [16.6, 16.6]].forEach(([x, y], i) => {
-    add(x + y + 2, box(x, y, 1.1, .8, .55, 0, C.wood, "", { shadow: true }) + box(x - .1, y - .1, 1.3, 1, .12, .7, awn[i % 4]));
+    add(x + y + 2, box(x, y, 1.1, .8, .55, 0, C.wood, "", { shadow: true })
+      + box(x, y + .7, .08, .08, .94, 0, C.trunk) + box(x + 1.02, y + .7, .08, .08, .94, 0, C.trunk)
+      + box(x - .1, y - .1, 1.3, 1, .12, .94, awn[i % 4]));
   });
   add(30.2, (shadow(14.5, 14.5, 1.4, 1.4, 3.2), "") + box(14.5, 14.5, 1.4, 1.4, 1.5, 0, C.plaster) + hall(14.6, 14.6, 1.2, 1.2, 1.1, { z: 1.5, roof: C.roofRed, rh: .8, door: false, win: true }) + lamp(15.9, 15.9, 1.8) + banner(15.7, 14.6, 3.4, C.gold));
   add(37, box(12, 18.2, 2.6, .3, .6, 0, C.plaster) + box(15.4, 18.2, 3.1, .3, .6, 0, C.plaster) + box(18.2, 12, .3, 2.6, .6, 0, C.plaster) + box(18.2, 15.4, .3, 3.1, .6, 0, C.plaster));
@@ -332,8 +334,13 @@
   const stallGoods = [[12.8, 12.8, "jar"], [14.3, 12.8, "cloth"], [16.6, 12.8, "basket"], [12.8, 14.2, "basket"], [16.8, 14.2, "jar"], [12.8, 16.6, "cloth"], [14.4, 16.9, "jar"], [16.6, 16.6, "basket"]];
   const bolt = (x, y, c) => at(x, y, 0, `<path d="M-4.5 0v-2.6h9V0z" fill="${c}"/><path d="M-4.5-2.6l1.3-1.1h9l-1.3 1.1z" fill="${shade(c, 1.2)}"/><path d="M-4 -2.8v-2.4h8v2.4z" fill="${shade(c, .9)}" transform="translate(1 -.4)"/>`);
   stallGoods.forEach(([x, y, k], i) => {
-    const fx = x + .35, fy = y + 1.02, c = ["#B8432F", "#3B6E9A", "#E0B030", "#7C9A5E"][i % 4];
-    add(fx + fy + .1, k === "jar" ? jar(fx, fy, "#B0703E") + jar(fx + .45, fy + .05, "#8E5A3A") : k === "cloth" ? bolt(fx + .2, fy, c) : basket(fx, fy, c) + basket(fx + .5, fy + .04, shade(c, .8)));
+    const fx = x + .3, fy = y + 1.08, c = ["#B8432F", "#3B6E9A", "#E0B030", "#7C9A5E"][i % 4];
+    const [gx, gy] = P(fx, fy, 0);
+    const [ox, oy] = P(0, 0, 0);
+    const inner = k === "jar"
+      ? jar(0, 0, "#B0703E") + jar(.45, .05, "#8E5A3A")
+      : k === "cloth" ? bolt(.2, 0, c) : basket(0, 0, c) + basket(.5, .04, shade(c, .8));
+    add(fx + fy + .25, `<g transform="translate(${gx.toFixed(1)} ${gy.toFixed(1)}) scale(1.38) translate(${(-ox).toFixed(1)} ${(-oy).toFixed(1)})">${inner}</g>`);
   });
   add(28.2, day(folk(14.2, 14.0, C.red))); add(30.4, day(folk(13.4, 17.0, "#6B7A8F"))); add(33.2, day(folk(16.4, 16.8, C.green))); add(29.6, day(folk(17.6, 12.0, C.gold)));
   // 里：豬圈（漢代陶豬圈的樣子）、雞、晾衣服
