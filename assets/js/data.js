@@ -1324,6 +1324,12 @@ const CANDIDATES = [
 
 /* ---------------- 📋 題目看板 ---------------- */
 const TOPICS = [
+  { id: "t-zhangliao", type: "人物", title: "張遼來作客：逍遙津八百破十萬，人數懸殊時怎麼穩住全軍的心？", status: "collecting" },
+  { id: "t-caochong", type: "故事", title: "曹沖稱象是真的嗎？東漢末年的神童與大象從哪裡來？", status: "collecting" },
+  { id: "t-travel", type: "生活", title: "三國人出遠門沒有導航與飯店，怎麼看地圖、住驛站、過城門？", status: "collecting" },
+  { id: "t-idiom3", type: "成語", title: "三國成語大追緝③：鞠躬盡瘁、才高八斗、老驥伏櫪背後的真實心聲", status: "collecting" },
+  { id: "t-tk03", type: "故事", title: "三國黑科技③：馬鈞指南車與東吳跨海大船，古代工程師怎麼防迷路？", status: "collecting" },
+  { id: "t-school", type: "生活", title: "三國小朋友要寫作業嗎？竹簡寫錯字沒有橡皮擦怎麼改？", status: "collecting" },
   { id: "t-sunce", type: "人物", title: "孫策來作客：衝得比誰都快、卻因太過自信與脾氣暴躁埋下危機時，怎麼保護自己？", status: "recording", episode: "EP16" },
   { id: "t-guojia", type: "人物", title: "郭嘉來作客：看問題比別人快一步時，怎麼說真話又不怕被討厭？", status: "aired", episode: "EP15" },
   { id: "t-qa03", type: "生活", title: "聽眾問答 QA03：雲梯霹靂車與倒熱油、八十萬大軍灌水、單挑 50 回合、夜襲暗號與關羽刮骨時間線", status: "aired", episode: "QA03" },
@@ -1375,14 +1381,14 @@ const PERSONA_QUIZ = [
     { t: "笑笑不生氣，時間會證明一切。", p: ["simayi", "zhouyu", "liushan"] },
     { t: "找大家一起聊聊，把話講開。", p: ["liubei", "sunquan", "lusu"] } ] },
   { q: "你最喜歡的下課活動是……", options: [
-    { t: "打球、跑步，動起來最開心！", p: ["zhangfei", "lvbu"] },
+    { t: "打球、跑步，動起來最開心！", p: ["zhangfei", "lvbu", "huangzhong"] },
     { t: "彈琴、畫畫，做點有美感的事。", p: ["zhouyu"] },
     { t: "下棋、玩策略遊戲。", p: ["simayi", "luxun", "huangyueying", "guojia"] },
     { t: "和一大群朋友聊天。", p: ["liubei", "sunquan"] },
     { t: "幫老師或同學的忙。", p: ["zhaoyun", "guanyu"] } ] },
   { q: "朋友跟你借了東西一直沒還，你會……", options: [
     { t: "直接去要回來！", p: ["zhangfei", "lvbu"] },
-    { t: "提醒一次，相信他會還。", p: ["guanyu", "liubei"] },
+    { t: "提醒一次，相信他會還。", p: ["guanyu", "liubei", "huangzhong"] },
     { t: "先不說，看看他什麼時候想起來。", p: ["simayi", "liushan"] },
     { t: "想一個不傷感情的方法提醒他。", p: ["zhouyu", "luxun", "sunquan", "lusu"] } ] },
   { q: "如果你有一個超能力，你想要……", options: [
@@ -1900,7 +1906,7 @@ const TIMELINE = [
     capitals: ["xu", "ye"],
     battle: "chibi",
     marks: [],
-    guests: ["zhouyu", "zhugeliang", "sunquan", "liubei", "zhaoyun", "caocao"]
+    guests: ["zhouyu", "lusu", "zhugeliang", "sunquan", "liubei", "zhaoyun", "caocao", "xiaoqiao"]
   },
   {
     year: 214, era: "建安十九年（東漢）", title: "劉備取益州",
@@ -1916,17 +1922,18 @@ const TIMELINE = [
     guests: ["liubei", "zhugeliang", "guanyu", "zhangfei", "zhaoyun"]
   },
   {
-    year: 219, era: "建安二十四年（東漢）", title: "關羽失荊州",
-    text: "劉備在漢中打敗曹軍，自稱漢中王。關羽北上圍攻樊城，大雨讓漢水氾濫，曹軍七支部隊被大水淹沒，關羽「威震華夏」。但孫權派呂蒙、陸遜偷襲荊州，關羽兵敗身亡。",
-    source: "《三國志・先主傳》《三國志・關羽傳》《三國志・呂蒙傳》《三國志・陸遜傳》",
+    year: 219, era: "建安二十四年（東漢）", title: "定軍山之戰・關羽失荊州",
+    text: "老將黃忠在漢中定軍山趁高衝鋒、斬殺曹軍主帥夏侯淵，助劉備奪取漢中、自稱漢中王。同年關羽北上圍攻樊城，大雨讓漢水氾濫，曹軍七支部隊被大水淹沒，關羽「威震華夏」；但孫權派呂蒙、陸遜偷襲荊州，關羽兵敗身亡。",
+    source: "《三國志・先主傳》《三國志・黃忠傳》《三國志・關羽傳》《三國志・呂蒙傳》《三國志・陸遜傳》",
     regions: {
       liang: ["cao", ""], sili: ["cao", ""], bing: ["cao", ""], you: ["cao", ""], ji: ["cao", "曹操"], qing: ["cao", ""],
       yan: ["cao", ""], xu: ["cao", ""], yu: ["cao", ""], huainan: ["cao", ""], jiangdong: ["sun", "孫權"],
       jingbei: ["cao", ""], jingnan: ["sun", ""], hanzhong: ["liu", ""], yi: ["liu", "劉備"], jiao: ["sun", ""]
     },
     capitals: ["xu", "ye", "chengdu", "jianye"],
+    battle: "dingjunshan",
     marks: [{ x: 352, y: 192, label: "樊城" }],
-    guests: ["guanyu", "luxun", "liubei", "sunquan", "caocao"]
+    guests: ["huangzhong", "guanyu", "luxun", "liubei", "sunquan", "caocao"]
   },
   {
     year: 222, era: "魏 黃初三年・蜀漢 章武二年・吳 黃武元年", title: "三國鼎立・夷陵之戰",
@@ -1953,7 +1960,7 @@ const TIMELINE = [
     },
     capitals: ["luoyang", "chengdu", "jianye"],
     marks: [{ x: 257, y: 158, label: "五丈原" }],
-    guests: ["zhugeliang", "simayi"]
+    guests: ["zhugeliang", "huangyueying", "liushan", "simayi"]
   },
   {
     year: 263, era: "魏 景元四年・蜀漢 炎興元年・吳 永安六年", title: "魏滅蜀",
@@ -1966,7 +1973,7 @@ const TIMELINE = [
     },
     capitals: ["luoyang", "jianye"],
     marks: [],
-    guests: ["simayi"]
+    guests: ["liushan", "simayi"]
   },
   {
     year: 280, era: "晉 太康元年", title: "晉統一天下",
@@ -1990,7 +1997,7 @@ const CITY_SPOTS = [
   { id: "chengchi", name: "城牆與護城河", sub: "「城池」兩個字的由來",
     text: "「城池」這個詞，「城」是城牆，「池」是城外一圈的護城河。漢代的城牆大多用泥土一層一層夯打結實，叫做「夯土」，又高又厚；外面再挖一條河，敵人要攻城，得先想辦法過河。",
     fact: "成語「城門失火，殃及池魚」：城門著火了，大家從護城河舀水救火，河水被舀乾，河裡的魚就遭殃了。比喻被不相干的事情連累。",
-    source: "成語出自北齊杜弼〈檄梁文〉；夯土城牆見漢代城址考古" },
+    source: "成語出自北齊杜弼〈檄梁文〉；夯土城牆見漢代城址考古", link: { href: "episodes.html#QA03", text: "🎧 聽 QA03 攻城雲梯與守城真相" } },
   { id: "chengmen", name: "城門與門樓", sub: "天亮開門，天黑關門",
     text: "城門是進出城的通道，門上蓋著高高的「門樓」，可以瞭望，也可以從上面防守。白天開門讓人進出，天黑就關起來。按上面的「夜晚」看看城門的樣子！",
     fact: "三國時攻城很辛苦：要搭雲梯爬城牆、推衝車撞城門。官渡之戰時，袁紹還堆起土山、蓋高樓往曹營裡射箭，曹操就造了能拋石頭的「霹靂車」反擊。",
@@ -1998,7 +2005,7 @@ const CITY_SPOTS = [
   { id: "jiaolou", name: "角樓", sub: "城牆四個角的瞭望台",
     text: "城牆的四個角最容易被敵人兩面包夾，所以會蓋上高高的角樓。士兵站在樓上站崗，四面八方都看得清楚。",
     fact: "東漢的墓裡常常挖出陶土做的「陶樓」模型，有的好幾層高，樓上還站著拿弓箭的小陶人，讓我們知道當時的樓長什麼樣子。",
-    source: "東漢陶樓明器（各地漢墓出土）" },
+    source: "東漢陶樓明器（各地漢墓出土）", link: { href: "wiki.html#s=kongcheng", text: "🔍 查核：城樓彈琴的空城計是真的嗎？" } },
   { id: "taishou", name: "太守府", sub: "一郡的官府",
     text: "三國時，一個「郡」最大的地方官是「太守」（封國裡叫「相」）。太守府就是他辦公的地方：處理政事、審案子、收稅、維持治安。",
     fact: "曹操年輕時當過濟南相。濟南國十幾個縣的官員，很多都巴結權貴、貪污收賄，曹操一上任，就上奏免掉了其中八個。",
@@ -2006,7 +2013,7 @@ const CITY_SPOTS = [
   { id: "shi", name: "市集", sub: "城裡做生意的地方",
     text: "漢代的城裡有專門做生意的「市」，四周圍著牆、開著市門，在固定時間開市。賣菜、賣布、賣陶器的攤子一排一排，中間的「市樓」是管理市場的官員辦公和瞭望的地方。",
     fact: "四川出土過東漢的「市井」畫像磚，上面刻著四面開門的市場、一排排店鋪，正中間就是一座市樓。",
-    source: "東漢市井畫像磚（四川出土）" },
+    source: "東漢市井畫像磚（四川出土）", link: { href: "wiki.html#i=huabing", text: "📖 看三國正史成語「畫餅充飢」" } },
   { id: "li", name: "里", sub: "一格一格的住宅區",
     text: "城裡的住家被劃分成一個個「里」，每個里四周有牆，只能從里門進出。鄰居們住在同一個里，互相認識、互相照應。",
     fact: "劉備小時候，家旁邊有一棵五丈多高的大桑樹，遠遠看去像馬車的頂蓋。劉備和小朋友在樹下玩，說：「我將來一定要坐這樣的車！」",
@@ -2018,11 +2025,11 @@ const CITY_SPOTS = [
   { id: "wuku", name: "武庫", sub: "存放兵器的倉庫",
     text: "武庫是存放兵器的倉庫，刀、劍、戟、弓箭、盔甲都收在這裡，平時有人看守，要打仗時才發給士兵。",
     fact: "考古學家在西漢長安城挖到一座很大的武庫遺址，出土了鐵刀、鐵劍、戟和大量箭頭。",
-    source: "漢長安城武庫遺址（考古發掘）" },
+    source: "漢長安城武庫遺址（考古發掘）", link: { href: "episodes.html#TK01", text: "⚙️ 聽 TK01 諸葛亮損益連弩與黑科技" } },
   { id: "ting", name: "亭", sub: "大路旁的治安站",
     text: "城外的大路上，大約每十里設一個「亭」，有亭長負責抓盜賊、維持治安，也讓趕路的人停下來休息。",
     fact: "漢朝的開國皇帝劉邦，年輕時就當過「泗水亭長」。西漢名將李廣有一次晚上經過霸陵亭，被喝醉的霸陵尉攔下：「現在的將軍都不能在晚上通行，何況是以前的將軍！」只好在亭下過了一夜。",
-    source: "《漢書・百官公卿表》《史記・高祖本紀》《史記・李將軍列傳》" },
+    source: "《漢書・百官公卿表》《史記・高祖本紀》《史記・李將軍列傳》", link: { href: "episodes.html#SP04", text: "🎧 聽 SP04 古代情報傳遞與防詐" } },
   { id: "tuntian", name: "屯田", sub: "曹操讓大軍吃飽的辦法",
     text: "東漢末年到處打仗，很多田地都荒廢了，軍隊常常沒飯吃。曹操在許都附近招募百姓開墾荒地、種植糧食，這就是「屯田」。",
     fact: "屯田的第一年，就收成了上百萬斛的糧食，曹操的軍隊從此比較不愁軍糧，這是他能在北方站穩腳步的原因之一。",
@@ -2030,5 +2037,5 @@ const CITY_SPOTS = [
   { id: "wubao", name: "塢堡", sub: "大家族的小城堡",
     text: "東漢末年天下大亂，有錢有勢的大家族把自己的莊園圍上高牆、蓋起望樓，變成一座小城堡，叫做「塢堡」，用來保護家人和鄉親。",
     fact: "曹操的猛將許褚，年輕時就聚集了宗族幾千戶人家，築起堅固的營壘，抵抗來搶劫的賊寇。",
-    source: "《三國志・許褚傳》" }
+    source: "《三國志・許褚傳》", link: { href: "flash.html", text: "⚡ 挑戰史官快問快答" } }
 ];

@@ -1,6 +1,6 @@
 /* 首頁 */
 (function () {
-  const { $, esc, avatar, personById, published, episodeCard, thumb, openPlayer, Store, Mine, links, verdictBadge, factionChip, FACTION } = SG;
+  const { $, esc, avatar, personById, epByCode, published, episodeCard, thumb, openPlayer, openModal, Store, Mine, links, verdictBadge, factionChip, FACTION, SOURCE_TYPE } = SG;
 
   $("#heroAbout").textContent = SITE.about;
   $("#ytBtn").href = SITE.youtube;
@@ -320,8 +320,42 @@
       t.addEventListener("animationend", () => t.classList.remove("swing"));
     });
   }
-  // 燈籠：滑過會晃，點一下用力晃，還會掉出一個成語燈謎
+  // 燈籠：滑過會晃，點一下用力晃，還會掉出一支「戲台燈籠成語籤」對話框
   let lastIdiom = -1;
+  function openLanternIdiom() {
+    if (!IDIOMS.length) return;
+    let k; do { k = Math.floor(Math.random() * IDIOMS.length); } while (k === lastIdiom && IDIOMS.length > 1);
+    lastIdiom = k;
+    const it = IDIOMS[k];
+    const ep = it.episode && epByCode[it.episode];
+    const isTrap = it.sourceType !== "history";
+    const chipStyle = it.sourceType === "novel"
+      ? "background:#FFE3DD;border-color:#F3B4A8"
+      : it.sourceType === "history"
+        ? "background:#E2F2E8;border-color:#A9D3B8"
+        : "background:#FFF3D6;border-color:#E8C66D";
+    openModal(`<div class="card-pad" style="display:grid;gap:12px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-right:44px">
+        <span class="chip" style="background:var(--lantern);font-weight:700">🏮 戲台燈籠成語籤</span>
+        <span class="chip" style="${chipStyle}">${esc(SOURCE_TYPE[it.sourceType])}</span>
+      </div>
+      <div style="font-family:var(--head);font-size:clamp(32px,7vw,46px);letter-spacing:.1em;color:var(--curtain-deep);text-align:center;padding:4px 0">${esc(it.word)}</div>
+      ${isTrap ? `<p class="small" style="background:#FFF0EC;color:#8E2A1B;border:1px solid #F3B4A8;border-radius:10px;padding:7px 12px;font-weight:700">⚠️ 考卷防雷：這句不是三國正史典故，寫三國歷史作文別誤用喔！</p>` : ""}
+      <div style="background:var(--paper-2);border-radius:14px;padding:14px;display:grid;gap:8px">
+        <p><b>意思：</b>${esc(it.meaning)}</p>
+        <p>${esc(it.story)}</p>
+        <p class="small muted">出處：${esc(it.source)}</p>
+        <p style="background:#FFF6E2;border-radius:10px;padding:8px 12px">✏️ 造句：${esc(it.example)}</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:4px">
+        <button type="button" class="btn btn-gold btn-sm" id="lanternNext">🏮 再搖一盞燈籠</button>
+        ${ep && ep.status !== "upcoming" ? `<button type="button" class="btn btn-red btn-sm" data-play="${esc(ep.code)}">▶ 收聽 ${esc(ep.code)}</button>` : ""}
+        <a class="btn btn-line btn-sm" href="${links.idiom(it.id)}">📖 到小百科看更多</a>
+      </div>
+    </div>`);
+    const nx = $("#lanternNext");
+    if (nx) nx.addEventListener("click", openLanternIdiom);
+  }
   document.querySelectorAll(".hl").forEach(l => {
     const inner = l.querySelector(".hl-in");
     if (!calm) {
@@ -330,10 +364,7 @@
     }
     l.addEventListener("click", () => {
       if (!calm) replay(inner, "spin");
-      if (!IDIOMS.length) return;
-      let k; do { k = Math.floor(Math.random() * IDIOMS.length); } while (k === lastIdiom && IDIOMS.length > 1);
-      lastIdiom = k; const it = IDIOMS[k];
-      SG.toast(`🏮 燈謎揭曉：「${it.word}」——${it.meaning}`);
+      openLanternIdiom();
     });
   });
 
@@ -424,7 +455,7 @@
     const ranked = CANDIDATES.map(c => ({ ...c, n: s.votes["guest:" + c.id] })).sort((a, b) => b.n - a.n).slice(0, 5);
     const max = Math.max(1, ranked[0]?.n || 1);
     if (!ranked[0] || ranked[0].n === 0) {
-      $("#rank").innerHTML = `<div style="text-align:center;padding:18px 0"><p style="font-size:40px">🔥</p><p style="font-family:var(--head);font-size:22px">還沒有人投票！</p><p class="muted">搶頭香，決定誰是下一位來賓。候選人有黃忠、馬超、貂蟬、華佗……</p></div>`;
+      $("#rank").innerHTML = `<div style="text-align:center;padding:18px 0"><p style="font-size:40px">🔥</p><p style="font-family:var(--head);font-size:22px">還沒有人投票！</p><p class="muted">搶頭香，決定誰是下一位來賓。候選人有馬超、孫策、張遼、貂蟬、華佗……</p></div>`;
       return;
     }
     $("#rank").innerHTML = ranked.map((c, i) => `
@@ -435,11 +466,14 @@
       </div>`).join("");
   });
 
-  /* 小百科入口 */
+  /* 小百科入口（六宮格：人物、關係圖、成語、查核、地圖時間軸、東漢城池） */
   $("#portals").innerHTML = [
     ["#people", "👤", "人物檔案", `${PEOPLE.length} 位`, "來賓與主持人的正史檔案，還有小說把他們「演」成什麼樣子。"],
-    ["#idioms", "📖", "成語典故", `${IDIOMS.length} 則`, "望梅止渴、三顧茅廬……每個成語背後的真實故事與造句。"],
-    ["#stories", "🔍", "史實查核", `${STORIES.length} 個`, "先猜再翻牌！草船借箭、空城計，到底是真是假？"]
+    ["#relations", "🕸️", "人物關係圖", "17 人關係網", "一眼看懂魏、蜀、吳君臣、夫妻、盟友與宿敵的真實互動。"],
+    ["#idioms", "📖", "成語典故", `${IDIOMS.length} 則`, "望梅止渴、畫餅充飢、七步成詩……含「考卷防雷」出處提醒。"],
+    ["#stories", "🔍", "史實查核", `${STORIES.length} 個`, "先猜再翻牌！草船借箭、空城計，到底是正史還是演義？"],
+    ["map.html", "🗺️", "地圖時間軸", `${TIMELINE.length} 個年份`, "拉動滑桿看西元 184 到 280 年版圖變化，直通四大戰役。"],
+    ["city.html", "🏯", "東漢城池", `${CITY_SPOTS.length} 處地標`, "切換白天與夜晚，走進三國時代的城門、市集、太守府與屯田。"]
   ].map(([h, i, t, n, d]) => `
     <a class="card portal" href="${h[0] === "#" ? "wiki.html" + h : h}">
       <span class="big" aria-hidden="true">${i}</span>

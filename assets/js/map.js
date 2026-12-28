@@ -37,7 +37,7 @@
     ye: { x: 410, y: 124, name: "鄴", a: "end" }, chengdu: { x: 178, y: 227, name: "成都" }, jianye: { x: 508, y: 202, name: "建業" },
     xiangyang: { x: 359, y: 203, name: "襄陽" }, jiangling: { x: 361, y: 233, name: "江陵" }, wuchang: { x: 423, y: 234, name: "武昌" }
   };
-  const BATTLE_AT = { guandu: { x: 400, y: 150 }, chibi: { x: 398, y: 246 }, yiling: { x: 336, y: 224 } };
+  const BATTLE_AT = { guandu: { x: 400, y: 150 }, chibi: { x: 398, y: 246 }, dingjunshan: { x: 224, y: 182 }, yiling: { x: 336, y: 224 } };
   const SEA = "M600 66 L568 68 L528 58 L486 76 L494 100 L516 108 L560 100 L596 104 L600 106 Z " +
     "M600 112 L594 110 L560 118 L538 130 L518 154 L540 178 L576 212 L560 236 L572 244 L552 276 L522 310 L494 340 L462 360 L424 372 L392 382 L344 392 L312 410 L292 396 L236 408 L222 440 L212 480 L600 480 Z";
   const RIVERS = [

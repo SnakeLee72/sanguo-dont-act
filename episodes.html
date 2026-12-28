@@ -49,6 +49,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/site.css" />
+<style>
+  .playlists { background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 18px; display: grid; gap: 10px; }
+  .pl-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .pl-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pl-btn { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 14px; color: var(--ink); transition: border-color .15s, background .15s, transform .15s; }
+  .pl-btn:hover { border-color: var(--curtain); transform: translateY(-1px); }
+  .pl-btn[aria-pressed="true"] { background: var(--curtain); border-color: var(--curtain); color: #fff; }
+  .pl-note { background: #FFF8EA; border: 1px dashed var(--gold); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 14px; }
+</style>
 </head>
 <body data-page="episodes">
 <main>
@@ -62,6 +71,14 @@
 
   <section class="section">
     <div class="wrap">
+      <div class="playlists" aria-label="主題聽單推薦">
+        <div class="pl-head">
+          <b style="font-family:var(--head);font-size:19px">🎯 新朋友不知道先聽哪一集？試試主題聽單</b>
+          <span class="small muted">點一下依推薦順序排好，再點一次恢復全部</span>
+        </div>
+        <div class="pl-row" id="playlists" role="group" aria-label="精選主題聽單"></div>
+        <div class="pl-note hidden" id="playlistNote" aria-live="polite"></div>
+      </div>
       <div class="toolbar">
         <div class="seg" id="filters" role="group" aria-label="節目分類"></div>
         <div class="tb-row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -109,8 +126,35 @@
     ["mv", "MV・預告片"],
     ["unheard", "尚未收聽"]
   ];
-  let filter = "all", oldestFirst = false, q = "";
+  const PLAYLISTS = [
+    {
+      id: "starter",
+      label: "🌟 新手入坑必聽（6 集）",
+      desc: "第一次來從這裡開始！趙雲救阿斗、草船借箭、空城計、曹操坐上來賓椅，外加成語防雷與軍營冷知識一次入坑。",
+      codes: ["EP01", "EP03", "EP08", "EP10", "CY01", "QA01"]
+    },
+    {
+      id: "exam",
+      label: "📝 考卷作文防雷（6 集）",
+      desc: "寫作文、考國語最容易誤用的三國成語、課本赤壁詩詞與青龍偃月刀等迷思總整理！",
+      codes: ["CY01", "CY02", "SP01", "PV02", "QA02", "QA03"]
+    },
+    {
+      id: "chibi",
+      label: "🔥 赤壁之戰全視角（6 集）",
+      desc: "周瑜、魯肅、孫權、劉備、曹操五方當事人親自還原，搭配《孫子兵法・火攻篇》看懂赤壁全景。",
+      codes: ["EP03", "EP12", "EP06", "EP07", "EP10", "SB06"]
+    },
+    {
+      id: "brain",
+      label: "⚙️ 科學與軍師腦力（6 集）",
+      desc: "黃月英與馬鈞機關術、漢代醫學黑科技、郭嘉與《孫子兵法》決策術，加上三國假訊息防詐課！",
+      codes: ["EP11", "TK01", "TK02", "EP15", "SB01", "SP04"]
+    }
+  ];
+  let filter = "all", playlist = null, oldestFirst = false, q = "";
   $("#filters").innerHTML = FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${k === filter}">${l}</button>`).join("");
+  $("#playlists").innerHTML = PLAYLISTS.map(p => `<button type="button" class="pl-btn" data-pl="${p.id}" aria-pressed="false">${p.label}</button>`).join("");
 
   function updateHeardStat() {
     const pub = published();
@@ -119,28 +163,51 @@
   }
 
   function render() {
-    $$("#filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
+    $$("#filters button").forEach(b => b.setAttribute("aria-pressed", !playlist && b.dataset.f === filter));
+    $$("#playlists button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pl === playlist));
+    const activePl = PLAYLISTS.find(p => p.id === playlist);
+    const note = $("#playlistNote");
+    if (activePl) {
+      note.classList.remove("hidden");
+      note.innerHTML = `<span>📌 <b>${activePl.label}：</b>${activePl.desc}</span><button type="button" class="btn btn-line btn-sm" id="clearPl">✕ 回到全部節目</button>`;
+      $("#clearPl").addEventListener("click", () => { playlist = null; render(); });
+    } else {
+      note.classList.add("hidden");
+    }
     updateHeardStat();
     const kw = q.trim().toLowerCase();
-    let list = EPISODES.filter(e => {
-      if (filter === "all") return true;
-      if (filter === "unheard") return e.status !== "upcoming" && !Cards.has("listen:" + e.code);
-      if (filter === "sb") return /^SB/i.test(e.code);
-      if (filter === "cy") return /^CY/i.test(e.code);
-      if (filter === "tk") return /^TK/i.test(e.code);
-      if (filter === "qa_sp") return /^(QA|SP)/i.test(e.code);
-      return e.type === filter;
-    }).filter(e => {
+    let list;
+    if (activePl) {
+      list = activePl.codes.map(c => epByCode[c]).filter(Boolean);
+    } else {
+      list = EPISODES.filter(e => {
+        if (filter === "all") return true;
+        if (filter === "unheard") return e.status !== "upcoming" && !Cards.has("listen:" + e.code);
+        if (filter === "sb") return /^SB/i.test(e.code);
+        if (filter === "cy") return /^CY/i.test(e.code);
+        if (filter === "tk") return /^TK/i.test(e.code);
+        if (filter === "qa_sp") return /^(QA|SP)/i.test(e.code);
+        return e.type === filter;
+      });
+      if (oldestFirst) list = list.slice().reverse();
+    }
+    list = list.filter(e => {
       if (!kw) return true;
       const g = personById[e.person];
       return [e.code, e.title, e.question, e.desc, e.lesson, g && g.name].join(" ").toLowerCase().includes(kw);
     });
-    if (oldestFirst) list = list.slice().reverse();
     $("#list").innerHTML = list.map(episodeCard).join("");
     $("#empty").classList.toggle("hidden", list.length > 0);
   }
   window.addEventListener("sg:heard", updateHeardStat);
-  $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
+  $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { playlist = null; filter = b.dataset.f; render(); } });
+  $("#playlists").addEventListener("click", e => {
+    const b = e.target.closest("[data-pl]");
+    if (!b) return;
+    playlist = playlist === b.dataset.pl ? null : b.dataset.pl;
+    if (location.hash.startsWith("#list=")) history.replaceState(null, "", playlist ? "#list=" + playlist : location.pathname);
+    render();
+  });
   $("#q").addEventListener("input", e => { q = e.target.value; render(); });
   $("#sortBtn").addEventListener("click", e => {
     oldestFirst = !oldestFirst;
@@ -148,7 +215,19 @@
     e.currentTarget.textContent = oldestFirst ? "⇅ 從最新一集開始" : "⇅ 從第一集開始";
     render();
   });
+  function applyHash(openEp) {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith("list=")) {
+      const want = h.slice(5);
+      if (PLAYLISTS.some(p => p.id === want)) { playlist = want; render(); return; }
+    }
+    if (openEp && epByCode[h] && epByCode[h].status !== "upcoming") {
+      setTimeout(() => openPlayer(h), 300);
+    }
+  }
   render();
+  applyHash(true);
+  window.addEventListener("hashchange", () => applyHash(true));
 
   // 動態補齊單集結構化資料（供搜尋引擎索引每集 PodcastEpisode）
   const ld = document.createElement("script");
@@ -176,10 +255,6 @@
     }))
   });
   document.head.appendChild(ld);
-
-  // 網址帶 #EP03 時直接打開那一集
-  const code = decodeURIComponent(location.hash.slice(1));
-  if (epByCode[code] && epByCode[code].status !== "upcoming") setTimeout(() => openPlayer(code), 300);
 })();
 </script>
 </body>

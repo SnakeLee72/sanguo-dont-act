@@ -235,9 +235,7 @@
     .portals-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   @media (min-width: 960px) {
-    .portals-grid { grid-template-columns: repeat(6, 1fr); }
-    .portals-grid > :nth-child(-n+3) { grid-column: span 2; }
-    .portals-grid > :nth-child(n+4) { grid-column: span 3; }
+    .portals-grid { grid-template-columns: repeat(3, 1fr); }
   }
   .portal { text-decoration: none; padding: 22px; display: flex; flex-direction: column; gap: 6px; transition: transform .2s, border-color .2s; }
   .portal:hover { transform: translateY(-3px); border-color: var(--gold); }

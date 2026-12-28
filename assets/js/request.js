@@ -38,12 +38,18 @@
     const on = Mine.has(key);
     return `<button class="up ${on ? "on" : ""}" data-up="${esc(key)}" ${on ? "disabled" : ""} aria-label="${on ? "已按讚" : "按讚"}">👍${n > 0 ? " " + n : ""}<small>${on ? "已按讚" : "想聽"}</small></button>`;
   }
+  let showAllAired = false;
   function renderBoard() {
     const collect = TOPICS.filter(t => t.status === "collecting").map(t => ({ ...t, n: stats.votes["topic:" + t.id] })).sort((a, b) => b.n - a.n);
     $("#colCollect").innerHTML = collect.map(t => `<div class="topic"><span class="chip">${esc(t.type)}</span><p>${esc(t.title)}</p>${upBtn("topic:" + t.id, t.n)}</div>`).join("") || `<p class="muted small">目前沒有募集中的題目</p>`;
     const epLink = (t) => { const ep = epByCode[t.episode]; return ep && ep.status !== "upcoming" ? `<button class="btn btn-sm btn-ink" data-play="${esc(ep.code)}">▶ ${esc(ep.code)}</button>` : (ep ? `<span class="chip">${esc(ep.code)}</span>` : ""); };
     $("#colRec").innerHTML = TOPICS.filter(t => t.status === "recording").map(t => `<div class="topic"><span class="chip">${esc(t.type)}</span><p>${esc(t.title)}</p>${epLink(t)}</div>`).join("") || `<p class="muted small">錄音室休息中</p>`;
-    $("#colAired").innerHTML = TOPICS.filter(t => t.status === "aired").map(t => `<div class="topic"><span class="chip">${esc(t.type)}</span><p>${esc(t.title)}</p>${epLink(t)}</div>`).join("");
+    const aired = TOPICS.filter(t => t.status === "aired");
+    const visibleAired = showAllAired ? aired : aired.slice(0, 6);
+    $("#colAired").innerHTML = visibleAired.map(t => `<div class="topic"><span class="chip">${esc(t.type)}</span><p>${esc(t.title)}</p>${epLink(t)}</div>`).join("") +
+      (aired.length > 6 ? `<button type="button" class="btn btn-line btn-sm" id="toggleAired" style="width:100%;justify-content:center;margin-top:4px">${showAllAired ? "▲ 收起較早播出的題目" : `▼ 展開全部 ${aired.length} 個已播出題目`}</button>` : "");
+    const tBtn = $("#toggleAired");
+    if (tBtn) tBtn.addEventListener("click", () => { showAllAired = !showAllAired; renderBoard(); });
   }
 
   /* ---------- 許願牆 ---------- */
