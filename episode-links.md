@@ -1178,3 +1178,33 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## CY03 三國成語大追緝③
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「劉備感嘆自己太久沒騎馬打仗而說出的『髀肉復生』，確有《三國志》注引史料記載」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=biroufusheng-original
+🔍 「『老驥伏櫪，志在千里』跟『妄自菲薄』，都是曹操與諸葛亮親筆寫下的原創名句」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=laoji-wangzi-original
+📖 成語「髀肉復生」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=biroufusheng
+📖 名句「老驥伏櫪，志在千里」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=laojifuli
+📖 成語「妄自菲薄」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=wangzifeibo
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「劉備感嘆自己太久沒騎馬打仗而說出的『髀肉復生』，確有《三國志》注引史料記載」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=biroufusheng-original
+🔍 「『老驥伏櫪，志在千里』跟『妄自菲薄』，都是曹操與諸葛亮親筆寫下的原創名句」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=laoji-wangzi-original
+📖 成語「髀肉復生」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=biroufusheng
+📖 名句「老驥伏櫪，志在千里」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=laojifuli
+📖 成語「妄自菲薄」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=wangzifeibo
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+

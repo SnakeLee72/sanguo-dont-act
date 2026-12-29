@@ -30,13 +30,27 @@ const EPISODES = [
     related: { people: ["zhouyu", "sunquan", "xiaoqiao"], idioms: [], stories: [] }
   },
   {
+    code: "CY03", type: "sp", status: "published", person: "",
+    title: "三國成語大追緝③",
+    question: "老當益壯根本不是說黃忠？抓出國語考卷最容易連錯的三國原廠與前朝冒牌成語！",
+    lesson: "真正的志氣不是年少時喊喊而已，而是永遠別妄自菲薄、不沉溺在安逸的『髀肉復生』裡，隨時都能保有一顆『志在千里』的好奇心！",
+    desc: "《三國成語大追緝》第三集一次追緝六個小學考卷與作文高頻成語：「三顧茅廬」「髀肉復生」「老驥伏櫪，志在千里」「妄自菲薄」原來都是《三國志》與曹操、諸葛亮親筆原創的正品；最後現場捉拿兩個常被誤認成三國出產的「前朝大前輩成語」——東漢馬援「老當益壯」與春秋養由基「百步穿楊」！",
+    date: "2026-12-29", length: "17:54",
+    youtube: "fZPrTdzu9T4", spotify: "5F1tmwBOTPIaPGBY2f2dJs",
+    related: {
+      people: ["liubei", "zhugeliang", "caocao", "huangzhong", "zhangfei"],
+      idioms: ["biroufusheng", "laojifuli", "wangzifeibo", "sangu", "laodangyizhuang", "baibuchuanyang"],
+      stories: ["biroufusheng-original", "laoji-wangzi-original", "laodang-baibu-era", "sangu"]
+    }
+  },
+  {
     code: "TK03", type: "sp", status: "published", person: "",
     title: "三國黑科技③",
     question: "戰船上竟然能蓋城樓跑馬？揭開三國時代的超級木造巨艦與水戰工程！",
     lesson: "真正的破浪本事，不是造出一艘嚇唬別人的無敵巨輪，而是懂得分工合作、善用大自然的力量去拆解攔路鐵鎖，並在每次航行中誠實補齊還不夠穩固的那一塊木板！",
     desc: "《三國黑科技》第三集由諸葛亮與黃月英把實驗桌搬到長江邊，開箱三國水上工程奇蹟！從樓船・蒙衝・鬥艦・走舸的艦隊分工、王濬「方百二十步」可馳馬的連舫巨艦與孫權「長安」樓船、草人木筏破鐵錐與麻油巨炬燒斷「鐵鎖橫江」、東漢陶船分艙到宋代成熟水密隔艙真相，到沒有羅盤時衛溫與諸葛直如何看風候星象遠航夷洲！",
     date: "2026-12-28", length: "18:17",
-    youtube: "p688QcAMepw", spotify: "51LcAUOBxTEQ6bsqVTrN8P",
+    youtube: "1iZlgJI2B64", spotify: "51LcAUOBxTEQ6bsqVTrN8P",
     related: {
       people: ["zhugeliang", "huangyueying", "sunquan", "zhouyu"],
       idioms: ["tiesuohengjiang"],
@@ -1115,6 +1129,27 @@ const IDIOMS = [
     story: "西元 280 年西晉滅吳之戰，東吳在長江險要處的水底暗置一丈多長的尖頭大鐵錐、水面橫拉大鐵鎖封鎖江面。晉將王濬先派善水者撐著綁滿草人的大木筏引走鐵錐，再用灌滿麻油的十餘丈巨型火炬高溫猛燒鐵鎖，史書記載「須臾，融液斷絕」，順利突破防線！",
     example: "就算眼前的困難看起來像鐵鎖橫江一樣難以跨越，只要冷靜找出關鍵弱點、一步步拆解，就能找到突破口。",
     people: [], episode: "TK03"
+  },
+  {
+    id: "biroufusheng", word: "髀肉復生", sourceType: "history", source: "《三國志・蜀書・先主傳》裴注引《九州春秋》",
+    meaning: "因為長期安逸、少有行動而讓大腿重新長出肥肉，比喻荒廢時光、沒有建樹而感到感嘆。",
+    story: "劉備曾寄居荊州劉表帳下數年沒有用武之地。某次上完廁所低頭看見大腿又長出贅肉（「髀裡肉生」），忍不住流淚嘆息自己過去常年在馬背上奔波從沒長肉，如今太久沒騎馬卻老之將至、功業還沒建立。這句成語是正史注引記錄的三國典故喔！",
+    example: "放完長假發現體能退步不少，他決定每天早起去操場慢跑，不讓自己陷入「髀肉復生」的安逸裡。",
+    people: ["liubei"], episode: "CY03"
+  },
+  {
+    id: "laojifuli", word: "老驥伏櫪，志在千里", sourceType: "history", source: "曹操〈步出夏門行・龜雖壽〉（《樂府詩集》《文選》）",
+    meaning: "年老的駿馬雖然趴在馬槽邊休息，心裡依然想著奔馳千里，比喻年紀雖大（或身處平淡）仍有遠大志向。",
+    story: "建安十二年（207 年）曹操五十三歲北征烏桓凱旋歸來，親筆寫下〈步出夏門行・龜雖壽〉：「老驥伏櫪，志在千里；烈士暮年，壯心不已。」這不是後人替他編的話，而是曹操親自創作的原詩名句！",
+    example: "外公退休後反而報名社區大學學畫畫、練英文，真是「老驥伏櫪，志在千里」的最佳寫照。",
+    people: ["caocao"], episode: "CY03"
+  },
+  {
+    id: "wangzifeibo", word: "妄自菲薄", sourceType: "history", source: "諸葛亮〈前出師表〉（《三國志・蜀書・諸葛亮傳》）",
+    meaning: "毫無根據地看輕自己、小看自己的能力，提醒大家別因為沒自信而放棄努力。",
+    story: "建興五年（227 年）諸葛亮準備北伐前，寫給後主劉禪的〈前出師表〉中特別勸勉：「誠宜開張聖聽……不宜妄自菲薄，引喻失義，以塞忠諫之路也。」意思是不要自己看輕自己，這是諸葛亮親筆留下的經典成語！",
+    example: "雖然這次數學小考只錯了兩題，但已經比上次進步很多，千萬不要妄自菲薄。",
+    people: ["zhugeliang"], episode: "CY03"
   }
 ];
 
@@ -1334,7 +1369,13 @@ const STORIES = [
   { id: "shuimi-gecang", title: "三國戰船就已經發明『一艙進水也不會沉』的成熟水密隔艙", verdict: "adapted", verdictText: "已有分艙雛形，宋代才成熟", people: [], episode: "TK03", claimLabel: "常見說法",
     novel: "網路文章常說三國時代的戰船早就發明完善的現代「水密隔艙」，就算一個船艙破洞，整艘船也不會沉沒。", history: "半真半假！廣州出土的東漢陶器船模型確實已見將船艙分隔成前中後數格的橫向隔艙壁雛形，證明漢代到三國工匠已懂得用隔板強化船體；但真正把隔板縫隙用桐油灰等材料徹底填封防水、達到抗沉功能的成熟水密隔艙海船技術，唐代多見於文獻，實物證據要到宋代泉州灣古沉船才完整出現。" },
   { id: "weiwen-yizhou", title: "西元 230 年孫權派萬人船隊渡海找夷洲，當時還沒有指南針羅盤導航", verdict: "true", people: ["sunquan"], episode: "TK03", claimLabel: "正史記載",
-    novel: "三國東吳船隊跨越海洋遠航時，還沒有現代羅盤可用，只能看季節風向、夜裡觀星，並放長繩下鉤撈海底泥沙判斷位置。", history: "是真的！《三國志・吳書・孫權傳》明載黃龍二年（230 年）孫權遣衛溫、諸葛直率「甲士萬人」浮海求夷洲及亶洲，惜因欠缺精準羅盤與海圖，一年餘返航時士卒疾疫死者十之八九、兩人亦遭下獄問罪。當時航海尚未運用指南針羅盤（指南針用於航海的明確文獻始見於北宋《萍洲可談》），主要仰賴候風、觀星與測深繩辨位。" }
+    novel: "三國東吳船隊跨越海洋遠航時，還沒有現代羅盤可用，只能看季節風向、夜裡觀星，並放長繩下鉤撈海底泥沙判斷位置。", history: "是真的！《三國志・吳書・孫權傳》明載黃龍二年（230 年）孫權遣衛溫、諸葛直率「甲士萬人」浮海求夷洲及亶洲，惜因欠缺精準羅盤與海圖，一年餘返航時士卒疾疫死者十之八九、兩人亦遭下獄問罪。當時航海尚未運用指南針羅盤（指南針用於航海的明確文獻始見於北宋《萍洲可談》），主要仰賴候風、觀星與測深繩辨位。" },
+  { id: "biroufusheng-original", title: "劉備感嘆自己太久沒騎馬打仗而說出的『髀肉復生』，確有《三國志》注引史料記載", verdict: "true", people: ["liubei"], episode: "CY03", claimLabel: "成語出處",
+    novel: "劉備寄居荊州時上完廁所摸到大腿長出肥肉，忍不住感嘆時光流逝，很多人以為這只是演義編出來的誇張橋段。", history: "確有史料記載！《三國志・蜀書・先主傳》裴松之注引《九州春秋》載，劉備寄居荊州數年，某日如廁見大腿長肉（「髀裡肉生」）而流淚，向劉表感嘆昔日天天騎馬征戰從不長肉，如今久不騎馬卻老之將至、功業未建。" },
+  { id: "laoji-wangzi-original", title: "『老驥伏櫪，志在千里』跟『妄自菲薄』，都是曹操與諸葛亮親筆寫下的原創名句", verdict: "true", people: ["caocao", "zhugeliang"], episode: "CY03", claimLabel: "成語出處",
+    novel: "寫作文常把「老驥伏櫪，志在千里」和「妄自菲薄」當成一般古詩或四字成語背下來，卻不確定是不是三國人物親手寫的。", history: "兩句都是貨真價實的三國親筆原創！建安十二年（207 年）曹操五十三歲北征烏桓凱旋時，寫下〈步出夏門行・龜雖壽〉名句「老驥伏櫪，志在千里」（收錄於《樂府詩集》《文選》）；「妄自菲薄」則是諸葛亮建興五年（227 年）親筆寫進〈前出師表〉（「不宜妄自菲薄，引喻失義」）的原文！" },
+  { id: "laodang-baibu-era", title: "『老當益壯』是黃忠說的、跟『百步穿楊』一樣都是三國時代出產的成語", verdict: "fiction", verdictText: "前朝典故，不是三國", people: ["huangzhong"], episode: "CY03", claimLabel: "考卷常見誤會",
+    novel: "大家常在國語考卷看到黃忠就被聯想到「老當益壯」和「百步穿楊」，以為這兩個成語都誕生在三國時代。", history: "考卷連連看千萬別塞進三國這一欄！「老當益壯」出自東漢初期名將馬援（《後漢書・馬援傳》），比三國早了百餘年，並非黃忠所創；「百步穿楊」更早到春秋楚國神射手養由基（《戰國策・西周策》），原文只寫「百發百中」，早於三國七百餘年，兩者都是「前朝大前輩成語」喔！" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -1356,10 +1397,11 @@ const TOPICS = [
   { id: "t-zhangliao", type: "人物", title: "張遼來作客：逍遙津八百破十萬，人數懸殊時怎麼穩住全軍的心？", status: "collecting" },
   { id: "t-caochong", type: "故事", title: "曹沖稱象是真的嗎？東漢末年的神童與大象從哪裡來？", status: "collecting" },
   { id: "t-travel", type: "生活", title: "三國人出遠門沒有導航與飯店，怎麼看地圖、住驛站、過城門？", status: "collecting" },
-  { id: "t-idiom3", type: "成語", title: "三國成語大追緝③：鞠躬盡瘁、才高八斗、老驥伏櫪背後的真實心聲", status: "collecting" },
+  { id: "t-idiom4", type: "成語", title: "三國成語大追緝④：鞠躬盡瘁、才高八斗、如嚼雞肋背後的真實故事", status: "collecting" },
   { id: "t-tk04", type: "故事", title: "三國黑科技④：沒有衛星怎麼畫比例尺地圖？不用爬山怎麼量出山多高？", status: "collecting" },
   { id: "t-school", type: "生活", title: "三國小朋友要寫作業嗎？竹簡寫錯字沒有橡皮擦怎麼改？", status: "collecting" },
   { id: "t-sunce", type: "人物", title: "孫策來作客：衝得比誰都快、卻因太過自信與脾氣暴躁埋下危機時，怎麼保護自己？", status: "recording", episode: "EP16" },
+  { id: "t-idiom3", type: "成語", title: "三國成語大追緝 CY03：三顧茅廬、髀肉復生、老驥伏櫪、妄自菲薄與冒牌貨老當益壯・百步穿楊", status: "aired", episode: "CY03" },
   { id: "t-tk03", type: "故事", title: "三國黑科技 TK03：樓船跑馬、大火炬燒斷鐵鎖橫江、水密隔艙真相與無羅盤遠航夷洲", status: "aired", episode: "TK03" },
   { id: "t-guojia", type: "人物", title: "郭嘉來作客：看問題比別人快一步時，怎麼說真話又不怕被討厭？", status: "aired", episode: "EP15" },
   { id: "t-qa03", type: "生活", title: "聽眾問答 QA03：雲梯霹靂車與倒熱油、八十萬大軍灌水、單挑 50 回合、夜襲暗號與關羽刮骨時間線", status: "aired", episode: "QA03" },
