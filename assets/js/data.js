@@ -30,6 +30,20 @@ const EPISODES = [
     related: { people: ["zhouyu", "sunquan", "xiaoqiao"], idioms: [], stories: [] }
   },
   {
+    code: "MV08", type: "mv", label: "趙雲主題曲", status: "published", person: "zhaoyun",
+    title: "「七進七出」趙雲主題曲 MV",
+    question: "一進一出、七進七出！星期一到星期天，守護在你的身邊！",
+    lesson: "",
+    desc: "趙雲主題曲《七進七出》！從長坂坡十萬大軍包圍，到景山曹操急喊「別放冷箭」，再到錄音室裡聊信念——真正的高手從不把功勞掛在嘴邊，而是把每個託付準時完美兌現，不管白天黑夜、使命必達！",
+    date: "2026-12-30", length: "3:00",
+    youtube: "GKDbIkqeu_4", spotify: "",
+    related: {
+      people: ["zhaoyun", "caocao", "zhugeliang", "xiaoqiao", "liushan"],
+      idioms: ["yishendan"],
+      stories: ["qijin", "caocao-jingshan-lengjian", "changban"]
+    }
+  },
+  {
     code: "CY03", type: "sp", status: "published", person: "",
     title: "三國成語大追緝③",
     question: "老當益壯根本不是說黃忠？抓出國語考卷最容易連錯的三國原廠與前朝冒牌成語！",
@@ -1375,7 +1389,9 @@ const STORIES = [
   { id: "laoji-wangzi-original", title: "『老驥伏櫪，志在千里』跟『妄自菲薄』，都是曹操與諸葛亮親筆寫下的原創名句", verdict: "true", people: ["caocao", "zhugeliang"], episode: "CY03", claimLabel: "成語出處",
     novel: "寫作文常把「老驥伏櫪，志在千里」和「妄自菲薄」當成一般古詩或四字成語背下來，卻不確定是不是三國人物親手寫的。", history: "兩句都是貨真價實的三國親筆原創！建安十二年（207 年）曹操五十三歲北征烏桓凱旋時，寫下〈步出夏門行・龜雖壽〉名句「老驥伏櫪，志在千里」（收錄於《樂府詩集》《文選》）；「妄自菲薄」則是諸葛亮建興五年（227 年）親筆寫進〈前出師表〉（「不宜妄自菲薄，引喻失義」）的原文！" },
   { id: "laodang-baibu-era", title: "『老當益壯』是黃忠說的、跟『百步穿楊』一樣都是三國時代出產的成語", verdict: "fiction", verdictText: "前朝典故，不是三國", people: ["huangzhong"], episode: "CY03", claimLabel: "考卷常見誤會",
-    novel: "大家常在國語考卷看到黃忠就被聯想到「老當益壯」和「百步穿楊」，以為這兩個成語都誕生在三國時代。", history: "考卷連連看千萬別塞進三國這一欄！「老當益壯」出自東漢初期名將馬援（《後漢書・馬援傳》），比三國早了百餘年，並非黃忠所創；「百步穿楊」更早到春秋楚國神射手養由基（《戰國策・西周策》），原文只寫「百發百中」，早於三國七百餘年，兩者都是「前朝大前輩成語」喔！" }
+    novel: "大家常在國語考卷看到黃忠就被聯想到「老當益壯」和「百步穿楊」，以為這兩個成語都誕生在三國時代。", history: "考卷連連看千萬別塞進三國這一欄！「老當益壯」出自東漢初期名將馬援（《後漢書・馬援傳》），比三國早了百餘年，並非黃忠所創；「百步穿楊」更早到春秋楚國神射手養由基（《戰國策・西周策》），原文只寫「百發百中」，早於三國七百餘年，兩者都是「前朝大前輩成語」喔！" },
+  { id: "caocao-jingshan-lengjian", title: "曹操在景山頂上看趙雲長坂坡突圍，因愛才下令『不許放冷箭』", verdict: "fiction", verdictText: "演義情節", people: ["zhaoyun", "caocao"], episode: "MV08",
+    novel: "《三國演義》寫曹操站在景山頂上看見趙雲威武突圍，問清姓名後愛才心切，急忙傳令「不許放冷箭，只要捉活的」，趙雲才得以衝出包圍。", history: "這段也是《三國演義》的戲劇創作！陳壽《三國志・蜀書・趙雲傳》關於長坂坡只記載「雲身抱弱子，即後主也，保護甘夫人，即後主母也，皆得免難」，裴松之注引《趙雲別傳》也沒有曹操在景山觀戰或下令「不許放冷箭」的記載。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */

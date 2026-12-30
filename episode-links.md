@@ -1208,3 +1208,31 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## 「七進七出」趙雲主題曲 MV
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「趙雲七進七出、斬將五十餘員」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=qijin
+🔍 「曹操在景山頂上看趙雲長坂坡突圍，因愛才下令『不許放冷箭』」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=caocao-jingshan-lengjian
+📖 成語「一身是膽」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=yishendan
+🏮 官網首頁 → https://sanguo-dont-act.pages.dev/?from=yt
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「趙雲七進七出、斬將五十餘員」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=qijin
+🔍 「曹操在景山頂上看趙雲長坂坡突圍，因愛才下令『不許放冷箭』」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=caocao-jingshan-lengjian
+📖 成語「一身是膽」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=yishendan
+🏮 官網首頁 → https://sanguo-dont-act.pages.dev/?from=spotify
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
