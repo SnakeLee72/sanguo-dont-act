@@ -1236,3 +1236,61 @@
 🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
 ```
 
+---
+
+## SP06 古人怎麼跨年？
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「東漢皇室歲末用『大儺』驅鬼，還找來一百二十位童子追著瘟疫跑」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=dano-chuyi
+🔍 「三國時代沒有火藥鞭炮，古人過年『爆竹』真的是拿真竹子丟進火裡燒」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=baozhu-bamboo
+📖 名句「養怡之福，可得永年」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=yangyizhifu
+📖 名句「老驥伏櫪，志在千里」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=laojifuli
+📖 成語「髀肉復生」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=biroufusheng
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+🔍 「東漢皇室歲末用『大儺』驅鬼，還找來一百二十位童子追著瘟疫跑」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=dano-chuyi
+🔍 「三國時代沒有火藥鞭炮，古人過年『爆竹』真的是拿真竹子丟進火裡燒」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=baozhu-bamboo
+📖 名句「養怡之福，可得永年」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=yangyizhifu
+📖 名句「老驥伏櫪，志在千里」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=laojifuli
+📖 成語「髀肉復生」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=biroufusheng
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+
+---
+
+## EP16 孫策來作客
+
+### 📺 YouTube
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 孫策人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=yt#p=sunce
+🔍 「孫策在正史就叫『小霸王』，僅靠千餘舊部渡江打下江東還讓曹操忌憚」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=sunce-xiaobawang
+🔍 「孫策與太史慈在神亭嶺單挑奪戟奪頭盔，當場就把太史慈收服回營」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=yt#s=sunce-shentingling
+📖 成語「舉賢任能」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=yt#i=juxianrenneng
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=yt
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=yt
+```
+
+### 🎧 Spotify
+
+```text
+📚 本集延伸｜三國別演了 官網
+👤 孫策人物檔案（正史 vs 小說）→ https://sanguo-dont-act.pages.dev/wiki?from=spotify#p=sunce
+🔍 「孫策在正史就叫『小霸王』，僅靠千餘舊部渡江打下江東還讓曹操忌憚」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=sunce-xiaobawang
+🔍 「孫策與太史慈在神亭嶺單挑奪戟奪頭盔，當場就把太史慈收服回營」是真的嗎？先猜再翻牌 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#s=sunce-shentingling
+📖 成語「舉賢任能」典故與造句 → https://sanguo-dont-act.pages.dev/wiki?from=spotify#i=juxianrenneng
+🎭 測測你最像哪位三國來賓 → https://sanguo-dont-act.pages.dev/quiz?from=spotify
+🗳️ 下一位來賓由你投票決定 → https://sanguo-dont-act.pages.dev/request?from=spotify
+```
+

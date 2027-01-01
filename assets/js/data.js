@@ -21,13 +21,39 @@ const HOSTS = [
 /* ---------------- 📻 節目單集 ---------------- */
 const EPISODES = [
   {
-    code: "EP16", type: "ep", status: "upcoming", person: "",
-    title: "孫策來作客",
-    question: "當你衝得比誰都快、卻因為太過自信與脾氣暴躁而埋下危機時，怎麼學會停下來保護自己？",
+    code: "EP17", type: "ep", status: "upcoming", person: "",
+    title: "華佗來作客",
+    question: "曹操當面問他：當年到底是不是真的想用斧頭劈開自己的腦袋？！",
     lesson: "",
-    desc: "第 16 集預告！江東小霸王孫策要來作客！當你衝得比誰都快、卻因為太過自信與脾氣暴躁而埋下危機時，怎麼學會停下來保護自己？",
+    desc: "第 17 集預告！三國第一神醫華佗要來作客！曹操當面問他，當年到底是不是真的想用斧頭劈開自己的腦袋？！",
     date: "", length: "", youtube: "", spotify: "",
-    related: { people: ["zhouyu", "sunquan", "xiaoqiao"], idioms: [], stories: [] }
+    related: { people: ["caocao"], idioms: ["wuqinxi"], stories: ["huatuo-mafeisan", "guagu-huatuo-timeline"] }
+  },
+  {
+    code: "EP16", type: "ep", status: "published", person: "sunce",
+    title: "孫策來作客",
+    question: "「20 歲打下整個江東，卻在 26 歲遇刺身亡？」小霸王孫策親口拆解神亭嶺單挑與于吉鬼魂謎團！",
+    lesson: "衝得快可以幫你搶下第一座高地，但唯有保持警覺、修好身邊的漏洞、並懂得把團隊最合適的位置交給對的夥伴，才能讓這份熱血真正走向長遠！",
+    desc: "江東第一代創業者孫策來作客！從十七歲父親孫堅歿後投靠袁術、借回千餘舊部渡江打下江東、神亭嶺與太史慈單挑奪戟奪兜鍪並放他招撫舊部，到二十六歲輕騎打獵遭許貢門客刺傷、臨終託孤十九歲弟弟孫權——一起聽孫策親口說真話！",
+    date: "2027-01-01", length: "23:45", youtube: "dgWIC0Mu9bs", spotify: "7vwxUH6yqByxu5jsfdOK2f",
+    related: {
+      people: ["sunce", "zhouyu", "sunquan", "caocao", "xiaoqiao"],
+      idioms: ["juxianrenneng"],
+      stories: ["sunce-xiaobawang", "sunce-shentingling", "sunce-yuji-ghost", "sunce-tuogu"]
+    }
+  },
+  {
+    code: "SP06", type: "sp", status: "published", person: "",
+    title: "古人怎麼跨年？",
+    question: "大儺驅疫、燒真竹子，曹操劉備的新年計畫！",
+    lesson: "看清過去一年的真實足跡，像大儺一樣把焦慮送出門外；用『硯冰釋』的小步開始動手，帶著『養怡之福』的從容，穩穩走進你的新一年！",
+    desc: "兩千年前沒有煙火倒數、沒有火藥鞭炮，也沒有紅紙春聯，三國人到底怎麼過跨年夜與正月初一？從東漢皇室歲末「大儺」一百二十位童子驅疫、曹魏皇帝曹叡改曆法讓全國多過一次十二月、燒真竹子「烞熚」有聲、桃符掛門辟邪、漢末正旦喝椒柏酒不是屠蘇酒，到曹操〈龜雖壽〉與劉備「髀肉復生」的新年計畫防破功三招！",
+    date: "2026-12-31", length: "25:23", youtube: "2Y-G2ebmxCQ", spotify: "66JeNc6CLjJGhYaxm2Hoca",
+    related: {
+      people: ["caocao", "liubei", "zhugeliang", "xiaoqiao"],
+      idioms: ["yangyizhifu", "laojifuli", "biroufusheng"],
+      stories: ["dano-chuyi", "baozhu-bamboo", "tusu-jiaobai-wine", "caorui-calendar"]
+    }
   },
   {
     code: "MV08", type: "mv", label: "趙雲主題曲", status: "published", person: "zhaoyun",
@@ -740,6 +766,22 @@ const PEOPLE = [
     quizBlurb: "你看事情總是比大家快一步，總能在關鍵時刻指出團隊沒注意到的盲點；你不拘小節卻洞察人心，總能把直率的建議說進別人心坎裡！"
   },
   {
+    id: "sunce", name: "孫策", zi: "伯符", faction: "wu", life: "175－200", role: "guest", episode: "EP16",
+    tags: ["孫郎", "平定江東", "神亭嶺"],
+    oneLine: "東吳第一代創業者，二十出頭靠父兄舊部渡江打下江東基業，26 歲遇刺英年早逝，臨終託孤弟弟孫權。",
+    history: [
+      "父親孫堅歿後投靠袁術，後領父舊部千餘人及舅父吳景、從兄孫賁兵力渡江，與周瑜協力數年間平定江東數郡，獲曹操嘆「猘兒難與爭鋒也」（《三國志・吳書・孫破虜討逆傳》）。",
+      "《三國志・太史慈傳》載神亭嶺孫策率十三從騎突遇太史慈，孫策奪得太史慈手戟、太史慈奪得孫策兜鍪；後於勇里俘獲太史慈，親解其縛並放他一人去招撫舊部，太史慈隔日中午準時歸營。",
+      "建安五年（200 年）輕騎出獵甩開護衛，遭前吳郡太守許貢門客刺傷面頰，創劇不治逝世，年僅二十六歲（《三國志・孫破虜討逆傳》）。",
+      "臨終傳位於十八歲（虛歲十九）之弟孫權，留下「舉賢任能，各盡其心，以保江東，我不如卿」及「公等善相吾弟」的託孤之言（《三國志・孫破虜討逆傳》）。"
+    ],
+    myths: [
+      { novel: "《三國演義》稱他「小霸王」，並寫他殺道士于吉後，鏡中出現于吉鬼魂索命而被嚇死。", truth: "正史稱他「孫郎」，「小霸王」是演義讚詩的叫法；「鏡中鬼魂」出自志怪小說《搜神記》，《江表傳》僅寫策殺于吉、縣首於市，陳壽《三國志》正文未載于吉一事，孫策實為遭許貢門客暗箭重傷不治而逝。" },
+      { novel: "臨終交代弟弟孫權「內事不決問張昭，外事不決問周瑜」。", truth: "這句名言出自《三國演義》第二十九回；正史《三國志》記載的託孤原文是「舉賢任能，各盡其心，以保江東，我不如卿」與「公等善相吾弟」。" }
+    ],
+    quizBlurb: "你衝勁十足、敢在大家猶豫時先跨出第一步，而且懂得用人不疑、收服人才的心！記得衝得快時也要留神身邊的提醒，把背後的團隊守穩，熱情就能走得更長遠。"
+  },
+  {
     id: "caocao", name: "曹操", zi: "孟德", faction: "wei", life: "155－220", role: "host", episode: "EP10",
     tags: ["主持人", "唯才是舉", "詩人"],
     oneLine: "節目主持人之一。統一北方的政治家、軍事家，也是傑出的詩人。",
@@ -1164,6 +1206,20 @@ const IDIOMS = [
     story: "建興五年（227 年）諸葛亮準備北伐前，寫給後主劉禪的〈前出師表〉中特別勸勉：「誠宜開張聖聽……不宜妄自菲薄，引喻失義，以塞忠諫之路也。」意思是不要自己看輕自己，這是諸葛亮親筆留下的經典成語！",
     example: "雖然這次數學小考只錯了兩題，但已經比上次進步很多，千萬不要妄自菲薄。",
     people: ["zhugeliang"], episode: "CY03"
+  },
+  {
+    id: "yangyizhifu", word: "養怡之福，可得永年", sourceType: "history", source: "曹操〈步出夏門行・龜雖壽〉（《樂府詩集》《文選》）",
+    meaning: "懂得調養身心、保持心情平靜從容，就能獲得長久安康的福氣。",
+    story: "建安十二年（207 年）曹操在〈龜雖壽〉寫下「老驥伏櫪，志在千里」的同時，最後也溫柔提醒自己與讀者：「盈縮之期，不但在天；養怡之福，可得永年。」——壽命與成果不只是老天決定，把自己照顧好、帶著平穩節奏往前走，才走得長遠！",
+    example: "安排新年讀書計畫時別把自己逼太緊，保持「養怡之福」的規律作息，才能穩定進步一整年。",
+    people: ["caocao"], episode: "SP06"
+  },
+  {
+    id: "juxianrenneng", word: "舉賢任能", sourceType: "history", source: "《三國志・吳書・孫破虜討逆傳》",
+    meaning: "推舉有才德的人並信任地交給他們發揮的機會，是團隊能長久守成的重要力量。",
+    story: "西元 200 年孫策重傷臨終前，坦率對十九歲弟弟孫權說出自己的判斷：「舉江東之眾，決機於兩陣之間，與天下爭衡，卿不如我；舉賢任能，各盡其心，以保江東，我不如卿。」——自己擅長衝鋒搶高地，而孫權更擅長把對的人才放在對的位置，這份清醒讓東吳穩穩傳承下去。",
+    example: "班長懂得「舉賢任能」，把海報設計交給會畫畫的同學、報告交給口條好的夥伴，全組合作得超順利！",
+    people: ["sunce", "sunquan"], episode: "EP16"
   }
 ];
 
@@ -1391,7 +1447,23 @@ const STORIES = [
   { id: "laodang-baibu-era", title: "『老當益壯』是黃忠說的、跟『百步穿楊』一樣都是三國時代出產的成語", verdict: "fiction", verdictText: "前朝典故，不是三國", people: ["huangzhong"], episode: "CY03", claimLabel: "考卷常見誤會",
     novel: "大家常在國語考卷看到黃忠就被聯想到「老當益壯」和「百步穿楊」，以為這兩個成語都誕生在三國時代。", history: "考卷連連看千萬別塞進三國這一欄！「老當益壯」出自東漢初期名將馬援（《後漢書・馬援傳》），比三國早了百餘年，並非黃忠所創；「百步穿楊」更早到春秋楚國神射手養由基（《戰國策・西周策》），原文只寫「百發百中」，早於三國七百餘年，兩者都是「前朝大前輩成語」喔！" },
   { id: "caocao-jingshan-lengjian", title: "曹操在景山頂上看趙雲長坂坡突圍，因愛才下令『不許放冷箭』", verdict: "fiction", verdictText: "演義情節", people: ["zhaoyun", "caocao"], episode: "MV08",
-    novel: "《三國演義》寫曹操站在景山頂上看見趙雲威武突圍，問清姓名後愛才心切，急忙傳令「不許放冷箭，只要捉活的」，趙雲才得以衝出包圍。", history: "這段也是《三國演義》的戲劇創作！陳壽《三國志・蜀書・趙雲傳》關於長坂坡只記載「雲身抱弱子，即後主也，保護甘夫人，即後主母也，皆得免難」，裴松之注引《趙雲別傳》也沒有曹操在景山觀戰或下令「不許放冷箭」的記載。" }
+    novel: "《三國演義》寫曹操站在景山頂上看見趙雲威武突圍，問清姓名後愛才心切，急忙傳令「不許放冷箭，只要捉活的」，趙雲才得以衝出包圍。", history: "這段也是《三國演義》的戲劇創作！陳壽《三國志・蜀書・趙雲傳》關於長坂坡只記載「雲身抱弱子，即後主也，保護甘夫人，即後主母也，皆得免難」，裴松之注引《趙雲別傳》也沒有曹操在景山觀戰或下令「不許放冷箭」的記載。" },
+  { id: "dano-chuyi", title: "東漢皇室歲末用『大儺』驅鬼，還找來一百二十位童子追著瘟疫跑", verdict: "true", people: [], episode: "SP06", claimLabel: "正史記載",
+    novel: "兩千年前沒有煙火倒數，聽說東漢皇宮在過年前最後一天會辦一場「驅鬼大遊行」，由披熊皮的面具人領軍、一百二十個小孩拿著鼓在宮裡追趕惡鬼？", history: "是真的！《後漢書・禮儀志》詳細記載東漢歲末「大儺」（先臘一日）驅疫儀式：宮中選拔一百二十位十至十二歲少年擔任「侲子」，戴紅頭巾、穿黑衣並手持大鼓，跟著黃金四目、披熊皮執戈的「方相氏」在皇宮裡吶喊追逐，把代表疾病與厄運的瘟疫送出門外。" },
+  { id: "baozhu-bamboo", title: "三國時代沒有火藥鞭炮，古人過年『爆竹』真的是拿真竹子丟進火裡燒", verdict: "true", people: [], episode: "SP06", claimLabel: "古籍記載",
+    novel: "過年放鞭炮劈里啪啦響，很多人以為從漢朝、三國起大家過年就是點燃紙捲火藥鞭炮。", history: "當時還沒發明火藥！南北朝《荊楚歲時記》記載正旦「爆竹」是在庭院生火燒真竹子，竹節裡的空氣受熱膨脹爆裂、「烞熚有聲」，古人相信能嚇走瘟疫；門口掛的也不是紅紙春聯，而是寫著門神名字的兩塊「桃符」。一直到宋代火藥普及後，才演變成火藥爆竹。" },
+  { id: "tusu-jiaobai-wine", title: "漢末三國正月初一全家喝『屠蘇酒』迎新年，而且是華佗發明的", verdict: "fiction", verdictText: "時代較晚，漢末喝椒柏酒", people: [], episode: "SP06", claimLabel: "常見誤會",
+    novel: "古詩常寫「爆竹聲中一歲除，春風送暖入屠蘇」，有人以為三國人正旦也喝屠蘇酒，配方還是神醫華佗留下的。", history: "《荊楚歲時記》記載漢末魏晉正旦喝的是加入花椒與柏葉的「椒柏酒」，用來敬老祈福；「屠蘇酒」則是更後來才流傳的藥酒配方，傳說將發明人歸給華佗或孫思邈都屬於民間傳說，並非三國正史記載。" },
+  { id: "caorui-calendar", title: "三國曹魏皇帝真的曾把曆法改來改去，讓全國多過了一次十二月", verdict: "true", people: [], episode: "SP06", claimLabel: "正史記載",
+    novel: "曆法看起來固定不變，但曹魏皇帝曹叡當政時真的把曆法與過年月份改了又改，最後還被臣子勸回來？", history: "是真的！《三國志・魏書・明帝紀》與《宋書・禮志》記載，魏明帝曹叡時期推動改行「景初曆」並一度更動歲首正朔，使全國曆法月份銜接出現調整、彷彿多過了一次十二月，後來在臣子勸諫與後續調整下恢復常軌。" },
+  { id: "sunce-xiaobawang", title: "孫策在正史就叫『小霸王』，僅靠千餘舊部渡江打下江東還讓曹操忌憚", verdict: "adapted", verdictText: "平定江東為真，小霸王是演義稱號", people: ["sunce", "zhouyu", "caocao"], episode: "EP16", claimLabel: "常見說法",
+    novel: "大家常叫孫策「小霸王」，說他年紀輕輕靠著一千多名老部下渡江打下整個江東，連曹操都感嘆很難跟他爭鋒。", history: "打下江東與曹操嘆「猘兒難與爭鋒」都是正史！《三國志・孫破虜討逆傳》記載孫策（175－200 年，字伯符）父孫堅歿後投袁術，後領父舊部千餘人及舅父吳景、從兄孫賁兵力渡江，與周瑜協力數年間平定江東數郡；不過正史稱他「孫郎」，「小霸王」是《三國演義》讚詩中的叫法。" },
+  { id: "sunce-shentingling", title: "孫策與太史慈在神亭嶺單挑奪戟奪頭盔，當場就把太史慈收服回營", verdict: "adapted", verdictText: "神亭嶺單挑為真，收服是在後來的勇里", people: ["sunce"], episode: "EP16", claimLabel: "常見說法",
+    novel: "神亭嶺上孫策與太史慈在馬上單挑、互奪手戟與頭盔後，太史慈立刻投降歸順並幫忙招撫舊部。", history: "半真半假！《三國志・太史慈傳》確有神亭嶺孫策率十三從騎突遇太史慈，孫策奪得太史慈手戟、太史慈奪得孫策兜鍪；但神亭一戰雙方軍馬趕到便各自罷手分開，太史慈遁蕪湖、進住涇縣，是後來孫策進討並於「勇里」俘獲後才親解其縛、放他一人招撫舊部，隔日中午準時歸營！" },
+  { id: "sunce-yuji-ghost", title: "孫策二十六歲突然過世，是因為殺了道士于吉，在鏡子裡被鬼魂嚇死的", verdict: "fiction", verdictText: "志怪傳說，正史為刺傷創劇逝世", people: ["sunce"], episode: "EP16", claimLabel: "民間傳說",
+    novel: "《三國演義》寫孫策殺掉道士于吉後，鏡子裡不斷出現于吉鬼魂索命，最後驚嚇過度吐血而死。", history: "「鏡中鬼魂」是志怪小說《搜神記》的神怪傳說！《三國志・孫破虜討逆傳》記載建安五年（200 年）孫策輕騎出獵甩開護衛，遭前吳郡太守許貢門客刺傷面頰、創劇不治逝世，年僅二十六歲；許貢先前是上表漢獻帝稱孫策「驍雄，與項籍相似」（演義改為密信曹操）。《江表傳》僅寫殺于吉縣首於市，陳壽正史正文甚至未載于吉一事。" },
+  { id: "sunce-tuogu", title: "孫策臨終傳位給孫權時，說出名言『內事不決問張昭，外事不決問周瑜』", verdict: "adapted", verdictText: "託孤傳位為真，這句台詞出自《三國演義》", people: ["sunce", "sunquan", "zhouyu"], episode: "EP16", claimLabel: "常見誤會",
+    novel: "《三國演義》寫孫策臨終交代十九歲的弟弟孫權：「內事不決問張昭，外事不決問周瑜！」", history: "臨終傳位給十八歲（虛歲十九）的弟弟孫權是真的，但這句台詞出自《三國演義》第二十九回！《三國志・孫破虜討逆傳》記載的託孤原文是「舉賢任能，各盡其心，以保江東，我不如卿」與「公等善相吾弟」，並呼孫權佩上印綬。" }
 ];
 
 /* ---------------- 🗳️ 下一位來賓候選人 ---------------- */
@@ -1400,7 +1472,7 @@ const CANDIDATES = [
   { id: "dianwei", name: "典韋", faction: "wei", teaser: "用生命守護曹操的貼身保鑣。" },
   { id: "huatuo", name: "華佗", faction: "qun", teaser: "神醫真的想幫曹操開腦嗎？" },
   { id: "diaochan", name: "貂蟬", faction: "qun", teaser: "四大美女之一……但她真的存在嗎？" },
-  { id: "sunce", name: "孫策", faction: "wu", teaser: "小霸王打下江東，為什麼那麼年輕就走了？" },
+  { id: "taishici", name: "太史慈", faction: "wu", teaser: "神亭嶺跟孫策單挑奪走頭盔，第二天又一個人準時回營的好漢！" },
   { id: "lvmeng", name: "呂蒙", faction: "wu", teaser: "從不讀書到讓人刮目相看，白衣渡江的主角。" },
   { id: "jiangwei", name: "姜維", faction: "shu", teaser: "諸葛亮的接班人，一個人扛起北伐。" },
   { id: "dongzhuo", name: "董卓", faction: "qun", teaser: "大反派也有話要說？" },
@@ -1416,7 +1488,9 @@ const TOPICS = [
   { id: "t-idiom4", type: "成語", title: "三國成語大追緝④：鞠躬盡瘁、才高八斗、如嚼雞肋背後的真實故事", status: "collecting" },
   { id: "t-tk04", type: "故事", title: "三國黑科技④：沒有衛星怎麼畫比例尺地圖？不用爬山怎麼量出山多高？", status: "collecting" },
   { id: "t-school", type: "生活", title: "三國小朋友要寫作業嗎？竹簡寫錯字沒有橡皮擦怎麼改？", status: "collecting" },
-  { id: "t-sunce", type: "人物", title: "孫策來作客：衝得比誰都快、卻因太過自信與脾氣暴躁埋下危機時，怎麼保護自己？", status: "recording", episode: "EP16" },
+  { id: "t-huatuo", type: "人物", title: "華佗來作客：神醫當年到底是不是真的想用斧頭劈開曹操的腦袋？", status: "recording", episode: "EP17" },
+  { id: "t-sunce", type: "人物", title: "孫策來作客：20 歲打下整個江東、神亭嶺單挑與 26 歲遇刺的真相", status: "aired", episode: "EP16" },
+  { id: "t-sp06", type: "生活", title: "跨年特輯 SP06：古人怎麼跨年？大儺驅疫、燒真竹子、椒柏酒與曹操劉備的新年計畫", status: "aired", episode: "SP06" },
   { id: "t-idiom3", type: "成語", title: "三國成語大追緝 CY03：三顧茅廬、髀肉復生、老驥伏櫪、妄自菲薄與冒牌貨老當益壯・百步穿楊", status: "aired", episode: "CY03" },
   { id: "t-tk03", type: "故事", title: "三國黑科技 TK03：樓船跑馬、大火炬燒斷鐵鎖橫江、水密隔艙真相與無羅盤遠航夷洲", status: "aired", episode: "TK03" },
   { id: "t-guojia", type: "人物", title: "郭嘉來作客：看問題比別人快一步時，怎麼說真話又不怕被討厭？", status: "aired", episode: "EP15" },
@@ -1454,13 +1528,13 @@ const TOPICS = [
 /* ---------------- 🎭 你是哪位三國人物 ---------------- */
 const PERSONA_QUIZ = [
   { q: "分組報告，大家都不想當組長，你會……", options: [
-    { t: "我來！先幫大家分工。", p: ["sunquan", "liubei", "lusu"] },
+    { t: "我來！先幫大家分工。", p: ["sunquan", "liubei", "lusu", "sunce"] },
     { t: "我負責最難的部分，交給我。", p: ["zhaoyun", "guanyu", "huangyueying", "huangzhong"] },
     { t: "先觀察一下，等最好的時機再出手。", p: ["simayi", "luxun", "liushan", "guojia"] },
     { t: "誰的組最強，我就去哪一組！", p: ["lvbu"] } ] },
   { q: "朋友考得比你好，你心裡想……", options: [
     { t: "好厲害！我要問他怎麼讀的。", p: ["zhouyu", "liubei"] },
-    { t: "哼，下次我一定贏回來！", p: ["lvbu", "zhangfei"] },
+    { t: "哼，下次我一定贏回來！", p: ["lvbu", "zhangfei", "sunce"] },
     { t: "沒關係，我照自己的步調慢慢來。", p: ["simayi", "liushan"] },
     { t: "我會默默努力，讓大家刮目相看。", p: ["luxun", "sunquan", "huangyueying", "huangzhong"] } ] },
   { q: "被別人誤會的時候，你通常……", options: [
@@ -1469,7 +1543,7 @@ const PERSONA_QUIZ = [
     { t: "笑笑不生氣，時間會證明一切。", p: ["simayi", "zhouyu", "liushan"] },
     { t: "找大家一起聊聊，把話講開。", p: ["liubei", "sunquan", "lusu"] } ] },
   { q: "你最喜歡的下課活動是……", options: [
-    { t: "打球、跑步，動起來最開心！", p: ["zhangfei", "lvbu", "huangzhong"] },
+    { t: "打球、跑步，動起來最開心！", p: ["zhangfei", "lvbu", "huangzhong", "sunce"] },
     { t: "彈琴、畫畫，做點有美感的事。", p: ["zhouyu"] },
     { t: "下棋、玩策略遊戲。", p: ["simayi", "luxun", "huangyueying", "guojia"] },
     { t: "和一大群朋友聊天。", p: ["liubei", "sunquan"] },
@@ -1483,14 +1557,14 @@ const PERSONA_QUIZ = [
     { t: "永遠不會害怕。", p: ["zhaoyun", "huangzhong"] },
     { t: "天下無敵的力量。", p: ["lvbu", "guanyu"] },
     { t: "看穿每個人在想什麼。", p: ["simayi", "zhouyu", "guojia"] },
-    { t: "讓大家都願意跟我一起努力。", p: ["liubei", "sunquan", "lusu", "liushan"] },
+    { t: "讓大家都願意跟我一起努力。", p: ["liubei", "sunquan", "lusu", "liushan", "sunce"] },
     { t: "生氣時能瞬間冷靜。", p: ["zhangfei", "luxun"] } ] },
   { q: "你最想聽到別人怎麼稱讚你？", options: [
     { t: "「有你在，我就放心了。」", p: ["zhaoyun", "liubei", "guojia"] },
     { t: "「你說到做到，超有信用！」", p: ["guanyu"] },
     { t: "「你好有耐心，好沉得住氣。」", p: ["simayi", "luxun"] },
     { t: "「你好有才華，又很大方！」", p: ["zhouyu", "huangyueying", "lusu"] },
-    { t: "「你超勇敢、超講義氣！」", p: ["zhangfei", "lvbu", "sunquan", "huangzhong"] } ] }
+    { t: "「你超勇敢、超講義氣！」", p: ["zhangfei", "lvbu", "sunquan", "huangzhong", "sunce"] } ] }
 ];
 
 /* ---------------- ⚔️ 你來當軍師（戰役抉擇） ----------------
@@ -1965,7 +2039,7 @@ const TIMELINE = [
     labelAt: { 曹操: "yan", 劉表: "jingnan" },
     capitals: ["xu"],
     marks: [],
-    guests: ["caocao", "lvbu", "liubei"]
+    guests: ["caocao", "lvbu", "liubei", "sunce"]
   },
   {
     year: 200, era: "建安五年（東漢）", title: "官渡之戰",

@@ -357,8 +357,8 @@ python -m http.server 8765
 - 吃子棋：規則在 `tryPlay()`／`legal()`（提子、禁著點、打劫），電腦是簡單的啟發式。
 
 ### 12.6 待辦與已知小問題（可以優先處理）
-- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05、SP04、MV05、SB06、EP13、TK01、QA02、MV06、CY02、EP14、TK02、SP05、MV07、QA03、EP15、TK03、CY03、MV08 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
-- EP16（孫策來作客）是 `upcoming`，上架時照 §4 處理（EP16 上架記得從 `CANDIDATES` 移除 `sunce`、新增 `PEOPLE` 條目 `sunce`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
+- `episode-links.md` 的 MV02、QA01、EP11、SB03、CY01、MV04、SB04、EP12、SB05、SP04、MV05、SB06、EP13、TK01、QA02、MV06、CY02、EP14、TK02、SP05、MV07、QA03、EP15、TK03、CY03、MV08、SP06、EP16 區塊，提醒站長貼到 YouTube / Spotify 說明欄。
+- EP17（華佗來作客）是 `upcoming`，上架時照 §4 處理（EP17 上架記得從 `CANDIDATES` 移除 `huatuo`、新增 `PEOPLE` 條目 `huatuo`、補 `PERSONA_QUIZ` 選項與武將卡造型圖）。
 
 ## 13. 更新紀錄
 
@@ -425,5 +425,6 @@ python -m http.server 8765
 | 2026-12-28 | TK03 三國黑科技③上架（`p688QcAMepw`／Spotify `51LcAUOBxTEQ6bsqVTrN8P`）：新增 `TK03` 集數、1 則成語（鐵鎖橫江）、4 則史實查核（黃蓋赤壁戰船兩條史料、王濬連舫跑馬與燒斷鐵鎖、水密隔艙雛形與宋代成熟、衛溫諸葛直無羅盤遠航夷洲）、更新點播台 `t-tk03` 為已播出（`aired`）並補上 `t-tk04` 募集題目，更新 `sitemap.xml` 與 `episode-links.md` |
 | 2026-12-29 | CY03 三國成語大追緝③上架（`fZPrTdzu9T4`／Spotify `5F1tmwBOTPIaPGBY2f2dJs`）：新增 `CY03` 集數、3 則成語（髀肉復生、老驥伏櫪志在千里、妄自菲薄）、3 則史實查核（髀肉復生《九州春秋》、老驥伏櫪與妄自菲薄原創、老當益壯與百步穿楊前朝典故）、更新點播台 `t-idiom3` 為已播出（`aired`）並補上 `t-idiom4` 募集題目，同步修正 `TK03` 公開 YouTube ID 為 `1iZlgJI2B64`，並更新 `sitemap.xml` 與 `episode-links.md` |
 | 2026-12-30 | 新增趙雲主題曲「七進七出」MV（`MV08`，`GKDbIkqeu_4`）：新增 `MV08` 集數、1 則史實查核（曹操景山「不許放冷箭」情節出處），並更新 `sitemap.xml` 與 `episode-links.md` |
+| 2027-01-01 | SP06 古人怎麼跨年（2026-12-31，`2Y-G2ebmxCQ`／Spotify `66JeNc6CLjJGhYaxm2Hoca`）與 EP16 孫策來作客（2027-01-01，`dgWIC0Mu9bs`／Spotify `7vwxUH6yqByxu5jsfdOK2f`）上架：將 `EP16` 轉為 `published`、新增 `SP06` 與 `EP17` 華佗預告；新增 `PEOPLE` 孫策與武將卡圖 `sunce.webp`、2 則成語/名句（養怡之福可得永年、舉賢任能）、8 則史實查核（大儺驅疫、燒真竹爆竹、屠蘇酒與椒柏酒、曹叡改曆、孫策小霸王稱號、神亭嶺單挑與勇里收服、于吉鬼魂傳說、孫策託孤遺言）、移除候選人 `sunce` 並補上 `taishici`、更新 `t-sunce` 為 `aired` 並新增 `t-sp06` 與 `t-huatuo`、補 `PERSONA_QUIZ` 選項與 196 年時間軸來賓，並更新 `sitemap.xml` 與 `episode-links.md` |
 
 > 每次完成一批更新，請在上表新增一行（日期用 YYYY-MM-DD）。
